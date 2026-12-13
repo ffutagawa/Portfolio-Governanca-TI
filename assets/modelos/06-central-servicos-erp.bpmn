@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_06" targetNamespace="https://example.org/portfolio-bpmn" exporter="Portfolio demonstrativo" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_1" name="Atendimento de chamados do ERP" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" name="Atendimento de chamados do ERP" isExecutable="false">
+    <bpmn:documentation>Estudo demonstrativo TO-BE. Não representa processo implantado. Atender erros do ciclo compra, recebimento, nota fiscal, estoque e pagamento, separando erro de cadastro ou uso de falha de parametrização ou defeito do sistema. Referências: ITIL 4, práticas de Central de serviços e Gestão de incidentes; COBIT 2019, DSS02.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="Usuário da área">
+        <bpmn:flowNodeRef>inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>abrir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>validar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_ok</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Service Desk (N1)">
+        <bpmn:flowNodeRef>registrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_kb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>roteiro</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>encerrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Sustentação ERP (N2)">
+        <bpmn:flowNodeRef>diagnosticar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_origem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>corrigir</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Desenvolvimento (N3)">
+        <bpmn:flowNodeRef>desenvolver</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gmud</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="inicio" name="Erro no ciclo de compra">
+      <bpmn:documentation>Compras, recebimento, fiscal, estoque ou financeiro encontra um erro no ERP.</bpmn:documentation>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="abrir" name="Abrir chamado com evidências">
+      <bpmn:documentation>Informar número do pedido, da nota ou da ordem de pagamento, mensagem de erro, filial e prazo envolvido (S1).</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="registrar" name="Classificar módulo e prioridade">
+      <bpmn:documentation>P1: faturamento parado ou pagamento vencendo no dia. P2: fechamento fiscal com prazo próximo ou estoque que impede a venda. P3: erro com contorno. P4: dúvida. ITIL 4: Central de serviços.</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_kb" name="Há solução conhecida?" gatewayDirection="Diverging">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="roteiro" name="Aplicar roteiro da base de conhecimento">
+      <bpmn:documentation>O N1 resolve no primeiro contato quando há artigo aprovado para o erro.</bpmn:documentation>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="diagnosticar" name="Diagnosticar com três vias e SQL">
+      <bpmn:documentation>Comparar pedido, nota e recebimento e rodar consultas somente de leitura para localizar a divergência (S2).</bpmn:documentation>
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_origem" name="Erro de cadastro ou de uso?" gatewayDirection="Diverging">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="corrigir" name="Corrigir pela tela do ERP e orientar">
+      <bpmn:documentation>Ajustar cadastro, estornar ou relançar pelas rotinas do sistema, sem alterar o banco diretamente (S3).</bpmn:documentation>
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="desenvolver" name="Corrigir parâmetro ou defeito">
+      <bpmn:documentation>Tratar regra fiscal, parametrização ou falha de programa. ITIL 4: Gestão de incidentes e de problemas.</bpmn:documentation>
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="gmud" name="Homologar e aplicar por GMUD">
+      <bpmn:documentation>Testar em homologação, registrar a mudança com plano de reversão e aplicar (S4). COBIT BAI06.</bpmn:documentation>
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="validar" name="Validar a solução na área">
+      <bpmn:documentation>O usuário refaz a operação que falhou e confirma o resultado.</bpmn:documentation>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_ok" name="Resolvido?" gatewayDirection="Diverging">
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="encerrar" name="Atualizar base e encerrar chamado">
+      <bpmn:documentation>Registrar causa, solução e artigo de conhecimento. Reincidência vira problema (S5).</bpmn:documentation>
+      <bpmn:incoming>f15</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fim" name="Chamado encerrado">
+      <bpmn:incoming>f16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="inicio" targetRef="abrir" />
+    <bpmn:sequenceFlow id="f2" sourceRef="abrir" targetRef="registrar" />
+    <bpmn:sequenceFlow id="f3" sourceRef="registrar" targetRef="g_kb" />
+    <bpmn:sequenceFlow id="f4" name="Sim" sourceRef="g_kb" targetRef="roteiro" />
+    <bpmn:sequenceFlow id="f5" name="Não" sourceRef="g_kb" targetRef="diagnosticar" />
+    <bpmn:sequenceFlow id="f6" sourceRef="roteiro" targetRef="validar" />
+    <bpmn:sequenceFlow id="f7" sourceRef="diagnosticar" targetRef="g_origem" />
+    <bpmn:sequenceFlow id="f8" name="Sim" sourceRef="g_origem" targetRef="corrigir" />
+    <bpmn:sequenceFlow id="f9" name="Não" sourceRef="g_origem" targetRef="desenvolver" />
+    <bpmn:sequenceFlow id="f10" sourceRef="corrigir" targetRef="validar" />
+    <bpmn:sequenceFlow id="f11" sourceRef="desenvolver" targetRef="gmud" />
+    <bpmn:sequenceFlow id="f12" sourceRef="gmud" targetRef="validar" />
+    <bpmn:sequenceFlow id="f13" sourceRef="validar" targetRef="g_ok" />
+    <bpmn:sequenceFlow id="f14" name="Não" sourceRef="g_ok" targetRef="diagnosticar" />
+    <bpmn:sequenceFlow id="f15" name="Sim" sourceRef="g_ok" targetRef="encerrar" />
+    <bpmn:sequenceFlow id="f16" sourceRef="encerrar" targetRef="fim" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">
+        <dc:Bounds x="30" y="110" width="1730" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="60" y="110" width="1700" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="60" y="250" width="1700" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="60" y="390" width="1700" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="60" y="530" width="1700" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio">
+        <dc:Bounds x="102" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="abrir_di" bpmnElement="abrir">
+        <dc:Bounds x="195" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="registrar_di" bpmnElement="registrar">
+        <dc:Bounds x="195" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_kb_di" bpmnElement="g_kb" isMarkerVisible="true">
+        <dc:Bounds x="425" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="roteiro_di" bpmnElement="roteiro">
+        <dc:Bounds x="615" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="diagnosticar_di" bpmnElement="diagnosticar">
+        <dc:Bounds x="565" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_origem_di" bpmnElement="g_origem" isMarkerVisible="true">
+        <dc:Bounds x="775" y="435" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="corrigir_di" bpmnElement="corrigir">
+        <dc:Bounds x="905" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="desenvolver_di" bpmnElement="desenvolver">
+        <dc:Bounds x="905" y="565" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gmud_di" bpmnElement="gmud">
+        <dc:Bounds x="1085" y="565" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validar_di" bpmnElement="validar">
+        <dc:Bounds x="1265" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_ok_di" bpmnElement="g_ok" isMarkerVisible="true">
+        <dc:Bounds x="1475" y="155" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="encerrar_di" bpmnElement="encerrar">
+        <dc:Bounds x="1425" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_di" bpmnElement="fim">
+        <dc:Bounds x="1662" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="138" y="180" />
+        <di:waypoint x="195" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="270" y="215" />
+        <di:waypoint x="270" y="285" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="345" y="320" />
+        <di:waypoint x="425" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="475" y="320" />
+        <di:waypoint x="615" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="488" y="296" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="450" y="345" />
+        <di:waypoint x="450" y="460" />
+        <di:waypoint x="565" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="462" y="436" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="690" y="285" />
+        <di:waypoint x="690" y="180" />
+        <di:waypoint x="1265" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="715" y="460" />
+        <di:waypoint x="775" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="825" y="460" />
+        <di:waypoint x="905" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="840" y="436" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="800" y="485" />
+        <di:waypoint x="800" y="600" />
+        <di:waypoint x="905" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="812" y="576" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="980" y="425" />
+        <di:waypoint x="980" y="180" />
+        <di:waypoint x="1265" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1055" y="600" />
+        <di:waypoint x="1085" y="600" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1160" y="565" />
+        <di:waypoint x="1160" y="180" />
+        <di:waypoint x="1265" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1415" y="180" />
+        <di:waypoint x="1475" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1500" y="155" />
+        <di:waypoint x="1500" y="125" />
+        <di:waypoint x="590" y="125" />
+        <di:waypoint x="590" y="425" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1450" y="105" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1500" y="205" />
+        <di:waypoint x="1500" y="285" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1508" y="228" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1575" y="320" />
+        <di:waypoint x="1662" y="320" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atendimento de erros do ERP, do pedido de compra ao pagamento: triagem, diagnóstico e correção com controle.">
+  <meta name="theme-color" content="#0c1629">
+  <title>Central de serviços de ERP | Fabrício Futagawa</title>
+  <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="case">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="../" aria-label="Fabrício Futagawa, início"><span class="mark">FF</span><span>Fabrício Futagawa<small>Portfólio BPMN</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="../#projetos" aria-current="true">Projetos</a>
+        <a href="../#sobre">Sobre mim</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="teal">
+      <section class="case-hero">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Localização"><a href="../#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Central de serviços</span></nav>
+          <div class="case-title-grid">
+            <div>
+              <p class="eyebrow"><span class="rule"></span> Central de serviços</p>
+              <h1>Central de serviços de ERP</h1>
+              <p>Atendimento de erros do ERP, do pedido de compra ao pagamento: triagem, diagnóstico e correção com controle.</p>
+            </div>
+            <a class="button button-primary" href="../assets/modelos/06-central-servicos-erp.bpmn" download><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> Baixar modelo BPMN</a>
+          </div>
+        </div>
+      </section>
+      <div class="case-menu">
+        <nav class="wrap" aria-label="Seções do estudo">
+          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#casos">Casos</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+        </nav>
+      </div>
+      <div class="wrap case-content">
+        <section class="case-section overview" id="contexto">
+          <div>
+            <p class="eyebrow">Compras · Estoque · Fiscal · Pagamentos</p>
+            <h2>Contexto e problema</h2>
+            <p>No ERP, um erro raramente fica em um módulo só. Uma nota lançada sem conferir o recebimento altera o estoque, a apuração fiscal e o valor a pagar.</p>
+            <p>Este estudo organiza o atendimento desses chamados em uma empresa fictícia, separando o que é erro de cadastro ou de uso do que é parametrização ou defeito do sistema.</p>
+            <p class="goal"><strong>Objetivo.</strong> Restaurar a operação com rapidez, corrigir pela via certa e registrar a causa para evitar reincidência.</p>
+          </div>
+          <aside class="scope">
+            <h3>Escopo do processo</h3>
+            <dl><dt>Dono proposto</dt><dd>Gerente de Sustentação (Service Desk)</dd><dt>Entrada</dt><dd>Chamado com número do pedido, da nota ou da ordem de pagamento, mensagem de erro e prazo envolvido.</dd><dt>Saída</dt><dd>Operação validada pela área, causa registrada e base de conhecimento atualizada.</dd></dl>
+          </aside>
+        </section>
+        <section class="case-section" id="processo">
+          <div class="section-title case-heading"><h2>Desenho do processo</h2><p>Compare o cenário de partida com o fluxo proposto.</p></div>
+          <div class="process-box" data-process>
+            <div class="view-switch" aria-label="Visão do processo">
+              <button type="button" data-view="asis" aria-controls="asis" aria-pressed="false">AS-IS <small>Cenário de partida</small></button>
+              <button type="button" data-view="tobe" aria-controls="tobe" aria-pressed="true">TO-BE <small>Fluxo proposto</small></button>
+            </div>
+            <div class="process-panel" id="asis">
+              <h3>AS-IS hipotético</h3>
+              <p>Cenário didático descrito em texto, sem levantamento de campo.</p>
+              <ul class="control-grid"><li><strong>Chamado sem informação</strong><p>"O sistema deu erro", sem número de documento nem mensagem. O atendimento começa perguntando o básico.</p></li><li><strong>Correção direto no banco</strong><p>O saldo ou o título é ajustado por script, sem registro de quem fez e sem tratar a causa.</p></li><li><strong>Erro que volta</strong><p>A solução fica na memória de quem atendeu, e o mesmo chamado reaparece no mês seguinte.</p></li></ul>
+            </div>
+            <div class="process-panel" id="tobe">
+              <h3 class="sr-only">TO-BE · Fluxo proposto</h3>
+              <div class="viewer" data-viewer>
+    <div class="viewer-toolbar">
+      <div class="viewer-label"><strong>Diagrama do processo</strong><span>BPMN 2.0 · TO-BE</span></div>
+      <div class="viewer-actions" aria-label="Controles do diagrama">
+        <button type="button" data-action="out" aria-label="Reduzir zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+        <output aria-live="polite" data-scale></output>
+        <button type="button" data-action="in" aria-label="Aumentar zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" data-action="fit" class="text-action">Ajustar</button>
+        <button type="button" data-action="full" aria-label="Ampliar visualização"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+      </div>
+    </div>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagrama rolável da Central de serviços">
+      <img src="../assets/diagramas/06-central-servicos-erp.svg" alt="Diagrama TO-BE da Central de serviços de ERP, com as raias de Usuário da área, Service Desk, Sustentação ERP e Desenvolvimento. As decisões e exceções estão descritas nos cenários abaixo." draggable="false">
+    </div>
+    <div class="viewer-foot"><span>Use o zoom e role ou arraste para explorar.</span><a href="../assets/diagramas/06-central-servicos-erp.svg" target="_blank" rel="noopener">Abrir SVG</a></div>
+  </div>
+  <dialog class="diagram-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title">Central de serviços de ERP</h2><button type="button" data-action="close" aria-label="Fechar visualização"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div data-dialog-content></div>
+  </dialog>
+              <h3 class="controls-title">Controles e evidências</h3>
+              <ul class="control-grid"><li><strong>Conferência em três vias</strong><p>O pagamento só é liberado quando pedido, nota e recebimento batem em quantidade e preço.</p><span><b>Evidência.</b> Resultado da conferência anexado ao título.</span></li><li><strong>Correção rastreável</strong><p>Ajustes passam pelas rotinas do ERP. Parâmetro ou programa só muda com homologação e GMUD.</p><span><b>Evidência.</b> Log do usuário e registro da mudança.</span></li><li><strong>Segregação de funções</strong><p>Quem cadastra o fornecedor não aprova o pagamento para ele.</p><span><b>Evidência.</b> Consulta periódica de conflitos.</span></li></ul>
+            </div>
+        </section>
+        <section class="case-section" id="casos">
+          <div class="section-title case-heading"><h2>Catálogo e casos detalhados</h2><p>Três chamados do ciclo, com sintoma, consulta de diagnóstico e correção.</p></div>
+          <div class="table-frame"><table><caption>Chamados por etapa do ciclo</caption><thead><tr><th scope="col">Etapa</th><th scope="col">Chamado típico</th><th scope="col">O que o suporte verifica</th></tr></thead><tbody><tr><th scope="row">Pedido de compra</th><td>Pedido travado na aprovação ou com preço errado</td><td>Alçada do aprovador, tabela de preço, pedido duplicado</td></tr><tr><th scope="row">Recebimento</th><td>Quantidade entregue diferente do pedido</td><td>Entrega parcial, unidade de compra (caixa ou unidade)</td></tr><tr><th scope="row">Nota fiscal</th><td>XML não importa ou nota rejeitada no lançamento</td><td>Cadastro do fornecedor, CFOP, NCM, CST, chave já lançada</td></tr><tr><th scope="row">Estoque</th><td>Saldo do sistema diferente do físico</td><td>Entrada sem recebimento, saída sem baixa, fator de conversão</td></tr><tr><th scope="row">Fiscal</th><td>Apuração não bate com as notas</td><td>Parametrização de impostos, cancelamentos, lançamentos retroativos</td></tr><tr><th scope="row">Pagamento</th><td>Ordem de pagamento bloqueada ou com valor divergente</td><td>Vencimento, retenções, adiantamentos, título em duplicidade</td></tr></tbody></table></div>
+          <div class="table-frame"><table><caption>Prioridade (prazos ilustrativos)</caption><thead><tr><th scope="col">Nível</th><th scope="col">Situação</th><th scope="col">Atendimento</th><th scope="col">Solução ou contorno</th></tr></thead><tbody><tr><th scope="row">P1</th><td>Faturamento parado ou pagamento vencendo no dia</td><td>Resposta em 15 min</td><td>Solução em 4 h</td></tr><tr><th scope="row">P2</th><td>Fechamento fiscal com prazo próximo ou estoque que impede a venda</td><td>Resposta em 30 min</td><td>Solução em 8 h</td></tr><tr><th scope="row">P3</th><td>Erro com contorno disponível</td><td>Resposta em 2 h</td><td>Solução em 2 dias úteis</td></tr><tr><th scope="row">P4</th><td>Dúvida ou pedido programado</td><td>Resposta em 4 h</td><td>Solução em 5 dias úteis</td></tr></tbody></table></div>
+          <div class="scenarios"><details><summary>Caso 1 · Estoque diferente do físico<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p><b>Sintoma.</b> O ERP mostra 120 unidades e a contagem encontra 108, uma caixa de 12 a menos.</p><pre class="sql" tabindex="0"><code>SELECT p.codigo, p.descricao,
+       s.quantidade AS saldo_erp, c.quantidade AS contagem,
+       s.quantidade - c.quantidade AS diferenca
+FROM produto p
+JOIN saldo_estoque s ON s.produto_id = p.id
+JOIN contagem c      ON c.produto_id = p.id
+WHERE s.quantidade &lt;&gt; c.quantidade;</code></pre><p><b>Causa provável.</b> A nota foi lançada pela quantidade faturada, sem conferir o recebimento.</p><p><b>Correção.</b> Recontar, registrar o ajuste de inventário pela rotina do ERP, cobrar a diferença do fornecedor e exigir a conferência antes da entrada.</p></details><details><summary>Caso 2 · Nota fiscal que não entra ou entra errada<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p><b>Sintoma.</b> O XML é rejeitado, ou a nota aparece lançada sem mercadoria.</p><p><b>Triagem.</b> Fornecedor cadastrado? Produto vinculado? CFOP de saída do fornecedor (5 ou 6) convertido para o de entrada (1 ou 2)? A chave já existe?</p><pre class="sql" tabindex="0"><code>SELECT n.numero, n.chave_acesso, n.quantidade
+FROM nota_entrada n
+LEFT JOIN recebimento r ON r.nota_id = n.id
+WHERE r.id IS NULL;</code></pre><pre class="sql" tabindex="0"><code>SELECT chave_acesso, COUNT(*) AS lancamentos
+FROM nota_entrada
+GROUP BY chave_acesso
+HAVING COUNT(*) &gt; 1;</code></pre><p><b>Correção.</b> Ajustar o cadastro ou o vínculo e importar de novo. Nota em duplicidade é estornada pela rotina fiscal.</p></details><details><summary>Caso 3 · Pagamento bloqueado ou em duplicidade<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p><b>Sintoma.</b> A ordem de pagamento não é liberada, ou há dois títulos para a mesma nota.</p><pre class="sql" tabindex="0"><code>SELECT n.numero,
+       p.quantidade AS qtd_pedido, n.quantidade AS qtd_nota, COALESCE(SUM(r.quantidade), 0) AS qtd_recebida,
+       p.preco_unit AS preco_pedido, n.preco_unit AS preco_nota
+FROM nota_entrada n
+JOIN pedido p           ON p.id = n.pedido_id
+LEFT JOIN recebimento r ON r.nota_id = n.id
+GROUP BY n.id, n.numero, p.quantidade, n.quantidade, p.preco_unit, n.preco_unit
+HAVING n.quantidade &lt;&gt; COALESCE(SUM(r.quantidade), 0)
+    OR n.quantidade &gt; p.quantidade
+    OR n.preco_unit &lt;&gt; p.preco_unit;</code></pre><pre class="sql" tabindex="0"><code>SELECT nota_id, valor, vencimento, COUNT(*) AS titulos
+FROM titulo
+GROUP BY nota_id, valor, vencimento
+HAVING COUNT(*) &gt; 1;</code></pre><p><b>Causa provável.</b> Preço da nota diferente do pedido, recebimento incompleto ou lançamento repetido.</p><p><b>Correção.</b> Compras confirma o preço, o recebimento registra o que chegou e o título repetido é cancelado antes da remessa ao banco.</p></details></div>
+          <p class="source-note">Consultas somente de leitura, testadas em SQLite com dados fictícios. <a href="../assets/consultas/central-servicos-erp.sql" download>Baixar o arquivo SQL</a> com esquema, dados de exemplo e a checagem de segregação de funções.</p>
+        </section>
+        <section class="case-section" id="indicadores">
+          <div class="section-title case-heading"><h2>Resultados esperados</h2><p>Hipóteses para testar em um piloto, com linha de base e metas acordadas com o negócio.</p></div>
+          <ul class="outcomes"><li>Menos idas e vindas para completar o chamado.</li><li>Erros conhecidos resolvidos no primeiro nível.</li><li>Pagamentos e fechamento fiscal sem surpresa de última hora.</li></ul>
+          <div class="table-frame"><table><caption>Indicadores propostos</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Como calcular</th><th scope="col">Apuração</th></tr></thead><tbody><tr><th scope="row">Resolução no N1</th><td>Chamados resolvidos no primeiro nível ÷ chamados encerrados × 100.</td><td>Mensal, por módulo.</td></tr><tr><th scope="row">Atendimento no SLA</th><td>Chamados resolvidos no prazo da prioridade ÷ chamados encerrados × 100.</td><td>Mensal, por prioridade.</td></tr><tr><th scope="row">Reincidência</th><td>Chamados com a mesma causa em 30 dias ÷ chamados encerrados × 100.</td><td>Mensal; aciona a gestão de problemas.</td></tr><tr><th scope="row">Divergência de estoque</th><td>Itens com saldo diferente da contagem ÷ itens contados × 100.</td><td>Por inventário cíclico.</td></tr></tbody></table></div>
+          <p class="source-note"><strong>Fontes sugeridas.</strong> Registros de chamados, logs do ERP, inventários e histórico de GMUD.</p>
+        </section>
+        <section class="case-section" id="cenarios">
+          <div class="section-title case-heading"><h2>Cenários de validação</h2><p>Abra um cenário para acompanhar o caminho esperado no processo.</p></div>
+          <div class="scenarios"><details><summary>Erro conhecido resolvido no N1<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>O Service Desk encontra o artigo, aplica o roteiro, o usuário valida e o chamado é encerrado.</p></details><details><summary>Parametrização fiscal errada<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>A Sustentação confirma que não é erro de uso. O ajuste é homologado, vira GMUD e só depois as notas pendentes são reprocessadas.</p></details><details><summary>Solução não resolve<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>O usuário refaz a operação e o erro continua. O chamado volta ao diagnóstico com a nova evidência.</p></details></div>
+          <p class="source-note">Estudo demonstrativo elaborado com apoio de IA. Empresa, dados e prazos são fictícios. Modelo BPMN 2.0 para revisão no Bizagi Modeler. Importação no aplicativo e medição em operação ainda pendentes.</p>
+        </section>
+        <nav class="case-next" aria-label="Navegação entre projetos"><a href="../#projetos">Todos os projetos</a><a href="../gestao-de-incidentes/"><small>Próximo estudo</small><strong>Gestão de incidentes de ERP</strong></a></nav>
+      </div>
+    </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div>
+      <a href="../#projetos">Estudos de caso</a>
+    </div>
+  </footer>
+</body>
+</html>

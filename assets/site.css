@@ -48,6 +48,7 @@ svg { display: block; }
 .blue { --accent: #235d99; --tint: #eaf4fe; --edge: #c2dcf6; --monitor: #8dcafa; }
 .amber { --accent: #8a5300; --tint: #fdf4e4; --edge: #f0d9ad; --monitor: #f6c56b; }
 .rose { --accent: #a03450; --tint: #fdeff3; --edge: #f3cdd8; --monitor: #f7a8bd; }
+.teal { --accent: #0b6672; --tint: #e8f6f8; --edge: #c0e2e7; --monitor: #7fd8e4; }
 
 .top { color: white; background: var(--navy); border-bottom: 1px solid #26334a; }
 .top-row, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 74px; }
@@ -83,6 +84,7 @@ svg { display: block; }
 [data-theme="dark"] .blue { --accent: #7fbcf0; --tint: #0f2238; --edge: #234a73; }
 [data-theme="dark"] .amber { --accent: #f2b95c; --tint: #2a1f0b; --edge: #5a4216; }
 [data-theme="dark"] .rose { --accent: #f08aa6; --tint: #2e1420; --edge: #66263f; }
+[data-theme="dark"] .teal { --accent: #6fd0dc; --tint: #0d2a30; --edge: #1f5a64; }
 [data-theme="dark"] .project-card { box-shadow: 0 3px 12px #0006; }
 [data-theme="dark"] .project-card:hover { box-shadow: 0 12px 22px #0008; }
 [data-theme="dark"] .credentials li::marker { color: #79e7c5; }
@@ -328,3 +330,8 @@ tbody td:last-child { width: 28%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* Consultas SQL */
+pre.sql { overflow-x: auto; margin: 0 0 1rem; padding: 14px 16px; background: var(--tint); border: 1px solid var(--edge); border-radius: 10px; font: 13px/1.55 ui-monospace, Consolas, monospace; }
+#casos .table-frame { margin-bottom: 20px; }
+#casos .scenarios pre.sql { margin-inline: 16px; }

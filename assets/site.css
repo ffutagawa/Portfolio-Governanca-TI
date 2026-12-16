@@ -335,3 +335,10 @@ tbody td:last-child { width: 28%; }
 pre.sql { overflow-x: auto; margin: 0 0 1rem; padding: 14px 16px; background: var(--tint); border: 1px solid var(--edge); border-radius: 10px; font: 13px/1.55 ui-monospace, Consolas, monospace; }
 #casos .table-frame { margin-bottom: 20px; }
 #casos .scenarios pre.sql { margin-inline: 16px; }
+
+/* Capturas de tela nos estudos de caso */
+.shot { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 10px; }
+.shot + .shot { margin-top: 18px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.shot figcaption { margin-top: 9px; font-size: .9rem; color: var(--muted); }
+.outcomes a { color: var(--accent); font-weight: 650; text-underline-offset: 3px; }

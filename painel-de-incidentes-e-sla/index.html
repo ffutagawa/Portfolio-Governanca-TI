@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel de incidentes e SLA de um ERP fictício: indicadores, perguntas de negócio e leitura dos resultados.">
+  <meta name="theme-color" content="#0c1629">
+  <title>Painel de incidentes e SLA | Fabrício Futagawa</title>
+  <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body class="case">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="../" aria-label="Fabrício Futagawa, início"><span class="mark">FF</span><span>Fabrício Futagawa<small>Portfólio profissional</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="../#projetos" aria-current="true">Projetos</a>
+        <a href="../#sobre">Sobre mim</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="teal">
+      <section class="case-hero">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Localização"><a href="../#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Indicadores</span></nav>
+          <div class="case-title-grid">
+            <div>
+              <p class="eyebrow"><span class="rule"></span> Indicadores de serviço</p>
+              <h1>Painel de incidentes e SLA</h1>
+              <p>Onde a sustentação de um ERP atrasa, e por onde começar a investigar.</p>
+            </div>
+            <a class="button button-primary" href="https://ffutagawa.github.io/Painel-incidentes-sla/" target="_blank" rel="noopener">Abrir o painel interativo</a>
+          </div>
+        </div>
+      </section>
+      <div class="case-menu">
+        <nav class="wrap" aria-label="Seções do estudo">
+          <a href="#contexto">Contexto</a><a href="#indicadores">Indicadores</a><a href="#perguntas">Perguntas de negócio</a><a href="#telas">Telas</a><a href="#materiais">Materiais</a>
+        </nav>
+      </div>
+      <div class="wrap case-content">
+        <section class="case-section overview" id="contexto">
+          <div>
+            <p class="eyebrow">Fiscal · Estoque · Financeiro · Vendas</p>
+            <h2>Contexto e problema</h2>
+            <p>Um percentual geral de SLA pode parecer aceitável e esconder um módulo que atrasa com frequência. O gestor precisa saber onde estão os atrasos para decidir onde agir.</p>
+            <p>Este estudo acompanha três meses de incidentes de um ERP fictício e organiza os indicadores para uma revisão de serviço.</p>
+            <p class="goal"><strong>Objetivo.</strong> Sair da medição do SLA para uma decisão: qual módulo e qual etapa investigar primeiro.</p>
+          </div>
+          <aside class="scope">
+            <h3>Escopo da análise</h3>
+            <dl><dt>Base</dt><dd>90 incidentes resolvidos, dados fictícios</dd><dt>Período</dt><dd>Agosto a outubro de 2026</dd><dt>Recortes</dt><dd>Mês, módulo do ERP e prioridade</dd><dt>Metas de SLA</dt><dd>P1 2 h, P2 4 h, P3 8 h, P4 16 h (tempo corrido)</dd></dl>
+          </aside>
+        </section>
+        <section class="case-section" id="indicadores">
+          <div class="section-title case-heading"><h2>Indicadores</h2><p>Resultados da base simulada e a regra de cálculo de cada um.</p></div>
+          <div class="table-frame"><table><caption>Indicadores do painel</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Resultado</th><th scope="col">Como calcular</th></tr></thead><tbody><tr><th scope="row">Cumprimento do SLA</th><td>86,7% (78 de 90)</td><td>Incidentes resolvidos no prazo ÷ incidentes resolvidos com SLA aplicável.</td></tr><tr><th scope="row">Restauração média</th><td>4 h 54 min (mediana 3 h 17 min)</td><td>Tempo do registro até a restauração do serviço.</td></tr><tr><th scope="row">Reabertura em 7 dias</th><td>7,8% (7 de 90)</td><td>Incidentes reabertos em até sete dias ÷ incidentes com janela de observação completa.</td></tr><tr><th scope="row">Concentração de atrasos</th><td>Fiscal: 8 de 12 (66,7%)</td><td>Atrasos do módulo ÷ total de atrasos do recorte.</td></tr></tbody></table></div>
+        </section>
+        <section class="case-section" id="perguntas">
+          <div class="section-title case-heading"><h2>Perguntas de negócio</h2><p>O que o painel responde e o que eu faria com a resposta.</p></div>
+          <ul class="control-grid"><li><strong>Estamos cumprindo o acordo?</strong><p>86,7% no período, de 83,3% em agosto para 90,0% em outubro.</p><span>Ação: acompanhar por mais meses antes de tratar a melhora como tendência.</span></li><li><strong>Onde estão os atrasos?</strong><p>O Fiscal concentra 8 dos 12 atrasos e atrasa em 22,2% dos próprios chamados.</p><span>Ação: priorizar o Fiscal na revisão de serviço.</span></li><li><strong>Por onde começar?</strong><p>Nos chamados fiscais, a mediana de triagem foi de 124,5 min nos atrasados e de 21 min nos resolvidos no prazo.</p><span>Ação: revisar a triagem e a passagem para N2/N3. A diferença é descritiva e não comprova a causa.</span></li></ul>
+        </section>
+        <section class="case-section" id="telas">
+          <div class="section-title case-heading"><h2>Telas do painel</h2><p>Capturas da versão web, com os mesmos registros do projeto.</p></div>
+          <figure class="shot"><a href="../assets/paineis/painel-visao-geral.png"><img src="../assets/paineis/painel-visao-geral.png" width="1168" height="476" alt="Painel com 90 incidentes resolvidos, 86,7% dentro do SLA, restauração média de 4 h 54 min, reabertura de 7,8%, SLA por mês e atrasos por módulo"></a><figcaption>Visão geral: indicadores, SLA por mês e atrasos por módulo.</figcaption></figure>
+          <figure class="shot"><a href="../assets/paineis/painel-atrasos-fiscal.png"><img src="../assets/paineis/painel-atrasos-fiscal.png" width="1168" height="520" loading="lazy" alt="Tabela com os oito incidentes atrasados do módulo Fiscal, com prioridade, nível, prazo, tempo de restauração e reabertura"></a><figcaption>Detalhe: os oito chamados atrasados do módulo Fiscal, ticket a ticket.</figcaption></figure>
+        </section>
+        <section class="case-section" id="materiais">
+          <div class="section-title case-heading"><h2>Materiais</h2><p>Para explorar ou conferir os cálculos.</p></div>
+          <ul class="outcomes"><li><a href="https://ffutagawa.github.io/Painel-incidentes-sla/" target="_blank" rel="noopener">Painel interativo no navegador</a></li><li><a href="https://github.com/ffutagawa/Painel-incidentes-sla" target="_blank" rel="noopener">Repositório com a base, as medidas DAX e o projeto do Power BI (.pbip)</a></li></ul>
+          <p class="source-note">Estudo demonstrativo com dados e prazos fictícios. As capturas são da versão web do painel. A abertura e a atualização do projeto no Power BI Desktop ainda estão pendentes de validação.</p>
+        </section>
+        <nav class="case-next" aria-label="Navegação entre projetos"><a href="../#projetos">Todos os projetos</a><a href="../gestao-de-incidentes/"><small>Próximo estudo</small><strong>Gestão de incidentes de ERP</strong></a></nav>
+      </div>
+    </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div>
+      <a href="../#projetos">Estudos de caso</a>
+    </div>
+  </footer>
+</body>
+</html>

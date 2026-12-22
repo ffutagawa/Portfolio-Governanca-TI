@@ -174,7 +174,8 @@ for (const caixa of document.querySelectorAll('[data-abre-fig]')) {
   let mexeu = false;
   const mudar = (v) => { painel.classList.toggle('dep', v); chaves.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.depois === '1') === v))); };
   chaves.forEach((b) => b.addEventListener('click', () => { mexeu = true; mudar(b.dataset.depois === '1'); }));
-  setTimeout(() => { if (!mexeu) mudar(true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300);
+  const passar = () => setTimeout(() => { if (!mexeu) mudar(true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300);
+  if (document.hidden) document.addEventListener('visibilitychange', passar, { once: true }); else passar();   // aba em segundo plano: espera
 }
 
 /* Menu do estudo: marca a seção visível (o estudo de melhoria contínua tem o próprio) */

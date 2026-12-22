@@ -188,6 +188,10 @@
   new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) ligar(); }).observe(secao);
 
   function comecar() {
+    if (document.hidden) {                           // aba em segundo plano: espera a pessoa chegar
+      document.addEventListener('visibilitychange', comecar, { once: true });
+      return;
+    }
     medir();
     let volta = false;
     try { volta = sessionStorage.getItem('abertura') === '1'; sessionStorage.setItem('abertura', '1'); } catch (e) { /* sem armazenamento */ }

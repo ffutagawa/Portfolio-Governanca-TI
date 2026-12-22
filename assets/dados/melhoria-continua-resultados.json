@@ -1,0 +1,909 @@
+{
+ "linha_de_base": {
+  "chamados": 5827,
+  "repetidos": 2220,
+  "pct_repetidos": 0.38098506950403294,
+  "horas_repetidos": 1975.65,
+  "sla": 0.8831302557061953,
+  "sla_repetidos": 0.963963963963964,
+  "sla_novos": 0.8333795397837538,
+  "satisfacao": 3.834829443447038,
+  "repetidos_mes": 185.0,
+  "horas_mes": 164.63750000000002,
+  "chamados_mes": 485.5833333333333
+ },
+ "faixa_normal": [
+  0.3148709971104279,
+  0.447099141897638
+ ],
+ "por_mes": {
+  "2025-06": {
+   "chamados": 463,
+   "repetidos": 179,
+   "pct_repetidos": 0.38660907127429806,
+   "horas_repetidos": 159.06666666666666,
+   "sla": 0.8790496760259179,
+   "sla_repetidos": 0.9553072625698324,
+   "sla_novos": 0.8309859154929577,
+   "satisfacao": 3.7055555555555557
+  },
+  "2025-07": {
+   "chamados": 473,
+   "repetidos": 186,
+   "pct_repetidos": 0.39323467230443976,
+   "horas_repetidos": 161.51666666666668,
+   "sla": 0.8879492600422833,
+   "sla_repetidos": 0.967741935483871,
+   "sla_novos": 0.8362369337979094,
+   "satisfacao": 3.8255813953488373
+  },
+  "2025-08": {
+   "chamados": 476,
+   "repetidos": 177,
+   "pct_repetidos": 0.37184873949579833,
+   "horas_repetidos": 155.43333333333334,
+   "sla": 0.8760504201680672,
+   "sla_repetidos": 0.9661016949152542,
+   "sla_novos": 0.822742474916388,
+   "satisfacao": 3.8922155688622753
+  },
+  "2025-09": {
+   "chamados": 466,
+   "repetidos": 175,
+   "pct_repetidos": 0.37553648068669526,
+   "horas_repetidos": 162.9,
+   "sla": 0.8905579399141631,
+   "sla_repetidos": 0.9714285714285714,
+   "sla_novos": 0.8419243986254296,
+   "satisfacao": 3.86875
+  },
+  "2025-10": {
+   "chamados": 482,
+   "repetidos": 181,
+   "pct_repetidos": 0.3755186721991701,
+   "horas_repetidos": 159.65,
+   "sla": 0.8775933609958506,
+   "sla_repetidos": 0.9502762430939227,
+   "sla_novos": 0.8338870431893688,
+   "satisfacao": 3.8333333333333335
+  },
+  "2025-11": {
+   "chamados": 543,
+   "repetidos": 211,
+   "pct_repetidos": 0.3885819521178637,
+   "horas_repetidos": 195.76666666666668,
+   "sla": 0.8876611418047882,
+   "sla_repetidos": 0.9620853080568721,
+   "sla_novos": 0.8403614457831325,
+   "satisfacao": 3.8598130841121496
+  },
+  "2025-12": {
+   "chamados": 539,
+   "repetidos": 199,
+   "pct_repetidos": 0.3692022263450835,
+   "horas_repetidos": 183.5,
+   "sla": 0.8831168831168831,
+   "sla_repetidos": 0.964824120603015,
+   "sla_novos": 0.8352941176470589,
+   "satisfacao": 3.878504672897196
+  },
+  "2026-01": {
+   "chamados": 491,
+   "repetidos": 182,
+   "pct_repetidos": 0.37067209775967414,
+   "horas_repetidos": 161.53333333333333,
+   "sla": 0.8737270875763747,
+   "sla_repetidos": 0.9615384615384616,
+   "sla_novos": 0.8220064724919094,
+   "satisfacao": 3.75
+  },
+  "2026-02": {
+   "chamados": 448,
+   "repetidos": 169,
+   "pct_repetidos": 0.37723214285714285,
+   "horas_repetidos": 145.78333333333333,
+   "sla": 0.8794642857142857,
+   "sla_repetidos": 0.9704142011834319,
+   "sla_novos": 0.8243727598566308,
+   "satisfacao": 3.8466257668711656
+  },
+  "2026-03": {
+   "chamados": 488,
+   "repetidos": 190,
+   "pct_repetidos": 0.38934426229508196,
+   "horas_repetidos": 164.46666666666667,
+   "sla": 0.8872950819672131,
+   "sla_repetidos": 0.9631578947368421,
+   "sla_novos": 0.8389261744966443,
+   "satisfacao": 3.881081081081081
+  },
+  "2026-04": {
+   "chamados": 469,
+   "repetidos": 178,
+   "pct_repetidos": 0.3795309168443497,
+   "horas_repetidos": 158.85,
+   "sla": 0.8827292110874201,
+   "sla_repetidos": 0.9662921348314607,
+   "sla_novos": 0.8316151202749141,
+   "satisfacao": 3.8125
+  },
+  "2026-05": {
+   "chamados": 489,
+   "repetidos": 193,
+   "pct_repetidos": 0.3946830265848671,
+   "horas_repetidos": 167.18333333333334,
+   "sla": 0.8916155419222904,
+   "sla_repetidos": 0.9689119170984456,
+   "sla_novos": 0.8412162162162162,
+   "satisfacao": 3.8564593301435406
+  },
+  "2026-06": {
+   "chamados": 467,
+   "repetidos": 177,
+   "pct_repetidos": 0.37901498929336186,
+   "horas_repetidos": 159.41666666666666,
+   "sla": 0.880085653104925,
+   "sla_repetidos": 0.9548022598870056,
+   "sla_novos": 0.8344827586206897,
+   "satisfacao": 3.808641975308642
+  },
+  "2026-07": {
+   "chamados": 420,
+   "repetidos": 133,
+   "pct_repetidos": 0.31666666666666665,
+   "horas_repetidos": 124.5,
+   "sla": 0.8761904761904762,
+   "sla_repetidos": 0.9624060150375939,
+   "sla_novos": 0.8362369337979094,
+   "satisfacao": 3.9351351351351354
+  },
+  "2026-08": {
+   "chamados": 506,
+   "repetidos": 174,
+   "pct_repetidos": 0.3438735177865613,
+   "horas_repetidos": 155.96666666666667,
+   "sla": 0.8458498023715415,
+   "sla_repetidos": 0.9540229885057471,
+   "sla_novos": 0.7891566265060241,
+   "satisfacao": 3.8034682080924855
+  },
+  "2026-09": {
+   "chamados": 417,
+   "repetidos": 123,
+   "pct_repetidos": 0.2949640287769784,
+   "horas_repetidos": 99.71666666666667,
+   "sla": 0.8848920863309353,
+   "sla_repetidos": 0.959349593495935,
+   "sla_novos": 0.8537414965986394,
+   "satisfacao": 4.113095238095238
+  },
+  "2026-10": {
+   "chamados": 381,
+   "repetidos": 90,
+   "pct_repetidos": 0.23622047244094488,
+   "horas_repetidos": 76.0,
+   "sla": 0.9002624671916011,
+   "sla_repetidos": 0.9555555555555556,
+   "sla_novos": 0.8831615120274914,
+   "satisfacao": 4.251748251748252
+  },
+  "2026-11": {
+   "chamados": 406,
+   "repetidos": 77,
+   "pct_repetidos": 0.1896551724137931,
+   "horas_repetidos": 67.05,
+   "sla": 0.916256157635468,
+   "sla_repetidos": 0.974025974025974,
+   "sla_novos": 0.9027355623100304,
+   "satisfacao": 4.254777070063694
+  }
+ },
+ "pareto": [
+  {
+   "id": "R01",
+   "nome": "Produto sem dados fiscais",
+   "modulo": "Fiscal",
+   "qtd_ano": 490,
+   "por_mes": 40.833333333333336,
+   "horas_mes": 41.68472222222222,
+   "pct": 0.22072072072072071,
+   "min_medio": 61.251020408163264,
+   "registrada_por_mes": 40.333333333333336,
+   "novembro": 5,
+   "horas_novembro": 6.7
+  },
+  {
+   "id": "R02",
+   "nome": "XML do fornecedor não entra",
+   "modulo": "Compras",
+   "qtd_ano": 340,
+   "por_mes": 28.333333333333332,
+   "horas_mes": 33.515277777777776,
+   "pct": 0.15315315315315314,
+   "min_medio": 70.9735294117647,
+   "registrada_por_mes": 28.0,
+   "novembro": 6,
+   "horas_novembro": 5.3
+  },
+  {
+   "id": "R03",
+   "nome": "Transferência entre lojas sem confirmação",
+   "modulo": "Estoque",
+   "qtd_ano": 298,
+   "por_mes": 24.833333333333332,
+   "horas_mes": 24.456944444444446,
+   "pct": 0.13423423423423422,
+   "min_medio": 59.09060402684564,
+   "registrada_por_mes": 11.083333333333334,
+   "novembro": 7,
+   "horas_novembro": 8.016666666666667
+  },
+  {
+   "id": "R04",
+   "nome": "Senha vencida ou bloqueada",
+   "modulo": "Acesso",
+   "qtd_ano": 226,
+   "por_mes": 18.833333333333332,
+   "horas_mes": 5.133333333333334,
+   "pct": 0.1018018018018018,
+   "min_medio": 16.353982300884955,
+   "registrada_por_mes": 18.833333333333332,
+   "novembro": 3,
+   "horas_novembro": 0.55
+  },
+  {
+   "id": "R05",
+   "nome": "Fechamento de caixa com diferença",
+   "modulo": "Caixa",
+   "qtd_ano": 184,
+   "por_mes": 15.333333333333334,
+   "horas_mes": 14.065277777777778,
+   "pct": 0.08288288288288288,
+   "min_medio": 55.03804347826087,
+   "registrada_por_mes": 15.166666666666666,
+   "novembro": 16,
+   "horas_novembro": 14.766666666666667
+  },
+  {
+   "id": "R06",
+   "nome": "Preço do caixa diferente da etiqueta",
+   "modulo": "Preços",
+   "qtd_ano": 182,
+   "por_mes": 15.166666666666666,
+   "horas_mes": 12.390277777777778,
+   "pct": 0.08198198198198198,
+   "min_medio": 49.01648351648352,
+   "registrada_por_mes": 14.75,
+   "novembro": 4,
+   "horas_novembro": 3.45
+  },
+  {
+   "id": "R07",
+   "nome": "Como tirar um relatório",
+   "modulo": "Relatórios",
+   "qtd_ano": 134,
+   "por_mes": 11.166666666666666,
+   "horas_mes": 4.3597222222222225,
+   "pct": 0.06036036036036036,
+   "min_medio": 23.425373134328357,
+   "registrada_por_mes": 10.666666666666666,
+   "novembro": 8,
+   "horas_novembro": 3.1333333333333333
+  },
+  {
+   "id": "R08",
+   "nome": "Devolução sem a nota de origem",
+   "modulo": "Fiscal",
+   "qtd_ano": 106,
+   "por_mes": 8.833333333333334,
+   "horas_mes": 9.751388888888888,
+   "pct": 0.047747747747747746,
+   "min_medio": 66.23584905660377,
+   "registrada_por_mes": 8.666666666666666,
+   "novembro": 8,
+   "horas_novembro": 8.583333333333334
+  },
+  {
+   "id": "R09",
+   "nome": "Título lançado em duplicidade",
+   "modulo": "Financeiro",
+   "qtd_ano": 88,
+   "por_mes": 7.333333333333333,
+   "horas_mes": 7.6499999999999995,
+   "pct": 0.03963963963963964,
+   "min_medio": 62.59090909090909,
+   "registrada_por_mes": 7.166666666666667,
+   "novembro": 6,
+   "horas_novembro": 6.4
+  },
+  {
+   "id": "R10",
+   "nome": "Impressora de etiquetas parada",
+   "modulo": "Infraestrutura",
+   "qtd_ano": 61,
+   "por_mes": 5.083333333333333,
+   "horas_mes": 3.9680555555555554,
+   "pct": 0.027477477477477478,
+   "min_medio": 46.83606557377049,
+   "registrada_por_mes": 4.916666666666667,
+   "novembro": 4,
+   "horas_novembro": 2.95
+  },
+  {
+   "id": "OUTRAS",
+   "nome": "Outras causas pequenas",
+   "modulo": "Vários",
+   "qtd_ano": 111,
+   "por_mes": 9.25,
+   "horas_mes": 7.6625000000000005,
+   "pct": 0.05,
+   "min_medio": 49.7027027027027,
+   "registrada_por_mes": 9.166666666666666,
+   "novembro": 6,
+   "horas_novembro": 4.05
+  }
+ ],
+ "ordem_revisada": [
+  "R01",
+  "R02",
+  "R03",
+  "R04",
+  "R05",
+  "R06",
+  "R07",
+  "R08",
+  "R09",
+  "R10"
+ ],
+ "ordem_registrada": [
+  "R01",
+  "R02",
+  "R04",
+  "R05",
+  "R06",
+  "R03",
+  "R07",
+  "R08",
+  "R09",
+  "R10"
+ ],
+ "ordem_horas": [
+  "R01",
+  "R02",
+  "R03",
+  "R05",
+  "R06",
+  "R08",
+  "R09",
+  "R04",
+  "R07",
+  "R10"
+ ],
+ "outros": {
+  "qtd": 305,
+  "pct": 0.05234254333276128
+ },
+ "sla_novembro_sem_melhora": 0.8581455512662074,
+ "central_ajuda": {
+  "2026-08": {
+   "Loja": {
+    "resolvidas": 2,
+    "chamados": 55,
+    "pct": 0.03508771929824561
+   },
+   "Matriz e CD": {
+    "resolvidas": 4,
+    "chamados": 33,
+    "pct": 0.10810810810810811
+   },
+   "Total": {
+    "resolvidas": 6,
+    "chamados": 88,
+    "pct": 0.06382978723404255
+   }
+  },
+  "2026-09": {
+   "Loja": {
+    "resolvidas": 3,
+    "chamados": 63,
+    "pct": 0.045454545454545456
+   },
+   "Matriz e CD": {
+    "resolvidas": 8,
+    "chamados": 25,
+    "pct": 0.24242424242424243
+   },
+   "Total": {
+    "resolvidas": 11,
+    "chamados": 88,
+    "pct": 0.1111111111111111
+   }
+  },
+  "2026-10": {
+   "Loja": {
+    "resolvidas": 4,
+    "chamados": 63,
+    "pct": 0.05970149253731343
+   },
+   "Matriz e CD": {
+    "resolvidas": 11,
+    "chamados": 28,
+    "pct": 0.28205128205128205
+   },
+   "Total": {
+    "resolvidas": 15,
+    "chamados": 91,
+    "pct": 0.14150943396226415
+   }
+  },
+  "2026-11": {
+   "Loja": {
+    "resolvidas": 4,
+    "chamados": 66,
+    "pct": 0.05714285714285714
+   },
+   "Matriz e CD": {
+    "resolvidas": 13,
+    "chamados": 28,
+    "pct": 0.3170731707317073
+   },
+   "Total": {
+    "resolvidas": 17,
+    "chamados": 94,
+    "pct": 0.15315315315315314
+   }
+  }
+ },
+ "ia": {
+  "semanas": [
+   {
+    "semana": "2026-07-06",
+    "Fiscal": {
+     "sugestoes": 18,
+     "aceitas": 16,
+     "pct": 0.8888888888888888
+    },
+    "Demais": {
+     "sugestoes": 87,
+     "aceitas": 73,
+     "pct": 0.8390804597701149
+    }
+   },
+   {
+    "semana": "2026-07-13",
+    "Fiscal": {
+     "sugestoes": 12,
+     "aceitas": 11,
+     "pct": 0.9166666666666666
+    },
+    "Demais": {
+     "sugestoes": 82,
+     "aceitas": 70,
+     "pct": 0.8536585365853658
+    }
+   },
+   {
+    "semana": "2026-07-20",
+    "Fiscal": {
+     "sugestoes": 20,
+     "aceitas": 18,
+     "pct": 0.9
+    },
+    "Demais": {
+     "sugestoes": 82,
+     "aceitas": 70,
+     "pct": 0.8536585365853658
+    }
+   },
+   {
+    "semana": "2026-07-27",
+    "Fiscal": {
+     "sugestoes": 15,
+     "aceitas": 13,
+     "pct": 0.8666666666666667
+    },
+    "Demais": {
+     "sugestoes": 76,
+     "aceitas": 66,
+     "pct": 0.868421052631579
+    }
+   },
+   {
+    "semana": "2026-08-03",
+    "Fiscal": {
+     "sugestoes": 32,
+     "aceitas": 22,
+     "pct": 0.6875
+    },
+    "Demais": {
+     "sugestoes": 90,
+     "aceitas": 80,
+     "pct": 0.8888888888888888
+    }
+   },
+   {
+    "semana": "2026-08-10",
+    "Fiscal": {
+     "sugestoes": 0,
+     "aceitas": 0,
+     "pct": null
+    },
+    "Demais": {
+     "sugestoes": 97,
+     "aceitas": 86,
+     "pct": 0.8865979381443299
+    }
+   },
+   {
+    "semana": "2026-08-17",
+    "Fiscal": {
+     "sugestoes": 0,
+     "aceitas": 0,
+     "pct": null
+    },
+    "Demais": {
+     "sugestoes": 94,
+     "aceitas": 84,
+     "pct": 0.8936170212765957
+    }
+   },
+   {
+    "semana": "2026-08-24",
+    "Fiscal": {
+     "sugestoes": 0,
+     "aceitas": 0,
+     "pct": null
+    },
+    "Demais": {
+     "sugestoes": 70,
+     "aceitas": 62,
+     "pct": 0.8857142857142857
+    }
+   },
+   {
+    "semana": "2026-08-31",
+    "Fiscal": {
+     "sugestoes": 23,
+     "aceitas": 19,
+     "pct": 0.8260869565217391
+    },
+    "Demais": {
+     "sugestoes": 69,
+     "aceitas": 63,
+     "pct": 0.9130434782608695
+    }
+   },
+   {
+    "semana": "2026-09-07",
+    "Fiscal": {
+     "sugestoes": 21,
+     "aceitas": 18,
+     "pct": 0.8571428571428571
+    },
+    "Demais": {
+     "sugestoes": 76,
+     "aceitas": 69,
+     "pct": 0.9078947368421053
+    }
+   },
+   {
+    "semana": "2026-09-14",
+    "Fiscal": {
+     "sugestoes": 18,
+     "aceitas": 15,
+     "pct": 0.8333333333333334
+    },
+    "Demais": {
+     "sugestoes": 75,
+     "aceitas": 68,
+     "pct": 0.9066666666666666
+    }
+   },
+   {
+    "semana": "2026-09-21",
+    "Fiscal": {
+     "sugestoes": 18,
+     "aceitas": 15,
+     "pct": 0.8333333333333334
+    },
+    "Demais": {
+     "sugestoes": 71,
+     "aceitas": 64,
+     "pct": 0.9014084507042254
+    }
+   },
+   {
+    "semana": "2026-09-28",
+    "Fiscal": {
+     "sugestoes": 19,
+     "aceitas": 17,
+     "pct": 0.8947368421052632
+    },
+    "Demais": {
+     "sugestoes": 89,
+     "aceitas": 82,
+     "pct": 0.9213483146067416
+    }
+   },
+   {
+    "semana": "2026-10-05",
+    "Fiscal": {
+     "sugestoes": 20,
+     "aceitas": 18,
+     "pct": 0.9
+    },
+    "Demais": {
+     "sugestoes": 81,
+     "aceitas": 74,
+     "pct": 0.9135802469135802
+    }
+   },
+   {
+    "semana": "2026-10-12",
+    "Fiscal": {
+     "sugestoes": 20,
+     "aceitas": 17,
+     "pct": 0.85
+    },
+    "Demais": {
+     "sugestoes": 77,
+     "aceitas": 72,
+     "pct": 0.935064935064935
+    }
+   },
+   {
+    "semana": "2026-10-19",
+    "Fiscal": {
+     "sugestoes": 17,
+     "aceitas": 15,
+     "pct": 0.8823529411764706
+    },
+    "Demais": {
+     "sugestoes": 58,
+     "aceitas": 54,
+     "pct": 0.9310344827586207
+    }
+   },
+   {
+    "semana": "2026-10-26",
+    "Fiscal": {
+     "sugestoes": 8,
+     "aceitas": 7,
+     "pct": 0.875
+    },
+    "Demais": {
+     "sugestoes": 61,
+     "aceitas": 57,
+     "pct": 0.9344262295081968
+    }
+   },
+   {
+    "semana": "2026-11-02",
+    "Fiscal": {
+     "sugestoes": 18,
+     "aceitas": 16,
+     "pct": 0.8888888888888888
+    },
+    "Demais": {
+     "sugestoes": 79,
+     "aceitas": 73,
+     "pct": 0.9240506329113924
+    }
+   },
+   {
+    "semana": "2026-11-09",
+    "Fiscal": {
+     "sugestoes": 28,
+     "aceitas": 25,
+     "pct": 0.8928571428571429
+    },
+    "Demais": {
+     "sugestoes": 76,
+     "aceitas": 71,
+     "pct": 0.9342105263157895
+    }
+   },
+   {
+    "semana": "2026-11-16",
+    "Fiscal": {
+     "sugestoes": 12,
+     "aceitas": 11,
+     "pct": 0.9166666666666666
+    },
+    "Demais": {
+     "sugestoes": 69,
+     "aceitas": 64,
+     "pct": 0.927536231884058
+    }
+   },
+   {
+    "semana": "2026-11-23",
+    "Fiscal": {
+     "sugestoes": 16,
+     "aceitas": 15,
+     "pct": 0.9375
+    },
+    "Demais": {
+     "sugestoes": 77,
+     "aceitas": 71,
+     "pct": 0.922077922077922
+    }
+   },
+   {
+    "semana": "2026-11-30",
+    "Fiscal": {
+     "sugestoes": 6,
+     "aceitas": 5,
+     "pct": 0.8333333333333334
+    },
+    "Demais": {
+     "sugestoes": 18,
+     "aceitas": 17,
+     "pct": 0.9444444444444444
+    }
+   }
+  ],
+  "total_sugestoes": 1995,
+  "aceitas_total": 0.893734335839599,
+  "aceitas_novembro": 0.9236453201970444,
+  "limite": 0.8
+ },
+ "retorno": {
+  "custo_hora": 60.0,
+  "licenca_ia_mes": 1200.0,
+  "horas_plano": 528,
+  "investimento": 31680.0,
+  "horas_ganhas": 305.1750000000001,
+  "serie": [
+   {
+    "mes": "2026-06",
+    "horas": 5.22083333333336,
+    "liquido": 313.2500000000016,
+    "acumulado": 313.2500000000016
+   },
+   {
+    "mes": "2026-07",
+    "horas": 40.13750000000002,
+    "liquido": 1208.250000000001,
+    "acumulado": 1521.5000000000025
+   },
+   {
+    "mes": "2026-08",
+    "horas": 8.670833333333348,
+    "liquido": -679.7499999999991,
+    "acumulado": 841.7500000000034
+   },
+   {
+    "mes": "2026-09",
+    "horas": 64.92083333333335,
+    "liquido": 2695.250000000001,
+    "acumulado": 3537.0000000000045
+   },
+   {
+    "mes": "2026-10",
+    "horas": 88.63750000000002,
+    "liquido": 4118.250000000001,
+    "acumulado": 7655.2500000000055
+   },
+   {
+    "mes": "2026-11",
+    "horas": 97.58750000000002,
+    "liquido": 4655.250000000001,
+    "acumulado": 12310.500000000007
+   }
+  ],
+  "pct_recuperado": 0.3885890151515154,
+  "meses_que_faltam": 4.160786209118735,
+  "mes_que_se_paga": "2027-04"
+ },
+ "acoes": [
+  {
+   "n": 1,
+   "nome": "Senha redefinida pelo próprio usuário",
+   "causa": "R04",
+   "onda": "Onda 1",
+   "inicio": "2026-06-15",
+   "esforco_h": 24,
+   "evita_mes": 15,
+   "horas_mes": 4,
+   "risco": "Baixo",
+   "decisao": "fazer"
+  },
+  {
+   "n": 2,
+   "nome": "Produto só é liberado com os dados fiscais",
+   "causa": "R01",
+   "onda": "Onda 1",
+   "inicio": "2026-06-29",
+   "esforco_h": 64,
+   "evita_mes": 32,
+   "horas_mes": 33,
+   "risco": "Médio",
+   "decisao": "fazer"
+  },
+  {
+   "n": 3,
+   "nome": "Alerta quando a carga de preços falha",
+   "causa": "R06",
+   "onda": "Onda 1",
+   "inicio": "2026-07-06",
+   "esforco_h": 32,
+   "evita_mes": 10,
+   "horas_mes": 8,
+   "risco": "Baixo",
+   "decisao": "fazer"
+  },
+  {
+   "n": 4,
+   "nome": "Tabela de conversão de unidades por fornecedor",
+   "causa": "R02",
+   "onda": "Onda 2",
+   "inicio": "2026-07-20",
+   "esforco_h": 80,
+   "evita_mes": 20,
+   "horas_mes": 25,
+   "risco": "Médio",
+   "decisao": "fazer"
+  },
+  {
+   "n": 5,
+   "nome": "Central de ajuda para dúvidas de uso",
+   "causa": "R07",
+   "onda": "Onda 2",
+   "inicio": "2026-08-03",
+   "esforco_h": 96,
+   "evita_mes": 27,
+   "horas_mes": 14,
+   "risco": "Baixo",
+   "decisao": "fazer"
+  },
+  {
+   "n": 6,
+   "nome": "Triagem com apoio de IA",
+   "causa": null,
+   "onda": "Piloto",
+   "inicio": "2026-07-06",
+   "esforco_h": 104,
+   "evita_mes": 0,
+   "horas_mes": 21,
+   "risco": "Alto",
+   "decisao": "fazer"
+  },
+  {
+   "n": 7,
+   "nome": "Aviso de transferência sem confirmação em 24 h",
+   "causa": "R03",
+   "onda": "Onda 3",
+   "inicio": "2026-09-14",
+   "esforco_h": 56,
+   "evita_mes": 15,
+   "horas_mes": 15,
+   "risco": "Baixo",
+   "decisao": "fazer"
+  },
+  {
+   "n": 8,
+   "nome": "Nova rotina de sangria no fechamento de caixa",
+   "causa": "R05",
+   "onda": "Próximo ciclo",
+   "inicio": null,
+   "esforco_h": 140,
+   "evita_mes": 11,
+   "horas_mes": 10,
+   "risco": "Alto",
+   "decisao": "depois"
+  },
+  {
+   "n": 9,
+   "nome": "Trocar a ferramenta de chamados",
+   "causa": null,
+   "onda": "Fora",
+   "inicio": null,
+   "esforco_h": 400,
+   "evita_mes": 0,
+   "horas_mes": 6,
+   "risco": "Alto",
+   "decisao": "fora"
+  }
+ ]
+}

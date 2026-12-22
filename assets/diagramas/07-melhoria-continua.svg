@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="1054" viewBox="0 0 2040 1054" role="img" aria-label="Melhoria contínua — do chamado repetido à causa corrigida">
+<title>Melhoria contínua — do chamado repetido à causa corrigida</title>
+<defs><marker id="seta" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#516477"/></marker></defs>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#142138">Melhoria contínua — do chamado repetido à causa corrigida</text>
+<text x="30" y="76" font-size="16" fill="#4e6076">Fabrício Futagawa · Portfólio BPMN 2.0 · TO-BE demonstrativo · ITIL 4 (Melhoria contínua e Gerenciamento de problemas) · COBIT 2019 DSS03 e MEA01</text>
+<rect x="30" y="110" width="1980" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="30" y="110" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(52.0 180.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-0.0">Usuário da área</tspan></text>
+<rect x="30" y="250" width="1980" height="140" fill="#ffffff" stroke="#b8c9d6"/>
+<rect x="30" y="250" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(52.0 320.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Service Desk</tspan><tspan x="0" dy="15.0">(N1)</tspan></text>
+<rect x="30" y="390" width="1980" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="30" y="390" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(52.0 460.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Ferramenta de</tspan><tspan x="0" dy="15.0">chamados</tspan></text>
+<rect x="30" y="530" width="1980" height="140" fill="#ffffff" stroke="#b8c9d6"/>
+<rect x="30" y="530" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(52.0 600.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Sustentação ERP</tspan><tspan x="0" dy="15.0">(N2)</tspan></text>
+<rect x="30" y="670" width="1980" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="30" y="670" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(52.0 740.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Grupo de</tspan><tspan x="0" dy="15.0">melhoria</tspan></text>
+<polyline points="140.0,180.0 175.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="250.0,215.0 250.0,425.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="325.0,460.0 430.0,460.0 430.0,355.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="505.0,320.0 565.0,320.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="615.0,320.0 695.0,320.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="590.0,345.0 590.0,600.0 695.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="770.0,285.0 770.0,180.0 885.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="845.0,600.0 960.0,600.0 960.0,215.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1035.0,180.0 1135.0,180.0 1135.0,425.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1210.0,460.0 1265.0,460.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1290.0,435.0 1290.0,338.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1290.0,485.0 1290.0,705.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1365.0,740.0 1395.0,740.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1470.0,705.0 1470.0,635.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1545.0,600.0 1650.0,600.0 1650.0,705.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1725.0,740.0 1790.0,740.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1840.0,740.0 1917.0,740.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1815.0,765.0 1815.0,795.0 1470.0,795.0 1470.0,775.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<rect x="624.0" y="296.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="628.0" y="310.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="598.0" y="576.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="602.0" y="590.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
+<rect x="1294.0" y="412.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1298.0" y="426.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
+<rect x="1294.0" y="591.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1298.0" y="605.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="1851.0" y="716.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1855.0" y="730.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="1761.0" y="775.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1765.0" y="789.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
+<circle cx="122" cy="180.0" r="18" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="122.0" y="212.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="middle" dominant-baseline="central"><tspan x="122.0" dy="0.0">Erro ou dúvida</tspan><tspan x="122.0" dy="15.6">no ERP</tspan></text>
+<rect x="175.0" y="145.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="250.0" y="180.0" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="250.0" dy="0.0">Abrir chamado</tspan></text>
+<rect x="175.0" y="425.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="257.0" y="443.1" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="257.0" dy="0.0">IA sugere causa,</tspan><tspan x="257.0" dy="16.9">prioridade e</tspan><tspan x="257.0" dy="16.9">artigo</tspan></text>
+<circle cx="188.0" cy="438.0" r="6" fill="none" stroke="#516477" stroke-width="2" stroke-dasharray="2.4 1.6"/><circle cx="188.0" cy="438.0" r="2.2" fill="#516477"/>
+<rect x="319.0" y="412.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="334.5" y="423.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S1</text>
+<rect x="355.0" y="285.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="430.0" y="311.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="430.0" dy="0.0">Conferir a sugestão</tspan><tspan x="430.0" dy="16.9">e decidir</tspan></text>
+<rect x="499.0" y="272.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="514.5" y="283.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S2</text>
+<path d="M590 295.0 L615.0 320.0 L590 345.0 L565.0 320.0Z" fill="#fff" stroke="#516477" stroke-width="2"/>
+<path d="M582 312.0 L598 328.0 M598 312.0 L582 328.0" stroke="#142138" stroke-width="3" stroke-linecap="round"/>
+<text x="590.0" y="265.2" font-size="12.5" font-weight="600" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="590.0" dy="0.0">Causa já vista em</tspan><tspan x="590.0" dy="15.6">30 dias?</tspan></text>
+<rect x="695.0" y="285.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="770.0" y="311.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="770.0" dy="0.0">Resolver com o</tspan><tspan x="770.0" dy="16.9">artigo da causa</tspan></text>
+<rect x="695.0" y="565.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="770.0" y="591.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="770.0" dy="0.0">Diagnosticar e</tspan><tspan x="770.0" dy="16.9">registrar a causa</tspan></text>
+<rect x="885.0" y="145.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="960.0" y="171.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="960.0" dy="0.0">Confirmar que</tspan><tspan x="960.0" dy="16.9">resolveu</tspan></text>
+<rect x="1060.0" y="425.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1142.0" y="451.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1142.0" dy="0.0">Somar no contador</tspan><tspan x="1142.0" dy="16.9">da causa</tspan></text>
+<circle cx="1073.0" cy="438.0" r="6" fill="none" stroke="#516477" stroke-width="2" stroke-dasharray="2.4 1.6"/><circle cx="1073.0" cy="438.0" r="2.2" fill="#516477"/>
+<path d="M1290 435.0 L1315.0 460.0 L1290 485.0 L1265.0 460.0Z" fill="#fff" stroke="#516477" stroke-width="2"/>
+<path d="M1282 452.0 L1298 468.0 M1298 452.0 L1282 468.0" stroke="#142138" stroke-width="3" stroke-linecap="round"/>
+<text x="1302.0" y="499.2" font-size="12.5" font-weight="600" fill="#142138" text-anchor="start" dominant-baseline="central"><tspan x="1302.0" dy="0.0">Cinco ou mais em</tspan><tspan x="1302.0" dy="15.6">30 dias?</tspan></text>
+<circle cx="1290" cy="320.0" r="18" fill="#fff" stroke="#516477" stroke-width="4.5"/>
+<text x="1317.0" y="312.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="start" dominant-baseline="central"><tspan x="1317.0" dy="0.0">Chamado</tspan><tspan x="1317.0" dy="15.6">encerrado</tspan></text>
+<rect x="1215.0" y="705.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1290.0" y="723.1" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1290.0" dy="0.0">Abrir item no</tspan><tspan x="1290.0" dy="16.9">registro de</tspan><tspan x="1290.0" dy="16.9">melhorias</tspan></text>
+<rect x="1359.0" y="692.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="1374.5" y="703.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S3</text>
+<rect x="1395.0" y="705.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1470.0" y="731.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1470.0" dy="0.0">Priorizar na</tspan><tspan x="1470.0" dy="16.9">reunião da quinzena</tspan></text>
+<rect x="1395.0" y="565.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1470.0" y="591.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1470.0" dy="0.0">Corrigir a causa</tspan><tspan x="1470.0" dy="16.9">por GMUD</tspan></text>
+<rect x="1539.0" y="552.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="1554.5" y="563.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S4</text>
+<rect x="1575.0" y="705.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1650.0" y="731.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1650.0" dy="0.0">Medir por três</tspan><tspan x="1650.0" dy="16.9">meses</tspan></text>
+<rect x="1719.0" y="692.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="1734.5" y="703.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S5</text>
+<path d="M1815 715.0 L1840.0 740.0 L1815 765.0 L1790.0 740.0Z" fill="#fff" stroke="#516477" stroke-width="2"/>
+<path d="M1807 732.0 L1823 748.0 M1823 732.0 L1807 748.0" stroke="#142138" stroke-width="3" stroke-linecap="round"/>
+<text x="1815.0" y="693.0" font-size="12.5" font-weight="600" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1815.0" dy="0.0">A repetição caiu?</tspan></text>
+<circle cx="1935" cy="740.0" r="18" fill="#fff" stroke="#516477" stroke-width="4.5"/>
+<text x="1935.0" y="772.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="middle" dominant-baseline="central"><tspan x="1935.0" dy="0.0">Melhoria vira</tspan><tspan x="1935.0" dy="15.6">padrão</tspan></text>
+<text x="30" y="850" font-size="15" font-weight="700" fill="#142138">Controles propostos no TO-BE</text>
+<rect x="30.0" y="866.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="877.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S1</text>
+<text x="78" y="882" font-size="14" fill="#142138">A IA só sugere. O texto vai com CPF, telefone e nome mascarados.</text>
+<rect x="30.0" y="896.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="907.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S2</text>
+<text x="78" y="912" font-size="14" fill="#142138">O analista decide, e cada aceite ou correção fica registrado. Chamado P1 não espera a sugestão.</text>
+<rect x="30.0" y="926.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="937.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S3</text>
+<text x="78" y="942" font-size="14" fill="#142138">Cinco chamados da mesma causa em 30 dias abrem um item com dono, prazo, linha de base e meta.</text>
+<rect x="30.0" y="956.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="967.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S4</text>
+<text x="78" y="972" font-size="14" fill="#142138">A correção passa por homologação e GMUD, com plano de reversão.</text>
+<rect x="30.0" y="986.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="997.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S5</text>
+<text x="78" y="1002" font-size="14" fill="#142138">A melhoria só encerra depois de três meses medidos dentro da meta.</text>
+</svg>

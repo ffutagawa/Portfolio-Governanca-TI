@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_07" targetNamespace="https://example.org/portfolio-bpmn" exporter="Portfolio demonstrativo" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_1" name="Do chamado repetido à causa corrigida" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" name="Do chamado repetido à causa corrigida" isExecutable="false">
+    <bpmn:documentation>Estudo demonstrativo TO-BE. Não representa processo implantado. Atender o chamado, contar quantas vezes a mesma causa voltou e transformar a repetição em melhoria com dono, prazo e medição. A IA apoia a triagem; a decisão é do analista. Referências: ITIL 4, práticas de Melhoria contínua e Gerenciamento de problemas; COBIT 2019, DSS03 e MEA01.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="Usuário da área">
+        <bpmn:flowNodeRef>inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>abrir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>confirmar</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Service Desk (N1)">
+        <bpmn:flowNodeRef>conferir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_vista</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>artigo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_chamado</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Ferramenta de chamados">
+        <bpmn:flowNodeRef>sugerir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>somar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_cinco</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Sustentação ERP (N2)">
+        <bpmn:flowNodeRef>diagnosticar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>corrigir</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_4" name="Grupo de melhoria">
+        <bpmn:flowNodeRef>item</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>priorizar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>medir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_caiu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_melhoria</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="inicio" name="Erro ou dúvida no ERP">
+      <bpmn:documentation>Alguém da loja, do centro de distribuição ou da matriz não consegue seguir com o trabalho.</bpmn:documentation>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="abrir" name="Abrir chamado">
+      <bpmn:documentation>Informar o que tentou fazer, o número do documento e a mensagem de erro.</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="sugerir" name="IA sugere causa, prioridade e artigo">
+      <bpmn:documentation>A IA lê o texto do chamado, já com dados pessoais mascarados, e sugere causa, prioridade e artigo da base (S1).</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="conferir" name="Conferir a sugestão e decidir">
+      <bpmn:documentation>O analista aceita ou corrige cada sugestão. O registro alimenta a taxa de acerto da IA. Chamado P1 não espera a sugestão (S2).</bpmn:documentation>
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_vista" name="Causa já vista em 30 dias?" gatewayDirection="Diverging">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="artigo" name="Resolver com o artigo da causa">
+      <bpmn:documentation>A solução já é conhecida. O N1 aplica o roteiro no primeiro contato.</bpmn:documentation>
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="diagnosticar" name="Diagnosticar e registrar a causa">
+      <bpmn:documentation>Causa nova: a sustentação investiga, resolve e registra a causa para que o próximo caso seja reconhecido.</bpmn:documentation>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="confirmar" name="Confirmar que resolveu">
+      <bpmn:documentation>Quem abriu o chamado refaz a operação e confirma.</bpmn:documentation>
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="somar" name="Somar no contador da causa">
+      <bpmn:documentation>A ferramenta conta quantos chamados da mesma causa entraram nos últimos 30 dias, em todas as lojas.</bpmn:documentation>
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_cinco" name="Cinco ou mais em 30 dias?" gatewayDirection="Diverging">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="fim_chamado" name="Chamado encerrado">
+      <bpmn:incoming>f11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="item" name="Abrir item no registro de melhorias">
+      <bpmn:documentation>A repetição vira item com causa, dono, prazo, linha de base e meta (S3). COBIT DSS03.</bpmn:documentation>
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="priorizar" name="Priorizar na reunião da quinzena">
+      <bpmn:documentation>Comparar horas devolvidas, esforço e risco. O que não entra agora fica no registro com o motivo.</bpmn:documentation>
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:incoming>f18</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="corrigir" name="Corrigir a causa por GMUD">
+      <bpmn:documentation>Homologar, aplicar com plano de reversão e avisar quem usa (S4). COBIT BAI06.</bpmn:documentation>
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="medir" name="Medir por três meses">
+      <bpmn:documentation>Acompanhar a quantidade de chamados da causa. A melhoria só encerra depois de três meses dentro da meta (S5). COBIT MEA01.</bpmn:documentation>
+      <bpmn:incoming>f15</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_caiu" name="A repetição caiu?" gatewayDirection="Diverging">
+      <bpmn:incoming>f16</bpmn:incoming>
+      <bpmn:outgoing>f17</bpmn:outgoing>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="fim_melhoria" name="Melhoria vira padrão">
+      <bpmn:incoming>f17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="inicio" targetRef="abrir" />
+    <bpmn:sequenceFlow id="f2" sourceRef="abrir" targetRef="sugerir" />
+    <bpmn:sequenceFlow id="f3" sourceRef="sugerir" targetRef="conferir" />
+    <bpmn:sequenceFlow id="f4" sourceRef="conferir" targetRef="g_vista" />
+    <bpmn:sequenceFlow id="f5" name="Sim" sourceRef="g_vista" targetRef="artigo" />
+    <bpmn:sequenceFlow id="f6" name="Não" sourceRef="g_vista" targetRef="diagnosticar" />
+    <bpmn:sequenceFlow id="f7" sourceRef="artigo" targetRef="confirmar" />
+    <bpmn:sequenceFlow id="f8" sourceRef="diagnosticar" targetRef="confirmar" />
+    <bpmn:sequenceFlow id="f9" sourceRef="confirmar" targetRef="somar" />
+    <bpmn:sequenceFlow id="f10" sourceRef="somar" targetRef="g_cinco" />
+    <bpmn:sequenceFlow id="f11" name="Não" sourceRef="g_cinco" targetRef="fim_chamado" />
+    <bpmn:sequenceFlow id="f12" name="Sim" sourceRef="g_cinco" targetRef="item" />
+    <bpmn:sequenceFlow id="f13" sourceRef="item" targetRef="priorizar" />
+    <bpmn:sequenceFlow id="f14" sourceRef="priorizar" targetRef="corrigir" />
+    <bpmn:sequenceFlow id="f15" sourceRef="corrigir" targetRef="medir" />
+    <bpmn:sequenceFlow id="f16" sourceRef="medir" targetRef="g_caiu" />
+    <bpmn:sequenceFlow id="f17" name="Sim" sourceRef="g_caiu" targetRef="fim_melhoria" />
+    <bpmn:sequenceFlow id="f18" name="Não" sourceRef="g_caiu" targetRef="priorizar" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">
+        <dc:Bounds x="30" y="110" width="1980" height="700" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="60" y="110" width="1950" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="60" y="250" width="1950" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="60" y="390" width="1950" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="60" y="530" width="1950" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true">
+        <dc:Bounds x="60" y="670" width="1950" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio">
+        <dc:Bounds x="104" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="abrir_di" bpmnElement="abrir">
+        <dc:Bounds x="175" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sugerir_di" bpmnElement="sugerir">
+        <dc:Bounds x="175" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="conferir_di" bpmnElement="conferir">
+        <dc:Bounds x="355" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_vista_di" bpmnElement="g_vista" isMarkerVisible="true">
+        <dc:Bounds x="565" y="295" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="artigo_di" bpmnElement="artigo">
+        <dc:Bounds x="695" y="285" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="diagnosticar_di" bpmnElement="diagnosticar">
+        <dc:Bounds x="695" y="565" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="confirmar_di" bpmnElement="confirmar">
+        <dc:Bounds x="885" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="somar_di" bpmnElement="somar">
+        <dc:Bounds x="1060" y="425" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_cinco_di" bpmnElement="g_cinco" isMarkerVisible="true">
+        <dc:Bounds x="1265" y="435" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_chamado_di" bpmnElement="fim_chamado">
+        <dc:Bounds x="1272" y="302" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="item_di" bpmnElement="item">
+        <dc:Bounds x="1215" y="705" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="priorizar_di" bpmnElement="priorizar">
+        <dc:Bounds x="1395" y="705" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="corrigir_di" bpmnElement="corrigir">
+        <dc:Bounds x="1395" y="565" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="medir_di" bpmnElement="medir">
+        <dc:Bounds x="1575" y="705" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_caiu_di" bpmnElement="g_caiu" isMarkerVisible="true">
+        <dc:Bounds x="1790" y="715" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_melhoria_di" bpmnElement="fim_melhoria">
+        <dc:Bounds x="1917" y="722" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="140" y="180" />
+        <di:waypoint x="175" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="250" y="215" />
+        <di:waypoint x="250" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="325" y="460" />
+        <di:waypoint x="430" y="460" />
+        <di:waypoint x="430" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="505" y="320" />
+        <di:waypoint x="565" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="615" y="320" />
+        <di:waypoint x="695" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="628" y="296" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="590" y="345" />
+        <di:waypoint x="590" y="600" />
+        <di:waypoint x="695" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="602" y="576" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="770" y="285" />
+        <di:waypoint x="770" y="180" />
+        <di:waypoint x="885" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="845" y="600" />
+        <di:waypoint x="960" y="600" />
+        <di:waypoint x="960" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1035" y="180" />
+        <di:waypoint x="1135" y="180" />
+        <di:waypoint x="1135" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1210" y="460" />
+        <di:waypoint x="1265" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1290" y="435" />
+        <di:waypoint x="1290" y="338" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1298" y="412" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1290" y="485" />
+        <di:waypoint x="1290" y="705" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1298" y="591" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1365" y="740" />
+        <di:waypoint x="1395" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1470" y="705" />
+        <di:waypoint x="1470" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1545" y="600" />
+        <di:waypoint x="1650" y="600" />
+        <di:waypoint x="1650" y="705" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1725" y="740" />
+        <di:waypoint x="1790" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="1840" y="740" />
+        <di:waypoint x="1917" y="740" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1855" y="716" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="1815" y="765" />
+        <di:waypoint x="1815" y="795" />
+        <di:waypoint x="1470" y="795" />
+        <di:waypoint x="1470" y="775" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1765" y="775" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

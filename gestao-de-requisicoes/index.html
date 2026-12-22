@@ -7,31 +7,39 @@
   <meta name="theme-color" content="#0c1629">
   <title>Gestão de requisições de ERP | Fabrício Futagawa</title>
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/figuras.css?v=3">
+  <script src="../assets/site.js?v=3" defer></script>
 </head>
 <body class="case">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tk" overflow="visible"><path d="M-9-8H9a3 3 0 0 1 3 3v2.4a2.6 2.6 0 0 0 0 5.2V5a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3V2.6a2.6 2.6 0 0 0 0-5.2V-5a3 3 0 0 1 3-3z"/></symbol></svg>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="../" aria-label="Fabrício Futagawa, início"><span class="mark">FF</span><span>Fabrício Futagawa<small>Portfólio BPMN</small></span></a>
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">FF</span><span>Fabrício Futagawa<small>Portfólio profissional</small></span></a>
       <nav aria-label="Navegação principal">
         <a href="../#projetos" aria-current="true">Projetos</a>
         <a href="../#sobre">Sobre mim</a>
       </nav>
     </div>
   </header>
-  <main id="conteudo" class="rose">
-      <section class="case-hero">
+  <main id="conteudo" class="mint">
+      <section class="case-hero com-figura">
         <div class="wrap">
           <nav class="breadcrumbs" aria-label="Localização"><a href="../#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Requisições</span></nav>
           <div class="case-title-grid">
             <div>
               <p class="eyebrow"><span class="rule"></span> Atendimento de serviços</p>
               <h1>Gestão de requisições de ERP</h1>
-              <p>Catálogo, triagem e atendimento de requisições, com a decisão entre requisição padrão e mudança aplicada a uma exigência legal (CBS/IBS).</p>
+              <p class="lead">Catálogo, triagem e atendimento de requisições, com a decisão entre requisição padrão e mudança aplicada a uma exigência legal (CBS/IBS).</p>
+              <a class="button button-primary" href="../assets/modelos/05-gestao-requisicoes.bpmn" download><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> Baixar modelo BPMN</a>
             </div>
-            <a class="button button-primary" href="../assets/modelos/05-gestao-requisicoes.bpmn" download><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> Baixar modelo BPMN</a>
+            <figure class="abre-fig" data-abre-fig>
+              <div class="abre-fig-topo"><span>Cada peça é um pedido</span><div class="troca" role="group" aria-label="Comparar antes e depois"><button type="button" data-depois="0" aria-pressed="true">Antes</button><button type="button" data-depois="1" aria-pressed="false">Depois</button></div></div>
+              <div class="painel"><!-- figura:requisicoes --><svg class="fig f-requisicoes" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><path class="faixa um" d="M25 0h310a9 9 0 0 1 9 9v26a8 8 0 0 0 0 16v26a9 9 0 0 1-9 9h-310a9 9 0 0 1-9-9v-26a8 8 0 0 0 0-16v-26a9 9 0 0 1 9-9z"/><path class="faixa dois" d="M25 0h310a9 9 0 0 1 9 9v26a8 8 0 0 0 0 16v26a9 9 0 0 1-9 9h-310a9 9 0 0 1-9-9v-26a8 8 0 0 0 0-16v-26a9 9 0 0 1 9-9z"/><text x="36" y="98" class="a forte">Fila única</text><text x="36" y="36" class="d forte">Pedido padrão: catálogo</text><text x="36" y="140" class="d forte">Exigência legal: mudança</text><use href="#tk" class="t al db" style="--a:42px,126px;--b:48px,68px;--sa:0.82;--sb:0.88"/><use href="#tk" class="t al db" style="--a:65px,126px;--b:72px,68px;--sa:0.82;--sb:0.88;--d:0.02s"/><use href="#tk" class="t al db" style="--a:88px,126px;--b:96px,68px;--sa:0.82;--sb:0.88;--d:0.04s"/><use href="#tk" class="t al db" style="--a:111px,126px;--b:120px,68px;--sa:0.82;--sb:0.88;--d:0.06s"/><use href="#tk" class="t al db" style="--a:134px,126px;--b:144px,68px;--sa:0.82;--sb:0.88;--d:0.08s"/><use href="#tk" class="t al db" style="--a:157px,126px;--b:168px,68px;--sa:0.82;--sb:0.88;--d:0.10s"/><use href="#tk" class="t al db" style="--a:180px,126px;--b:192px,68px;--sa:0.82;--sb:0.88;--d:0.12s"/><use href="#tk" class="t al db" style="--a:226px,126px;--b:216px,68px;--sa:0.82;--sb:0.88;--d:0.14s"/><use href="#tk" class="t al db" style="--a:249px,126px;--b:240px,68px;--sa:0.82;--sb:0.88;--d:0.16s"/><use href="#tk" class="t al db" style="--a:272px,126px;--b:264px,68px;--sa:0.82;--sb:0.88;--d:0.18s"/><use href="#tk" class="t al db" style="--a:295px,126px;--b:288px,68px;--sa:0.82;--sb:0.88;--d:0.20s"/><use href="#tk" class="t al db" style="--a:318px,126px;--b:312px,68px;--sa:0.82;--sb:0.88;--d:0.22s"/><path class="d trilho" d="M123 169H139"/><circle class="d no" cx="164" cy="169" r="8"/><path class="d visto2" d="M160 169l3 3.2 5.4-6.4"/><text x="164" y="193" text-anchor="middle" class="d men">Análise</text><path class="d trilho" d="M187 169H203"/><circle class="d no" cx="228" cy="169" r="8"/><path class="d visto2" d="M224 169l3 3.2 5.4-6.4"/><text x="228" y="193" text-anchor="middle" class="d men">Teste</text><path class="d trilho" d="M251 169H267"/><circle class="d no" cx="292" cy="169" r="8"/><path class="d visto2" d="M288 169l3 3.2 5.4-6.4"/><text x="292" y="193" text-anchor="middle" class="d men">GMUD</text><g class="legal"><use href="#tk" class="t ar dr" style="--a:0px,0px;--b:0px,0px"/><text class="d" text-anchor="middle" y="1.8">CBS/IBS</text></g></svg><p class="fig-leg"><span class="a"><b>Antes</b> Tudo entra na mesma fila.</span> <span class="d"><b>Depois</b> Pedido simples anda. Exigência legal vira mudança.</span></p><!-- /figura --></div>
+            </figure>
           </div>
         </div>
       </section>
@@ -57,7 +65,7 @@
         <section class="case-section" id="processo">
           <div class="section-title case-heading"><h2>Desenho do processo</h2><p>Compare o cenário de partida com o fluxo proposto.</p></div>
           <div class="process-box" data-process>
-            <div class="view-switch" aria-label="Visão do processo">
+            <div class="view-switch" role="group" aria-label="Visão do processo">
               <button type="button" data-view="asis" aria-controls="asis" aria-pressed="false">AS-IS <small>Cenário de partida</small></button>
               <button type="button" data-view="tobe" aria-controls="tobe" aria-pressed="true">TO-BE <small>Fluxo proposto</small></button>
             </div>
@@ -71,7 +79,7 @@
               <div class="viewer" data-viewer>
     <div class="viewer-toolbar">
       <div class="viewer-label"><strong>Diagrama do processo</strong><span>BPMN 2.0 · TO-BE</span></div>
-      <div class="viewer-actions" aria-label="Controles do diagrama">
+      <div class="viewer-actions" role="group" aria-label="Controles do diagrama">
         <button type="button" data-action="out" aria-label="Reduzir zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
         <output aria-live="polite" data-scale></output>
         <button type="button" data-action="in" aria-label="Aumentar zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -91,6 +99,7 @@
               <h3 class="controls-title">Controles e evidências</h3>
               <ul class="control-grid"><li><strong>Classificar a requisição</strong><p>Aplicar os critérios de requisição padrão: procedimento documentado, baixo risco, pré-aprovação e nenhuma alteração fora de faixa.</p><span><b>Evidência.</b> Decisão registrada com os critérios aplicados.</span></li><li><strong>Atender pelo catálogo</strong><p>Itens padrão têm aprovador, roteiro e SLA definidos, como carga de classificação tributária ou ambiente de homologação.</p><span><b>Evidência.</b> Aprovação, quando houver, e tempo de atendimento.</span></li><li><strong>Tratar como mudança o que não é padrão</strong><p>A exigência legal abre uma RFC, passa por testes, GMUD por onda e plano de reversão, e a requisição acompanha o status.</p><span><b>Evidência.</b> Matriz norma, requisito, teste, evidência e GMUD.</span></li></ul>
             </div>
+          </div>
         </section>
         <section class="case-section" id="indicadores">
           <div class="section-title case-heading"><h2>Resultados esperados</h2><p>Hipóteses para testar em um piloto, com linha de base e metas acordadas com o negócio.</p></div>
@@ -108,8 +117,13 @@
           <p class="source-note">Estudo demonstrativo elaborado com apoio de IA. Modelo BPMN 2.0 para revisão no Bizagi Modeler. Importação no aplicativo e medição em operação ainda pendentes.</p>
           <p class="source-note"><strong>Caso CBS/IBS.</strong> Normas e prazos são reais, consultados em 07/12/2026 (Ato Conjunto RFB/CGIBS nº 4/2026) e podem mudar. Clientes, status e números são fictícios. Documentos, matriz de rastreabilidade, consultas SQL e painel estão no <a href="https://github.com/ffutagawa/Requisicao-legal-cbs-ibs" target="_blank" rel="noopener">repositório do projeto</a>. Não é consultoria tributária.</p>
         </section>
-        <nav class="case-next" aria-label="Navegação entre projetos"><a href="../#projetos">Todos os projetos</a><a href="../central-de-servicos-erp/"><small>Próximo estudo</small><strong>Central de serviços de ERP</strong></a></nav>
       </div>
+    <nav class="proximo" aria-label="Navegação entre projetos">
+      <div class="wrap proximo-grade">
+        <div><p>Próximo estudo</p><h2><a href="../central-de-servicos-erp/">Central de serviços de ERP</a></h2><a class="proximo-todos" href="../#projetos">Ver todos os projetos</a></div>
+        <div class="painel"><!-- figura:central --><svg class="fig f-central" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><path class="trilho" d="M14 190H346"/><g class="peca al db" style="--x:58px;--xb:62px;--q:0.0deg;--d:0.30s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Pedido</text></g><g class="peca al db" style="--x:108px;--xb:112px;--q:0.0deg;--d:0.30s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Recebimento</text></g><g class="peca ar db" style="--x:162px;--xb:162px;--q:31.8deg;--d:0.21s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Nota</text></g><g class="peca ar db" style="--x:212px;--xb:212px;--q:27.0deg;--d:0.14s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Estoque</text></g><g class="peca ar db" style="--x:262px;--xb:262px;--q:21.4deg;--d:0.07s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Fiscal</text></g><g class="peca ar db" style="--x:312px;--xb:312px;--q:15.0deg;--d:0.00s"><path d="M-28 -128h22a6 6 0 0 1 6 6v53a5 5 0 0 0 0 10v53a6 6 0 0 1-6 6h-22a6 6 0 0 1-6-6v-53a5 5 0 0 0 0-10v-53a6 6 0 0 1 6-6z"/><text transform="translate(-12.4 -64) rotate(-90)" text-anchor="middle">Pagamento</text></g><path class="d chave" d="M29 53v-9H161v9"/><text x="29" y="33" class="d forte">conferência em três vias</text></svg><p class="fig-leg"><span class="a"><b>Antes</b> Uma nota sem conferência derruba o resto.</span> <span class="d"><b>Depois</b> Pedido, recebimento e nota batem antes de seguir.</span></p><!-- /figura --></div>
+      </div>
+    </nav>
     </main>
   <footer>
     <div class="wrap footer-row">

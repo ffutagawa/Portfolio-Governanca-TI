@@ -4,6 +4,7 @@ Estudos demonstrativos de gestão de serviços de TI, inspirados na minha experi
 
 | Estudo de caso | O que demonstro | Diagrama e modelo |
 | --- | --- | --- |
+| [Diagnóstico de governança com COBIT 2019](https://ffutagawa.github.io/Portfolio-Governanca-TI/diagnostico-cobit-2019/) | Quatro objetivos do COBIT, a lacuna de cada um, a evidência esperada e um plano de ação de 90 dias. | Página do estudo |
 | Gestão de incidentes de ERP | Triagem por impacto e urgência, escalonamento e validação da restauração com o negócio. | [Diagrama](assets/diagramas/01-gestao-incidentes.svg) · [BPMN](assets/modelos/01-gestao-incidentes.bpmn) |
 | Gestão de mudanças de TI (GMUD) | Avaliação de risco, autorização, testes e plano de reversão. | [Diagrama](assets/diagramas/02-gestao-mudancas.svg) · [BPMN](assets/modelos/02-gestao-mudancas.bpmn) |
 | Análise de problemas recorrentes | Investigação de causa raiz, reavaliação de pendências e verificação de eficácia. | [Diagrama](assets/diagramas/03-gestao-problemas.svg) · [BPMN](assets/modelos/03-gestao-problemas.bpmn) |
@@ -15,6 +16,16 @@ Estudos demonstrativos de gestão de serviços de TI, inspirados na minha experi
 Os cenários AS-IS são hipotéticos. Os diagramas TO-BE representam propostas, e os indicadores foram definidos para uma futura avaliação em piloto. Os arquivos BPMN 2.0 estão disponíveis para revisão no Bizagi Modeler.
 
 O estudo de nível de serviço fecha o ciclo com os outros projetos: ele usa as metas do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla) e mostra o gatilho que leva um desvio recorrente a um projeto como o [DMAIC de SLA fiscal](https://github.com/ffutagawa/DMAIC-sla-fiscal). O modelo e o diagrama são gerados por `scripts/gerar_nivel_servico.py`; os da central de serviços, por `scripts/gerar_central_servicos.py`.
+
+## As figuras do site
+
+Todas as figuras usam a mesma peça, um chamado, e mostram o antes e o depois. Elas são desenhadas por um script, em SVG, e animadas só com CSS:
+
+```sh
+python scripts/figuras.py    # redesenha as figuras em todas as páginas
+```
+
+As figuras do painel e do nível de serviço usam os 90 incidentes fictícios do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla). Na abertura da página inicial, os 175 chamados representam o volume mensal aproximado da minha experiência em sustentação; a divisão em grupos é ilustrativa. A fonte Manrope é distribuída com o site sob a licença SIL OFL (`assets/fontes/LICENCA-MANROPE.txt`).
 
 ## Melhoria contínua: como os números são feitos
 

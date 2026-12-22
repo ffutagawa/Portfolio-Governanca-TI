@@ -4,7 +4,8 @@ document.documentElement.classList.add('js');
 (function () {
   const root = document.documentElement;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
-  const modes = ['auto', 'light', 'dark'];
+  // do automático, o primeiro clique vai para o tema contrário ao que está na tela
+  const modes = media.matches ? ['auto', 'light', 'dark'] : ['auto', 'dark', 'light'];
   const names = { auto: 'Automático', light: 'Claro', dark: 'Escuro' };
   const icons = {
     auto: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
@@ -33,7 +34,16 @@ document.documentElement.classList.add('js');
     button.addEventListener('click', () => {
       mode = modes[(modes.indexOf(mode) + 1) % modes.length];
       save(mode);
-      apply();
+      const antes = root.dataset.theme;
+      const depois = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode;
+      if (antes === depois || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+      // o tema novo se abre em círculo a partir do botão
+      const b = button.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('trocando-tema');
+      const passagem = document.startViewTransition(apply);
+      passagem.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${raio}px at ${x}px ${y}px)`] }, { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+      passagem.finished.catch(() => {}).finally(() => root.classList.remove('trocando-tema'));
     });
     row.append(button);
   }
@@ -156,3 +166,58 @@ if (processBox) {
     diagram.classList.remove('dragging');
   });
 }
+
+/* Abertura dos estudos: a figura mostra o antes, passa para o depois e obedece ao botão */
+for (const caixa of document.querySelectorAll('[data-abre-fig]')) {
+  const painel = caixa.querySelector('.painel');
+  const chaves = [...caixa.querySelectorAll('[data-depois]')];
+  let mexeu = false;
+  const mudar = (v) => { painel.classList.toggle('dep', v); chaves.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.depois === '1') === v))); };
+  chaves.forEach((b) => b.addEventListener('click', () => { mexeu = true; mudar(b.dataset.depois === '1'); }));
+  setTimeout(() => { if (!mexeu) mudar(true); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1300);
+}
+
+/* Menu do estudo: marca a seção visível (o estudo de melhoria contínua tem o próprio) */
+(() => {
+  const menu = document.querySelector('.case-menu:not(.mc-menu)');
+  if (!menu) return;
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const alvos = links.map((a) => document.querySelector(a.getAttribute('href')));
+  let espera = false;
+  const marcar = () => {
+    espera = false;
+    const fim = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let atual = -1;
+    alvos.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .34) atual = i; });
+    if (fim) atual = alvos.length - 1;
+    links.forEach((a, i) => { if (i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', () => { if (!espera) { espera = true; requestAnimationFrame(marcar); } }, { passive: true });
+  marcar();
+})();
+
+/* Chamada do próximo estudo: a figura passa ao depois quando aparece na tela */
+{
+  const chamada = document.querySelector('.proximo .painel');
+  if (chamada) new IntersectionObserver(([e], olho) => { if (e.isIntersecting) { olho.disconnect(); setTimeout(() => chamada.classList.add('dep'), 700); } }, { threshold: .6 }).observe(chamada);
+}
+
+/* Passagem entre páginas: a figura clicada (no cartão ou na chamada do próximo) vira a figura de abertura do estudo */
+(() => {
+  const limpa = (u) => new URL(u, location.href).pathname.replace(/index\.html$/, '');
+  const figura = (u) => {
+    if (!u) return null;
+    const link = [...document.querySelectorAll('.est h3 a, .proximo h2 a')].find((a) => limpa(a.href) === limpa(u));
+    return link?.closest('.est, .proximo').querySelector('.painel');
+  };
+  const nomear = (alvo, passagem) => {
+    if (!alvo || !passagem) return;
+    const abertura = document.querySelector('.abre-fig .painel, .mc-cem');   // só uma figura por vez pode ter o nome
+    if (abertura) abertura.style.viewTransitionName = 'none';
+    alvo.style.viewTransitionName = 'figura';
+    passagem.ready?.catch(() => {});
+    passagem.finished.catch(() => {}).finally(() => { alvo.style.viewTransitionName = ''; if (abertura) abertura.style.viewTransitionName = ''; });
+  };
+  addEventListener('pageswap', (e) => nomear(figura(e.activation?.entry?.url), e.viewTransition));
+  addEventListener('pagereveal', (e) => { if (document.querySelector('.grade')) nomear(figura(window.navigation?.activation?.from?.url), e.viewTransition); });
+})();

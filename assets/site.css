@@ -1,3 +1,12 @@
+@font-face { font-family: "Manrope"; src: url("fontes/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("fontes/manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+
+/* Passagem entre páginas: a figura do cartão vira a figura de abertura do estudo */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .24s; }
+::view-transition-group(figura) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, .9, .25, 1); }
+::view-transition-old(figura), ::view-transition-new(figura) { height: 100%; object-fit: cover; }
+
 :root {
   color-scheme: light;
   --ink: #142138;
@@ -41,8 +50,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible, .diagram-scroll:fo
 svg { display: block; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; top: 12px; left: 12px; padding: 10px 14px; background: white; z-index: 9; }
-.eyebrow { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 750; }
-.rule { display: inline-block; margin-right: 9px; width: 25px; height: 2px; background: currentColor; vertical-align: middle; }
+.eyebrow { font-size: .95rem; font-weight: 680; }
+.rule { display: none; }
 .mint { --accent: #126950; --tint: #e7f7f0; --edge: #b8e4d3; --monitor: #7de8c8; }
 .violet { --accent: #5940a0; --tint: #f1edfd; --edge: #dcd2f7; --monitor: #c3aafd; }
 .blue { --accent: #235d99; --tint: #eaf4fe; --edge: #c2dcf6; --monitor: #8dcafa; }
@@ -329,6 +338,7 @@ tbody td:last-child { width: 28%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* Consultas SQL */
@@ -342,3 +352,78 @@ pre.sql { overflow-x: auto; margin: 0 0 1rem; padding: 14px 16px; background: va
 .shot img { display: block; width: 100%; height: auto; border-radius: 7px; }
 .shot figcaption { margin-top: 9px; font-size: .9rem; color: var(--muted); }
 .outcomes a { color: var(--accent); font-weight: 650; text-underline-offset: 3px; }
+
+/* Botão de dois estados (Antes e Depois) */
+.troca { display: none; }
+.js .troca { display: inline-flex; flex: 0 0 auto; padding: 3px; gap: 3px; border: 1px solid var(--ctl-border); border-radius: 11px; background: var(--surface-3); }
+.troca button { min-height: 38px; border: 0; border-radius: 8px; padding: 0 16px; background: transparent; color: var(--text2); font-size: .92rem; font-weight: 700; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.troca button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.js .abre .troca, .js .case-hero .troca { border-color: #34475f; background: #0c182b; }
+.abre .troca button, .case-hero .troca button { color: #b9c8db; }
+.abre .troca button[aria-pressed="true"], .case-hero .troca button[aria-pressed="true"] { background: #dce8f5; color: #10203a; }
+
+/* Abertura dos estudos: texto de um lado, figura do outro */
+.case-hero.com-figura { padding-bottom: 46px; }
+.com-figura .breadcrumbs { margin-bottom: 22px; }
+.com-figura .case-title-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5.4vw, 78px); }
+.com-figura h1 { max-width: 13ch; font-size: clamp(2.45rem, 4.9vw, 4.1rem); font-weight: 780; letter-spacing: -.055em; line-height: 1.02; text-wrap: balance; }
+.com-figura .case-title-grid .lead { max-width: 52ch; font-size: 1.12rem; color: #c9d6e7; text-wrap: pretty; }
+.com-figura .button { margin-top: 26px; }
+.abre-fig { margin: 0; min-width: 0; }
+.abre-fig-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; margin-bottom: 12px; color: #aebed3; font-size: .93rem; }
+.abre-fig .painel { border: 1px solid #2c405c; box-shadow: 0 26px 60px #050d1b73; view-transition-name: figura; }
+.abre-fig .fig { padding: 10px 12px 0; }
+.abre-fig .fig-leg { padding: 2px 28px 24px; font-size: 1.1rem; }
+
+/* Menu do estudo: fica no topo e marca a seção em que a pessoa está */
+.case-menu { position: sticky; top: 0; z-index: 6; }
+.case-menu a { padding-block: 3px; border-bottom: 2px solid transparent; }
+.case-menu a:hover { color: var(--accent); }
+.case-menu a[aria-current] { color: var(--accent); border-color: currentColor; }
+.case-section { scroll-margin-top: 74px; }
+
+@media (max-width: 900px) {
+  .com-figura .case-title-grid { grid-template-columns: minmax(0, 1fr); }
+  .com-figura h1 { max-width: 17ch; }
+  .abre-fig { max-width: 620px; }
+}
+@media (max-width: 520px) {
+  .case-menu nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .case-menu nav::-webkit-scrollbar { display: none; }
+  .case-menu a { white-space: nowrap; }
+  .abre-fig .fig { padding: 6px 4px 0; }
+  .abre-fig .fig-leg { padding: 0 20px 18px; font-size: 1rem; }
+}
+/* enquanto o tema troca, só o círculo se mexe */
+.trocando-tema::view-transition-old(root), .trocando-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.trocando-tema .painel { view-transition-name: none !important; }
+
+/* Cabeçalho em telas estreitas: uma linha só */
+.top nav a, .brand { white-space: nowrap; }
+@media (max-width: 640px) {
+  .top nav { gap: 15px; }
+  .theme-toggle { width: 38px; margin-left: 6px; padding: 0; justify-content: center; }
+  .theme-toggle span { display: none; }
+}
+@media (max-width: 520px) {
+  .brand small { display: none; }
+  .top nav a[href="#contato"] { display: none; }   /* no celular o contato já está no botão flutuante */
+}
+@media (max-width: 359px) { .brand { font-size: 0; } }
+[data-theme="dark"] .est .painel { box-shadow: inset 0 0 0 1px #22334d; }
+
+/* Fim do estudo: chamada para o próximo, com a figura dele */
+.proximo { background: var(--mint); color: #0b2a2d; }
+.proximo :focus-visible { outline-color: #0b2a2d; }
+.proximo-grade { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 30px clamp(30px, 6vw, 84px); padding-block: clamp(36px, 6vh, 60px); }
+.proximo p:not(.fig-leg) { color: #17474a; font-size: 1.05rem; font-weight: 600; }
+.proximo h2 { margin: 8px 0 20px; max-width: 14ch; font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 780; letter-spacing: -.055em; line-height: 1.03; text-wrap: balance; }
+.proximo h2 a { text-decoration: none; }
+.proximo h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.proximo h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.proximo-todos { position: relative; z-index: 2; font-weight: 700; text-underline-offset: 4px; }
+.proximo .fig { padding: 8px 10px 0; }
+.proximo .f-melhoria { width: 78%; margin-inline: auto; }
+.case-content { padding-bottom: 30px; }
+.case-content > .case-section:last-of-type { border-bottom: 0; margin-bottom: 0; }
+@media (max-width: 760px) { .proximo-grade { grid-template-columns: minmax(0, 1fr); } .proximo .painel { max-width: 460px; } }

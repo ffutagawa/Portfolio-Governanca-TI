@@ -7,31 +7,39 @@
   <meta name="theme-color" content="#0c1629">
   <title>Gestão de mudanças de TI | Fabrício Futagawa</title>
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/site.css">
-  <script src="../assets/site.js" defer></script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/figuras.css?v=3">
+  <script src="../assets/site.js?v=3" defer></script>
 </head>
 <body class="case">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tk" overflow="visible"><path d="M-9-8H9a3 3 0 0 1 3 3v2.4a2.6 2.6 0 0 0 0 5.2V5a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3V2.6a2.6 2.6 0 0 0 0-5.2V-5a3 3 0 0 1 3-3z"/></symbol></svg>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="../" aria-label="Fabrício Futagawa, início"><span class="mark">FF</span><span>Fabrício Futagawa<small>Portfólio BPMN</small></span></a>
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">FF</span><span>Fabrício Futagawa<small>Portfólio profissional</small></span></a>
       <nav aria-label="Navegação principal">
         <a href="../#projetos" aria-current="true">Projetos</a>
         <a href="../#sobre">Sobre mim</a>
       </nav>
     </div>
   </header>
-  <main id="conteudo" class="violet">
-      <section class="case-hero">
+  <main id="conteudo" class="mint">
+      <section class="case-hero com-figura">
         <div class="wrap">
           <nav class="breadcrumbs" aria-label="Localização"><a href="../#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Mudanças</span></nav>
           <div class="case-title-grid">
             <div>
               <p class="eyebrow"><span class="rule"></span> Governança de TI</p>
               <h1>Gestão de mudanças de TI</h1>
-              <p>Planejamento, autorização e reversão de mudanças normais em um fluxo de GMUD.</p>
+              <p class="lead">Planejamento, autorização e reversão de mudanças normais em um fluxo de GMUD.</p>
+              <a class="button button-primary" href="../assets/modelos/02-gestao-mudancas.bpmn" download><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> Baixar modelo BPMN</a>
             </div>
-            <a class="button button-primary" href="../assets/modelos/02-gestao-mudancas.bpmn" download><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg> Baixar modelo BPMN</a>
+            <figure class="abre-fig" data-abre-fig>
+              <div class="abre-fig-topo"><span>A mesma GMUD, antes e depois</span><div class="troca" role="group" aria-label="Comparar antes e depois"><button type="button" data-depois="0" aria-pressed="true">Antes</button><button type="button" data-depois="1" aria-pressed="false">Depois</button></div></div>
+              <div class="painel"><!-- figura:mudancas --><svg class="fig f-mudancas" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><g class="folha"><path class="papel" d="M42 21h276a10 10 0 0 1 10 10v73a11 11 0 0 0 0 22v73a10 10 0 0 1-10 10h-276a10 10 0 0 1-10-10v-73a11 11 0 0 0 0-22v-73a10 10 0 0 1 10-10z"/><path class="picote" d="M32 68H328" stroke-dasharray="3 5"/><text x="56" y="50" class="titulo">Mudança no ERP</text><circle class="vazio" cx="63" cy="88" r="8" style="--d:0.00s"/><path class="visto" d="M59 88l3 3.2 5.4-6.4" style="--d:0.10s"/><text x="82" y="93" class="a item">Qual é o risco?</text><text x="82" y="93" class="d item" style="--d:0.00s">Risco avaliado</text><circle class="vazio" cx="63" cy="117" r="8" style="--d:0.12s"/><path class="visto" d="M59 117l3 3.2 5.4-6.4" style="--d:0.22s"/><text x="82" y="122" class="a item">Quem autorizou?</text><text x="82" y="122" class="d item" style="--d:0.12s">Autorização registrada</text><circle class="vazio" cx="63" cy="146" r="8" style="--d:0.24s"/><path class="visto" d="M59 146l3 3.2 5.4-6.4" style="--d:0.34s"/><text x="82" y="151" class="a item">Quando entra?</text><text x="82" y="151" class="d item" style="--d:0.24s">Janela combinada</text><circle class="vazio" cx="63" cy="175" r="8" style="--d:0.36s"/><path class="visto" d="M59 175l3 3.2 5.4-6.4" style="--d:0.46s"/><text x="82" y="180" class="a item">E se falhar?</text><text x="82" y="180" class="d item" style="--d:0.36s">Reversão pronta</text></g><g class="carimbo"><rect x="-52" y="-17" width="104" height="34" rx="6"/><text text-anchor="middle" y="5">AUTORIZADA</text></g></svg><p class="fig-leg"><span class="a"><b>Antes</b> A mudança entra com perguntas em aberto.</span> <span class="d"><b>Depois</b> Só entra com risco, dono e plano de volta.</span></p><!-- /figura --></div>
+            </figure>
           </div>
         </div>
       </section>
@@ -57,7 +65,7 @@
         <section class="case-section" id="processo">
           <div class="section-title case-heading"><h2>Desenho do processo</h2><p>Compare o cenário de partida com o fluxo proposto.</p></div>
           <div class="process-box" data-process>
-            <div class="view-switch" aria-label="Visão do processo">
+            <div class="view-switch" role="group" aria-label="Visão do processo">
               <button type="button" data-view="asis" aria-controls="asis" aria-pressed="false">AS-IS <small>Cenário de partida</small></button>
               <button type="button" data-view="tobe" aria-controls="tobe" aria-pressed="true">TO-BE <small>Fluxo proposto</small></button>
             </div>
@@ -71,7 +79,7 @@
               <div class="viewer" data-viewer>
     <div class="viewer-toolbar">
       <div class="viewer-label"><strong>Diagrama do processo</strong><span>BPMN 2.0 · TO-BE</span></div>
-      <div class="viewer-actions" aria-label="Controles do diagrama">
+      <div class="viewer-actions" role="group" aria-label="Controles do diagrama">
         <button type="button" data-action="out" aria-label="Reduzir zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
         <output aria-live="polite" data-scale></output>
         <button type="button" data-action="in" aria-label="Aumentar zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -108,8 +116,13 @@
           <div class="scenarios"><details><summary>Mudança rejeitada<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>A autoridade registra a decisão, comunica o solicitante e encerra o pedido antes da execução.</p></details><details><summary>Implantação bem-sucedida<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>A equipe executa na janela autorizada e testa os critérios. A autoridade revisa o resultado e registra as lições.</p></details><details><summary>Reversão recupera o serviço<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Com o teste negativo, a equipe reverte a alteração. A revisão registra a implantação como revertida.</p></details><details><summary>Reversão insuficiente<svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>A sustentação aciona o processo de incidentes, acompanha a restauração e encaminha a GMUD para revisão como falha.</p></details></div>
           <p class="source-note">Estudo demonstrativo elaborado com apoio de IA. Modelo BPMN 2.0 para revisão no Bizagi Modeler. Importação no aplicativo e medição em operação ainda pendentes.</p>
         </section>
-        <nav class="case-next" aria-label="Navegação entre projetos"><a href="../#projetos">Todos os projetos</a><a href="../gestao-de-problemas/"><small>Próximo estudo</small><strong>Análise de problemas recorrentes</strong></a></nav>
       </div>
+    <nav class="proximo" aria-label="Navegação entre projetos">
+      <div class="wrap proximo-grade">
+        <div><p>Próximo estudo</p><h2><a href="../gestao-de-problemas/">Análise de problemas recorrentes</a></h2><a class="proximo-todos" href="../#projetos">Ver todos os projetos</a></div>
+        <div class="painel"><!-- figura:problemas --><svg class="fig f-problemas" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><path class="fio" d="M180.1 29L180 113" pathLength="1" style="--d:0.35s"/><path class="fio" d="M239.1 37.3L180 113" pathLength="1" style="--d:0.38s"/><path class="fio" d="M286.4 60.7L180 113" pathLength="1" style="--d:0.40s"/><path class="fio" d="M312.6 94.4L180 113" pathLength="1" style="--d:0.42s"/><path class="fio" d="M312.6 131.8L180 113" pathLength="1" style="--d:0.45s"/><path class="fio" d="M286.3 165.4L180 113" pathLength="1" style="--d:0.47s"/><path class="fio" d="M238.9 188.7L180 113" pathLength="1" style="--d:0.50s"/><path class="fio" d="M179.9 197L180 113" pathLength="1" style="--d:0.53s"/><path class="fio" d="M120.9 188.7L180 113" pathLength="1" style="--d:0.55s"/><path class="fio" d="M73.6 165.3L180 113" pathLength="1" style="--d:0.57s"/><path class="fio" d="M47.4 131.6L180 113" pathLength="1" style="--d:0.60s"/><path class="fio" d="M47.4 94.2L180 113" pathLength="1" style="--d:0.62s"/><path class="fio" d="M73.7 60.6L180 113" pathLength="1" style="--d:0.65s"/><path class="fio" d="M121.1 37.3L180 113" pathLength="1" style="--d:0.68s"/><use href="#tk" class="t ar dl" style="--a:215.9px,156.6px;--b:238.9px,188.7px;--ra:-8.4deg;--sa:1.15;--sb:1.02"/><use href="#tk" class="t ar dl" style="--a:34.5px,179.4px;--b:73.6px,165.3px;--ra:-4.6deg;--sa:1.15;--sb:1.02;--d:0.02s"/><use href="#tk" class="t ar dl" style="--a:76.5px,37.5px;--b:73.7px,60.6px;--ra:-18.6deg;--sa:1.15;--sb:1.02;--d:0.04s"/><use href="#tk" class="t ar dl" style="--a:318.7px,30px;--b:286.4px,60.7px;--ra:-14.2deg;--sa:1.15;--sb:1.02;--d:0.06s"/><use href="#tk" class="t ar dl" style="--a:305.5px,191.8px;--b:286.3px,165.4px;--ra:32.1deg;--sa:1.15;--sb:1.02;--d:0.08s"/><use href="#tk" class="t ar dl" style="--a:193.2px,81px;--b:180.1px,29px;--ra:-8.2deg;--sa:1.15;--sb:1.02;--d:0.10s"/><use href="#tk" class="t ar dl" style="--a:43.6px,112.9px;--b:47.4px,94.2px;--ra:31.4deg;--sa:1.15;--sb:1.02;--d:0.12s"/><use href="#tk" class="t ar dl" style="--a:319px,105.8px;--b:312.6px,94.4px;--ra:28.1deg;--sa:1.15;--sb:1.02;--d:0.14s"/><use href="#tk" class="t ar dl" style="--a:119.8px,192.4px;--b:120.9px,188.7px;--ra:6.5deg;--sa:1.15;--sb:1.02;--d:0.16s"/><use href="#tk" class="t ar dl" style="--a:135.6px,139.4px;--b:179.9px,197px;--ra:-16.3deg;--sa:1.15;--sb:1.02;--d:0.18s"/><use href="#tk" class="t ar dl" style="--a:247.3px,56.2px;--b:239.1px,37.3px;--ra:32.7deg;--sa:1.15;--sb:1.02;--d:0.20s"/><use href="#tk" class="t ar dl" style="--a:126.7px,58px;--b:121.1px,37.3px;--ra:-0.3deg;--sa:1.15;--sb:1.02;--d:0.22s"/><use href="#tk" class="t ar dl" style="--a:115.3px,98.2px;--b:47.4px,131.6px;--ra:-5.7deg;--sa:1.15;--sb:1.02;--d:0.24s"/><use href="#tk" class="t ar dl" style="--a:271.4px,139px;--b:312.6px,131.8px;--ra:-12.3deg;--sa:1.15;--sb:1.02;--d:0.26s"/><g class="causa"><circle r="33"/><text text-anchor="middle" y="-2">mesma</text><text text-anchor="middle" y="14">causa</text></g></svg><p class="fig-leg"><span class="a"><b>Antes</b> Cada chamado é tratado sozinho.</span> <span class="d"><b>Depois</b> Juntos, eles mostram a mesma causa.</span></p><!-- /figura --></div>
+      </div>
+    </nav>
     </main>
   <footer>
     <div class="wrap footer-row">

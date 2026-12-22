@@ -23,14 +23,14 @@
 
 /* ---------------------------------------------------------------- abertura */
 .mc-hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(30px, 6vw, 84px); align-items: center; }
-.mc-hero-grid h1 { margin-block: 12px 16px; max-width: 11ch; font-size: clamp(2.5rem, 5.4vw, 4.5rem); }
+.mc-hero-grid h1 { margin-block: 12px 16px; max-width: 12ch; font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 780; letter-spacing: -.055em; line-height: 1.02; }
 .mc-lead { max-width: 56ch; font-size: 1.12rem; color: #c9d6e7; text-wrap: pretty; }
 .mc-lead b { color: #fff; font-weight: 700; }
 .mc-hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
 .mc-hero-acoes a:not(.button) { color: #d3e3f5; font-weight: 650; text-underline-offset: 4px; }
 .mc-ficticio { margin-top: 20px; font-size: .88rem; color: #9fb1c8; max-width: 56ch; }
 
-.mc-cem { margin: 0; }
+.mc-cem { margin: 0; view-transition-name: figura; }
 .mc-cem-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; min-height: 38px; }
 .mc-cem-topo span { color: #aebed3; font-size: .88rem; }
 .mc-chaves { display: none; }

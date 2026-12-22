@@ -1,4 +1,6 @@
 /* Abertura da página inicial: 175 chamados em pilha que se organizam nos sete processos.
+   Organizados, eles seguem vivos: entram pela barra de governança, são encaminhados e saem em indicadores,
+   e cada processo se transforma no próprio símbolo ao passar o mouse, ou sozinho de tempos em tempos.
    As posições organizadas vêm do próprio HTML (cada .vaga), então o desenho acompanha qualquer tela. */
 (() => {
   const secao = document.querySelector('.abre');
@@ -51,6 +53,124 @@
     return s;
   }
 
+  /* ---------- governança em movimento ---------- */
+  const PI = Math.PI, LARANJA = [244, 140, 86];
+  const barras = [...fila.querySelectorAll('.fila-barra')];
+  const links = vagas.map(v => v.closest('a'));
+  let grupos = [], barra = [];
+
+  // cada processo vira um desenho feito com os próprios 25 chamados: [x, y, giro], na medida da vaga (138 x 98)
+  const arco = (cx, cy, r, de, ate, n, fecha) => Array.from({ length: n }, (_, i) => { const t = de + (ate - de) * i / (fecha ? n : n - 1); return [cx + r * Math.cos(t), cy + r * Math.sin(t), t + PI / 2]; });
+  const reta = (x1, y1, x2, y2, n) => Array.from({ length: n }, (_, i) => [x1 + (x2 - x1) * i / (n - 1), y1 + (y2 - y1) * i / (n - 1), Math.atan2(y2 - y1, x2 - x1)]);
+  const SIMBOLOS = [
+    // central de serviços: fone de atendimento
+    { e: .62, p: [...arco(0, 2, 41, PI, 2 * PI, 11), ...reta(-41, 13, -41, 31, 3), ...reta(-31, 13, -31, 31, 3), ...reta(41, 13, 41, 31, 3), ...reta(31, 13, 31, 31, 3), [28, 44, PI * .82], [12, 48, 0]] },
+    // incidentes: alerta
+    { e: .62, p: [...reta(5, -41, 46, 31, 6), ...reta(48, 44, -48, 44, 8), ...reta(-46, 31, -5, -41, 6), ...reta(0, -14, 0, 14, 4), [0, 28, 0]] },
+    // requisições: visto
+    { e: .74, p: [...reta(-48, 4, -18, 34, 5), ...reta(-38, -6, -18, 14, 3), ...reta(-10, 36, 52, -34, 9), ...reta(-9, 15, 42, -43, 8)] },
+    // problemas: lupa
+    { e: .64, p: [...arco(-12, -10, 34, 0, 2 * PI, 15, true), ...reta(16, 17, 45, 45, 4), ...reta(23, 11, 51, 39, 4), [-26, -17, -PI / 3], [-18, -26, -PI / 6]] },
+    // mudanças: troca
+    { e: .66, p: [...reta(-46, -22, 38, -22, 6), ...reta(26, -42, 45, -26, 3), ...reta(26, -2, 45, -18, 3), ...reta(46, 22, -38, 22, 6), ...reta(-26, 2, -45, 18, 3), ...reta(-26, 42, -45, 26, 3), [40, -22, 0]] },
+    // nível de serviço: relógio
+    { e: .64, p: [...arco(0, 0, 45, -PI / 2, 1.5 * PI, 18, true), ...reta(0, -27, 0, 0, 4), ...reta(11, 7, 23, 15, 2), [0, 0, 0]] },
+    // melhoria contínua: degraus
+    { e: .8, p: [0, 1, 2, 3, 4].flatMap(c => Array.from({ length: 2 * c + 1 }, (_, l) => [-50 + c * 25, 45 - l * 11.2, 0])) }
+  ];
+  // quem está à esquerda no grupo vai para a esquerda do desenho: menos cruzamento no caminho
+  const casa = SIMBOLOS.map(s => {
+    const pontos = s.p.map(([x, y, a]) => ({ x, y, a: Math.atan(Math.tan(a)) })).sort((a, b) => a.x - b.x), mapa = [];
+    for (let c = 0; c < 5; c++) pontos.slice(c * 5, c * 5 + 5).sort((a, b) => a.y - b.y).forEach((q, l) => { mapa[c + l * 5] = q; });
+    return mapa;
+  });
+
+  const forma = vagas.map(() => 0);                  // 1 enquanto o grupo mostra o desenho
+  const viajantes = [];                              // chamados a caminho: entrando pela governança ou saindo em indicadores
+  let vez = -1, trocaEm = 0, chega = 0, ondaEm = 0, onda = null;
+
+  function medirMovimento(s, v) {
+    grupos = v.map(r => ({ x: r.left - s.left + 69 * escO, y: r.top - s.top + 49 * escO }));
+    barra = barras.map(b => { const r = b.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top + r.height / 2 }; });
+    pecas.forEach(lugar); limparViajantes();
+  }
+  function lugar(p) { const r = grupos[p.g]; p.ox = r.x + (p.k % 5 - 2) * 28.5 * escO; p.oy = r.y + (Math.floor(p.k / 5) - 2) * 20.5 * escO; }
+  function limparViajantes() { for (const v of viajantes) v.luz?.remove(); viajantes.length = 0; }
+
+  function recomecar(novo) {                         // a cada troca entre sustentação e governança
+    limparViajantes(); onda = null; vez = -1; chega = 1.9; trocaEm = 3.6; ondaEm = 1.75;
+    forma.fill(0); links.forEach(a => a.classList.remove('viva'));
+    for (const p of pecas) { p.f = p.fn = 0; if (!novo) p.quente = false; }
+  }
+
+  function formar(g, v) {
+    if (forma[g] === v) return;
+    forma[g] = v; links[g].classList.toggle('viva', !!v);
+    for (const p of pecas) if (p.g === g) { p.fn = v; p.fq = tempo + (p.k % 5) * .035 + sorte() * .1; }
+  }
+
+  function clarao(i, classe, x) {                    // luz que acompanha o chamado por dentro da barra
+    const luz = document.createElement('i'); luz.className = classe; if (x !== undefined) luz.style.left = x + 'px';
+    barras[i].append(luz); return luz;
+  }
+  function chegar() {
+    const livres = grupos.map((_, g) => g).filter(g => !forma[g] && !viajantes.some(v => v.entra && v.g === g));
+    if (!livres.length) return;
+    const g = livres[Math.floor(sorte() * livres.length)], c = Math.floor(sorte() * 5);
+    viajantes.push({ entra: true, g, c, x: -30, y: barra[0].y, tx: grupos[g].x + (c - 2) * 28.5 * escO, e: escO, cor: LARANJA, alfa: 1, v: 760 + sorte() * 260, luz: clarao(0, 'farol') });
+  }
+  function encaixar(v) {                             // a coluna desce uma posição e o mais antigo sai resolvido
+    const col = pecas.filter(p => p.g === v.g && p.k % 5 === v.c).sort((a, b) => a.k - b.k), p = col[4];
+    const perto = barra[1].y - p.oy < 130;           // no celular, a fileira de cima não alcança a barra: some antes
+    viajantes.push({ x: p.x, y: p.y, y0: p.y, e: p.e, cor: p.co, alfa: 1, v: 20, ate: perto ? barra[1].y : p.y + 34 * escO, perto });
+    for (const q of col) if (q !== p) q.k += 5;
+    Object.assign(p, { k: v.c, x: v.tx, y: barra[0].y + 6, a: 0, vx: 0, vy: 60, va: 0, e: escO * 1.25, cor: 0, quente: true });
+    col.forEach(lugar);
+  }
+
+  function moverGovernanca(dt) {
+    if ((chega -= dt) < 0) { chega = .16 + sorte() * .34; chegar(); }
+    for (let i = viajantes.length; i--;) {
+      const v = viajantes[i];
+      if (v.entra) {
+        v.x += v.v * dt;
+        v.luz.style.transform = `translateX(${Math.min(v.x, v.tx) - barra[0].x}px)`; v.luz.style.opacity = v.x > barra[0].x - 10 ? 1 : 0;
+        if (v.x >= v.tx) { viajantes.splice(i, 1); v.luz.classList.add('fim'); setTimeout(() => v.luz.remove(), 260); if (!forma[v.g]) encaixar(v); }
+      } else {
+        v.v += 620 * dt; v.y += v.v * dt;
+        const t = Math.min(1, (v.y - v.y0) / (v.ate - v.y0)); v.alfa = v.perto ? 1 - .62 * Math.min(1, t * 2.2) : 1 - t;
+        if (t >= 1) { viajantes.splice(i, 1); if (v.perto) { const l = clarao(1, 'pulso', v.x - barra[1].x); l.addEventListener('animationend', () => l.remove()); } }
+      }
+    }
+    if (foco >= 0) { forma.forEach((_, g) => formar(g, g === foco ? 1 : 0)); vez = foco; trocaEm = 1.2; }
+    else if ((trocaEm -= dt) < 0) {
+      const aberto = forma.indexOf(1);
+      if (aberto >= 0) { formar(aberto, 0); trocaEm = 1.6; } else { vez = (vez + 1) % vagas.length; formar(vez, 1); trocaEm = 2.6; }
+    }
+    for (const p of pecas) if (p.fn !== p.f && tempo >= p.fq) p.f = p.fn;
+    if ((ondaEm -= dt) < 0) { ondaEm = Infinity; onda = -160; }          // uma onda só, quando todos chegam
+    if (onda !== null && (onda += (L + 320) / 1.75 * dt) > L + 420) onda = null;
+  }
+
+  function alvoOrdem(p) {
+    if (!p.f) return [p.ox, p.oy, 0, escO];
+    const q = casa[p.g][p.k], r = grupos[p.g];
+    return [r.x + q.x * escO, r.y + q.y * escO, q.a, escO * SIMBOLOS[p.g].e];
+  }
+  function naOnda(p) {                               // [força, giro] da onda nesta peça
+    if (onda === null || p.f) return [0, 0];
+    const d = (p.x + (p.y - grupos[0].y) * .55 - onda) / 78, g = Math.exp(-d * d);
+    return g < .01 ? [0, 0] : [g, -d * g * .3];
+  }
+  function copiar(s, x, y, e, alfa) {
+    const z = e * dpr / s.z; ctx.globalAlpha = alfa; ctx.setTransform(z, 0, 0, z, x * dpr, y * dpr);
+    ctx.drawImage(s, -s.width / 2, -s.height / 2); ctx.globalAlpha = 1;
+  }
+  function desenharFundo() {                         // sombras da onda e chamados a caminho, por baixo das peças
+    if (onda !== null) for (const p of pecas) { const [g] = naOnda(p); if (g > .05) copiar(peca(5, 12, 24, 0), p.x + 5 * g, p.y - 4 * g, p.e * (1 + .2 * g), .8 * g); }
+    for (const v of viajantes) copiar(peca(...v.cor, 0), v.x, v.y, v.e, Math.max(0, v.alfa) * (foco >= 0 && !v.entra ? .45 : 1));
+  }
+
   const posicao = () => Math.round(vagas[0].getBoundingClientRect().top - secao.getBoundingClientRect().top);
 
   function medir() {
@@ -58,12 +178,9 @@
     L = s.width; A = s.height; base = posicao(); dpr = Math.min(2, devicePixelRatio || 1); prontas.clear();
     tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
     const v = vagas.map(e => e.getBoundingClientRect());
-    escO = v[0].width / 138;
+    escO = v[0].width / 138; medirMovimento(s, v);
     const chao = f.bottom - s.top - 4, topo = f.height * .96, meia = Math.min(L * .42, 600), escP = Math.max(.86, Math.min(1.42, L / 1000));
     for (const p of pecas) {
-      const c = p.k % 5, l = Math.floor(p.k / 5), r = v[p.g];
-      p.ox = r.left - s.left + (12 + c * 28.5) * escO;
-      p.oy = r.top - s.top + (8 + l * 20.5) * escO;
       const d = Math.max(-1.25, Math.min(1.25, p.px));
       p.mx = L / 2 + d * meia;
       p.my = chao - 9 * escP - (1 - p.py) * topo * Math.exp(-(d * d) / .42);
@@ -71,7 +188,7 @@
     }
   }
 
-  const alvo = p => estado ? [p.ox, p.oy, 0, escO] : [p.mx, p.my, p.pa, p.me];
+  const alvo = p => estado ? alvoOrdem(p) : [p.mx, p.my, p.pa, p.me];
 
   function assentar() {                              // sem movimento: vai direto para o lugar
     for (const p of pecas) { [p.x, p.y, p.a, p.e] = alvo(p); p.vx = p.vy = p.va = 0; p.cor = estado; p.fase = 'mola'; }
@@ -85,7 +202,7 @@
   }
 
   function marcar(v) {
-    estado = v; secao.dataset.estado = v; foco = -1;
+    estado = v; secao.dataset.estado = v; foco = -1; recomecar(v);
     for (const b of secao.querySelectorAll('[data-estado-botao]')) b.setAttribute('aria-pressed', String(+b.dataset.estadoBotao === v));
   }
 
@@ -96,14 +213,15 @@
     if (calmo.matches) { assentar(); desenhar(); return; }
     for (const p of pecas) {
       p.fase = 'espera';
-      p.quando = tempo + (novo ? p.g * .06 + sorte() * .34 : sorte() * .3);
+      p.quando = tempo + (novo ? p.g * .17 + p.k * .009 : sorte() * .3);
       p.depois = novo ? 'mola' : 'queda';
     }
     ligar();
   }
 
   function passo(dt) {
-    let quieto = true;
+    let quieto = !estado;
+    if (estado) moverGovernanca(dt);
     for (const p of pecas) {
       const [tx, ty, ta, te] = alvo(p);
       if (p.fase === 'espera') {
@@ -127,7 +245,7 @@
         p.va += ((ta - p.a) * 90 - p.va * 13) * dt; p.a += p.va * dt; p.e += (te - p.e) * Math.min(1, 8 * dt);
         if (Math.abs(p.vx) + Math.abs(p.vy) > 1.5 || Math.abs(tx - p.x) + Math.abs(ty - p.y) > .4 || Math.abs(p.a - ta) > .004) quieto = false;
       }
-      p.cor += (estado - p.cor) * Math.min(1, 4.6 * dt);
+      p.cor += (estado - p.cor) * Math.min(1, (estado && p.quente ? .95 : 4.6) * dt);
       if (Math.abs(p.cor - estado) > .01) quieto = false;
     }
     if (!estado) {                                   // a fila não para: de tempos em tempos chega mais um
@@ -143,17 +261,21 @@
 
   function desenhar() {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height);
+    if (estado) desenharFundo();
     for (const p of pecas) {
       if (p.y < -40) continue;
-      let luz = 0, e = p.e;
-      if (estado) {                                  // a estrutura é firme: o mouse só ilumina
-        if (foco >= 0) luz = p.g === foco ? .5 : -.52;
-        else if (mouse) { const d2 = ((p.x - mouse.x) ** 2 + (p.y - mouse.y) ** 2) / 3400; if (d2 < 6) { luz = .72 * Math.exp(-d2); e *= 1 + .16 * Math.exp(-d2); } }
+      let luz = 0, e = p.e, sobe = 0, gira = 0;
+      if (estado) {
+        const [g, a] = naOnda(p); sobe = 17 * g; gira = a; e *= 1 + .2 * g; luz = p.f ? .14 : .66 * g;
+        if (foco >= 0) luz += p.g === foco ? .16 : -.52;
+        else if (mouse) { const d2 = ((p.x - mouse.x) ** 2 + (p.y - mouse.y) ** 2) / 3400; if (d2 < 6) { luz += .72 * Math.exp(-d2); e *= 1 + .16 * Math.exp(-d2); } }
       }
-      const tom = i => { const v = p.cp[i] + (p.co[i] - p.cp[i]) * p.cor; return (v + (luz > 0 ? (255 - v) * luz : (FUNDO[i] - v) * -luz)) | 0; };
+      luz = Math.max(-.8, Math.min(.85, luz));
+      const de = p.quente ? LARANJA : p.cp;            // quem acabou de chegar vem laranja e esfria até o verde
+      const tom = i => { const v = de[i] + (p.co[i] - de[i]) * p.cor; return (v + (luz > 0 ? (255 - v) * luz : (FUNDO[i] - v) * -luz)) | 0; };
       const s = peca(tom(0), tom(1), tom(2), Math.round((1 - p.cor) * 4)), z = e * dpr / s.z;
-      const cos = Math.cos(p.a) * z, sen = Math.sin(p.a) * z;
-      ctx.setTransform(cos, sen, -sen, cos, p.x * dpr, p.y * dpr);
+      const cos = Math.cos(p.a + gira) * z, sen = Math.sin(p.a + gira) * z;
+      ctx.setTransform(cos, sen, -sen, cos, p.x * dpr, (p.y - sobe) * dpr);
       ctx.drawImage(s, -s.width / 2, -s.height / 2);
     }
   }
@@ -195,7 +317,7 @@
     medir();
     let volta = false;
     try { volta = sessionStorage.getItem('abertura') === '1'; sessionStorage.setItem('abertura', '1'); } catch (e) { /* sem armazenamento */ }
-    if (calmo.matches || volta || scrollY > secao.offsetHeight * .6) { marcar(1); assentar(); desenhar(); return; }
+    if (calmo.matches || volta || scrollY > secao.offsetHeight * .6) { marcar(1); assentar(); desenhar(); ligar(); return; }
     marcar(0); cairTudo(); ligar();
     setTimeout(() => { if (!mexeu) mudar(1); }, 2700);
   }

@@ -130,10 +130,13 @@
 .mc-mais > :not(summary) { margin-top: 12px; }
 
 /* ---------------------------------------------------------------- passos */
-.mc-passo { display: grid; grid-template-columns: minmax(0, 236px) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 66px); padding-block: 56px 60px; border-bottom: 1px solid var(--border); }
-.mc-passo > header { position: sticky; top: 84px; align-self: start; }
+.mc-passo, .mc-dupla { display: grid; grid-template-columns: minmax(0, 236px) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 66px); }
+.mc-passo { padding-block: 56px 60px; border-bottom: 1px solid var(--border); }
+/* mc-dupla segura o título: ele para antes do bloco largo, sem passar por cima do diagrama */
+.mc-dupla { grid-column: 1 / -1; }
+.mc-passo header { position: sticky; top: 84px; align-self: start; }
 .mc-num { display: block; font-size: 5rem; line-height: .82; font-weight: 800; letter-spacing: -.07em; color: var(--accent); }
-.mc-passo > header h2 { margin-top: 16px; font-size: clamp(1.75rem, 2.5vw, 2.25rem); font-weight: 760; text-wrap: balance; }
+.mc-passo header h2 { margin-top: 16px; font-size: clamp(1.75rem, 2.5vw, 2.25rem); font-weight: 760; text-wrap: balance; }
 .mc-corpo { min-width: 0; }
 .mc-corpo > p, .mc-corpo > ol, .mc-corpo > ul:not([class]) { max-width: 68ch; }
 .mc-corpo p { color: var(--text2); }
@@ -362,9 +365,10 @@
 /* ---------------------------------------------------------------- telas menores */
 @media (max-width: 995px) {
   .mc-semana { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .mc-passo { grid-template-columns: minmax(0, 1fr); padding-block: 44px 48px; }
-  .mc-passo > header { position: static; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .mc-passo > header h2 { margin: 0; }
+  .mc-passo, .mc-dupla { grid-template-columns: minmax(0, 1fr); }
+  .mc-passo { padding-block: 44px 48px; }
+  .mc-passo header { position: static; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .mc-passo header h2 { margin: 0; }
   .mc-num { font-size: 3.6rem; }
   .mc-palco { grid-template-columns: 1fr; }
   .mc-fala { border-left: 0; border-top: 1px solid var(--border); padding: 22px 20px 20px; }
@@ -430,5 +434,5 @@
 }
 @media print {
   .mc-menu { position: static; }
-  .mc-passo > header { position: static; }
+  .mc-passo header { position: static; }
 }

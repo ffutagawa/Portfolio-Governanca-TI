@@ -17,7 +17,7 @@
   <title>Melhoria contínua: o chamado que volta todo mês | Fabrício Futagawa</title>
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="../assets/melhoria.css">
+  <link rel="stylesheet" href="../assets/melhoria.css?v=2">
   <script src="../assets/site.js" defer></script>
   <script src="../assets/melhoria-dados.js" defer></script>
   <script src="../assets/melhoria.js" defer></script>
@@ -162,7 +162,7 @@ WHERE EXISTS (
           </div>
         </section>
         <section class="mc-passo" id="passo-4" aria-labelledby="t-passo-4">
-          <header><span class="mc-num" aria-hidden="true">4</span><h2 id="t-passo-4">Como chegamos lá?</h2></header>
+          <div class="mc-dupla"><header><span class="mc-num" aria-hidden="true">4</span><h2 id="t-passo-4">Como chegamos lá?</h2></header>
           <div class="mc-corpo">
             <p>Nove ideias entraram na lista. Cada uma respondeu a três perguntas: quantas horas devolve por mês, quanto custa fazer e o que pode dar errado.</p>
             <div class="mc-duo">
@@ -191,7 +191,8 @@ WHERE EXISTS (
               <li>Se menos de 80% das sugestões forem aceitas em uma semana, ela é desligada naquele grupo de chamados até ser corrigida.</li>
             </ol>
             <p class="mc-nota">As regras seguem temas da ISO/IEC 42001, a norma de gestão de IA: responsável definido, supervisão humana e monitoramento.</p>
-          </div><div class="mc-larga"><h3>O processo, antes e depois</h3>
+          </div></div>
+          <div class="mc-larga"><h3>O processo, antes e depois</h3>
           <p>O chamado continua sendo resolvido na hora. A diferença é que agora alguém conta quantas vezes a mesma causa voltou.</p>
           <div class="process-box" data-process>
             <div class="view-switch" role="group" aria-label="Visão do processo">

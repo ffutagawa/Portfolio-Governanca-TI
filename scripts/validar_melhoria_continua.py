@@ -154,7 +154,7 @@ for alvo in sorted(set(re.findall(r'(?:href|src)="([^"]+)"', bruto))):
     if alvo.startswith("#"):
         confere(alvo[1:] in ancoras, f"link: âncora {alvo} não existe")
     elif not re.match(r"[a-z]+:", alvo):
-        destino = (PAGINA.parent / alvo.split("#")[0]).resolve()
+        destino = (PAGINA.parent / re.split(r"[?#]", alvo)[0]).resolve()
         confere(destino.exists(), f"link: {alvo} não existe")
 
 print(f"{feitos} conferências, {len(falhas)} falha(s)")

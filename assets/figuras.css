@@ -32,6 +32,9 @@
 .f-melhoria { font-size: 12px; }
 .f-melhoria .num { font-size: 56px; font-weight: 780; letter-spacing: -.05em; fill: #fff; }
 
+.f-faixa { font-size: 16.5px; }
+.f-faixa .num { font-size: 66px; font-weight: 780; letter-spacing: -.05em; fill: #fff; }
+
 .f-incidentes .cel { fill: #15263e; stroke: #2b4060; }
 .f-incidentes .c1 { fill: #3b2318; stroke: #8b4a2a; }
 .f-incidentes .t1 { fill: #ffab81; }

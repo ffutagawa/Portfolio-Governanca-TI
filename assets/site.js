@@ -209,7 +209,8 @@ for (const caixa of document.querySelectorAll('[data-abre-fig]')) {
   const figura = (u) => {
     if (!u) return null;
     const link = [...document.querySelectorAll('.est h3 a, .proximo h2 a')].find((a) => limpa(a.href) === limpa(u));
-    return link?.closest('.est, .proximo').querySelector('.painel');
+    const cartao = link?.closest('.est, .proximo');
+    return cartao?.querySelector('[data-passagem]') || cartao?.querySelector('.painel');
   };
   const nomear = (alvo, passagem) => {
     if (!alvo || !passagem) return;

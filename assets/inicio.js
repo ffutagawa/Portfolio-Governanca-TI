@@ -240,6 +240,7 @@
     const area = f.dataset.area;
     const aplicar = () => {
       filtros.forEach(b => b.setAttribute('aria-pressed', String(b === f)));
+      grade.classList.toggle('filtrada', area !== 'todos');
       let q = 0;
       for (const c of cartoes) { c.hidden = area !== 'todos' && !c.dataset.area.split(' ').includes(area); q += !c.hidden; }
       const [nome, frase] = f.dataset.txt.split('|');

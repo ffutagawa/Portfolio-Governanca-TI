@@ -1,6 +1,6 @@
 """Desenha as figuras dos estudos: a mesma peça (um chamado) contando o antes e o depois.
 
-Cada figura é um SVG de 360 x 230 (a do destaque é mais alta). Cada peça guarda a posição e a cor dos dois estados em
+Cada figura é um SVG de 360 x 230 (as do estudo de melhoria contínua têm formato próprio). Cada peça guarda a posição e a cor dos dois estados em
 variáveis CSS (--a e --b), e assets/figuras.css anima a passagem de um para o outro.
 As figuras "painel" e "nivel" usam os 90 incidentes do projeto Painel-incidentes-sla
 (resumidos em DADOS_PAINEL, abaixo). As outras ilustram o texto do próprio estudo.
@@ -85,7 +85,7 @@ def dados():
 
 # ------------------------------------------------------------------------------------------- figuras
 def melhoria():
-    """100 chamados, 38 repetidos antes e 19 depois. Mesmos números do estudo. Quadro mais alto: é o destaque da página inicial."""
+    """100 chamados, 38 repetidos antes e 19 depois. Mesmos números do estudo."""
     o = []
     for i in range(100):
         c, l = i % 10, i // 10
@@ -93,6 +93,18 @@ def melhoria():
         o.append(peca(p, p, ("r" if i < 38 else "n") + ("r" if i < 19 else "n"), sa=1.2, d=.03 * (37 - i) if 19 <= i < 38 else 0))
     o.append(txt(12, 306, "38", "num a") + txt(12, 306, "19", "num d"))
     o.append(txt(88, 287, "de cada 100") + txt(88, 302, "já tinham sido resolvidos antes", "a") + txt(88, 302, "ainda voltam", "d"))
+    return "".join(o)
+
+
+def faixa():
+    """Os mesmos 100 chamados em 20 x 5, para a faixa do estudo principal na página inicial."""
+    o = []
+    for i in range(100):
+        c, l = i % 20, i // 20
+        p = (13 + c * 29.65, 9 + l * 22)
+        o.append(peca(p, p, ("r" if i < 38 else "n") + ("r" if i < 19 else "n"), sa=1.07, d=.03 * (37 - i) if 19 <= i < 38 else 0))
+    o.append(txt(-2, 172, "38", "num a") + txt(-2, 172, "19", "num d"))
+    o.append(txt(86, 148, "de cada 100") + txt(86, 169, "já tinham sido resolvidos antes", "a") + txt(86, 169, "ainda voltam", "d"))
     return "".join(o)
 
 
@@ -248,6 +260,7 @@ def cobit():
 FIGURAS = {
     # nome: (função, legenda do antes, legenda do depois)
     "melhoria": (melhoria, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e o erro parou de voltar."),
+    "faixa": (faixa, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e o erro parou de voltar."),
     "painel": (painel, "86,7% no prazo. Parece tudo bem.", "8 dos 12 atrasos estão no Fiscal."),
     "incidentes": (incidentes, "Sem critério, tudo é urgente.", "Impacto e urgência definem a ordem."),
     "mudancas": (mudancas, "A mudança entra com perguntas em aberto.", "Só entra com risco, dono e plano de volta."),
@@ -261,8 +274,8 @@ FIGURAS = {
 
 def bloco(nome):
     f, antes, depois = FIGURAS[nome]
-    alto = 314 if nome == "melhoria" else 230
-    return (f'<svg class="fig f-{nome}" viewBox="0 0 360 {alto}" aria-hidden="true" focusable="false">{f()}</svg>'
+    largo, alto = {"melhoria": (360, 314), "faixa": (590, 178)}.get(nome, (360, 230))
+    return (f'<svg class="fig f-{nome}" viewBox="0 0 {largo} {alto}" aria-hidden="true" focusable="false">{f()}</svg>'
             f'<p class="fig-leg"><span class="a"><b>Antes</b> {antes}</span> <span class="d"><b>Depois</b> {depois}</span></p>')
 
 

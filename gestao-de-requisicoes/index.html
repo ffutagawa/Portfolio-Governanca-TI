@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>Pedido simples e exigência legal, como CBS e IBS, entram na mesma fila. O risco fica escondido, e o atraso só aparece quando o cliente emite um documento com erro.</dd></div>
+            <div><dt>O que eu proponho</dt><dd>Um critério na triagem. O que é padrão segue pelo catálogo, com roteiro e prazo. O que não é vira mudança, com teste, GMUD por onda e plano de reversão.</dd></div>
+            <div><dt>O que deve mudar</dt><dd>Pedidos padrão em prazo previsível, risco alto tratado como mudança desde o início e prazo legal acompanhado até a implantação.</dd></div>
+            <div><dt>Como eu mediria</dt><dd>Atendimento no SLA, qualidade da triagem, reabertura e folga até o prazo legal.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Analiso regras de negócio do ERP com base na legislação tributária, como ICMS, CFOP e MDF-e.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">Requisição · Catálogo · Classificação</p>

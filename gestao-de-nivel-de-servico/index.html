@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#acordo">Acordo e papéis</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#acordo">Acordo e papéis</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>O relatório de SLA só é montado quando alguém pede, cada área calcula de um jeito e o mês fora da meta não gera nenhuma ação.</dd></div>
+            <div><dt>O que eu proponho</dt><dd>Um ciclo mensal com regra única de cálculo. Todo desvio ganha causa, dono e prazo, e o acordo com o negócio ganha versão e aprovação.</dd></div>
+            <div><dt>O que deve mudar</dt><dd>Um único número de SLA em todos os relatórios e metas revisadas com base em dados, não em percepção.</dd></div>
+            <div><dt>Como eu mediria</dt><dd>Cumprimento do SLA, desvios com ação registrada, ações concluídas no prazo e pontualidade do relatório.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Acompanho o SLA de cerca de 175 chamados por mês, com prioridade conforme o impacto no negócio.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">SLA · OLA · Melhoria contínua</p>

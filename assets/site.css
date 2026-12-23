@@ -427,3 +427,12 @@ pre.sql { overflow-x: auto; margin: 0 0 1rem; padding: 14px 16px; background: va
 .case-content { padding-bottom: 30px; }
 .case-content > .case-section:last-of-type { border-bottom: 0; margin-bottom: 0; }
 @media (max-width: 760px) { .proximo-grade { grid-template-columns: minmax(0, 1fr); } .proximo .painel { max-width: 460px; } }
+
+/* "Em 30 segundos": o estudo inteiro para quem lê por alto, e o que ali é experiência real */
+.trinta dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 30px; margin-top: 24px; }
+.trinta dt { padding-top: 12px; border-top: 3px solid var(--accent); font-weight: 760; font-size: 1.06rem; letter-spacing: -.02em; }
+.trinta dd { margin: 5px 0 0; color: var(--text2); text-wrap: pretty; }
+.ja-faco { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 22px; align-items: baseline; margin-top: 30px; padding: 17px 22px 18px; border: 1px solid var(--edge); border-radius: 13px; background: var(--tint); color: var(--ink); text-wrap: pretty; }
+.ja-faco strong { color: var(--accent); font-weight: 760; letter-spacing: -.02em; }
+@media (max-width: 1040px) { .trinta dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .trinta dl, .ja-faco { grid-template-columns: minmax(0, 1fr); } .trinta dl { gap: 18px; margin-top: 18px; } .ja-faco { margin-top: 22px; padding: 15px 17px 16px; } }

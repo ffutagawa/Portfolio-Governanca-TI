@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#indicadores">Indicadores</a><a href="#perguntas">Perguntas de negócio</a><a href="#telas">Telas</a><a href="#materiais">Materiais</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#indicadores">Indicadores</a><a href="#perguntas">Perguntas de negócio</a><a href="#telas">Telas</a><a href="#materiais">Materiais</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>Ter 86,7% dos chamados no prazo parece bom. Mas o percentual geral esconde um módulo que atrasa com frequência.</dd></div>
+            <div><dt>O que eu fiz</dt><dd>Separei 90 incidentes fictícios por mês, módulo e prioridade, em um painel no navegador e em um projeto do Power BI.</dd></div>
+            <div><dt>O que os dados mostram</dt><dd>O Fiscal concentra 8 dos 12 atrasos. Nele, a triagem levou 124,5 minutos na mediana dos atrasados e 21 nos que saíram no prazo.</dd></div>
+            <div><dt>O que eu faria</dt><dd>Levar o Fiscal à revisão de serviço e começar pela triagem e pela passagem para N2 e N3. É um indício, não prova de causa.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Acompanho SLA em uma operação com 52 clientes e cerca de 175 chamados por mês.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">Fiscal · Estoque · Financeiro · Vendas</p>

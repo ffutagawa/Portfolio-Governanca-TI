@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#casos">Casos</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#casos">Casos</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>Uma nota lançada sem conferir o recebimento altera o estoque, a apuração fiscal e o valor a pagar. E o chamado só diz “o sistema deu erro”.</dd></div>
+            <div><dt>O que eu proponho</dt><dd>Separar erro de uso de defeito do sistema, só pagar quando pedido, nota e recebimento batem e corrigir com registro, pelas rotinas do ERP.</dd></div>
+            <div><dt>O que deve mudar</dt><dd>Menos idas e vindas para completar o chamado, erro conhecido resolvido no primeiro nível e fechamento fiscal sem surpresa.</dd></div>
+            <div><dt>Como eu mediria</dt><dd>Resolução no primeiro nível, atendimento no SLA, reincidência e divergência de estoque.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Há mais de dez anos sustento ERP de varejo e uso SQL para achar erros de estoque, compras, financeiro e fiscal.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">Compras · Estoque · Fiscal · Pagamentos</p>

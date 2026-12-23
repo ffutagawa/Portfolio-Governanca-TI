@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>O chamado chega com poucos dados, a prioridade é informal e o atendimento pode ser encerrado antes de o negócio confirmar a solução.</dd></div>
+            <div><dt>O que eu proponho</dt><dd>Registrar evidência e combinar impacto e urgência já na abertura. Se a solução exigir mudança, ela passa pela GMUD. Só encerra com o aceite do negócio.</dd></div>
+            <div><dt>O que deve mudar</dt><dd>Menos idas e vindas na triagem, prazo mais previsível por prioridade e menos chamados reabertos.</dd></div>
+            <div><dt>Como eu mediria</dt><dd>Cumprimento do SLA, tempo médio de restauração e reabertura em 7 dias.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Acompanho cerca de 175 chamados por mês em uma operação com 52 clientes, priorizados pelo impacto no negócio.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">Triagem · SLA · Escalonamento</p>

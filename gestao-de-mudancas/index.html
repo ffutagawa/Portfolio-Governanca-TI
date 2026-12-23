@@ -9,7 +9,7 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
   <script src="../assets/site.js?v=5" defer></script>
 </head>
@@ -45,10 +45,20 @@
       </section>
       <div class="case-menu">
         <nav class="wrap" aria-label="Seções do estudo">
-          <a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#processo">AS-IS e TO-BE</a><a href="#indicadores">Indicadores</a><a href="#cenarios">Cenários</a>
         </nav>
       </div>
       <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>Uma alteração pode chegar à produção sem aprovação registrada, sem critério de sucesso e sem um plano viável para voltar atrás.</dd></div>
+            <div><dt>O que eu proponho</dt><dd>Avaliar risco, testes e reversão antes de decidir. Quem autoriza não é quem executa, e o resultado fica registrado mesmo quando falha.</dd></div>
+            <div><dt>O que deve mudar</dt><dd>Decisões fáceis de rastrear, menos improviso quando algo dá errado e histórico de sucesso e reversão por classe de risco.</dd></div>
+            <div><dt>Como eu mediria</dt><dd>Taxa de sucesso, taxa de reversão e tempo de decisão.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Valido mudanças em atualizações de versão do ERP, com roteiros de homologação e evidências pós-implantação.</span></p>
+        </section>
         <section class="case-section overview" id="contexto">
           <div>
             <p class="eyebrow">GMUD · Risco · Aprovação</p>

@@ -23,6 +23,7 @@ LADO_GATEWAY = 50
 RAIO_EVENTO = 18
 TOPO_POOL, ALTURA_RAIA, FAIXA_ROTULO = 110, 140, 44
 X_POOL = 30
+FOLGA_BPMN = 40  # só no .bpmn: afasta o início do nome das raias, cuja largura muda de uma ferramenta para outra
 
 TINTA, TEXTO_2, LINHA = "#142138", "#4e6076", "#516477"
 BORDA_RAIA, FUNDO_RAIA = "#b8c9d6", "#f3f7fb"
@@ -146,6 +147,22 @@ TAG = {"inicio": "startEvent", "timer": "startEvent", "fim": "endEvent", "tarefa
 
 
 # ------------------------------------------------------------------ BPMN XML
+def limites_rotulo(n: No) -> tuple[float, float, float, float] | None:
+    """Posição do nome de eventos e gateways, para nenhuma seta passar por cima do texto."""
+    if n.tipo in ("tarefa", "servico"):
+        return None
+    meia = n.limites()[2] / 2
+    largura, letras = (100, 18) if n.tipo == "gateway" else (80, 14)
+    altura = 15 * len(textwrap.wrap(n.nome, letras))
+    if n.rotulo == "direita":
+        return n.x + meia + 6, n.y - altura / 2, largura, altura
+    if n.rotulo == "abaixo_direita":
+        return n.x + 10, n.y + meia + 2, largura, altura
+    if n.tipo == "gateway" and n.rotulo == "acima":
+        return n.x - largura / 2, n.y - meia - altura - 4, largura, altura
+    return n.x - largura / 2, n.y + meia + 6, largura, altura
+
+
 def gerar_bpmn() -> str:
     altura_pool = ALTURA_RAIA * len(RAIAS)
     entradas: dict[str, list[str]] = {n.id: [] for n in NOS}
@@ -194,13 +211,13 @@ def gerar_bpmn() -> str:
         '  <bpmndi:BPMNDiagram id="Diagram_1">',
         '    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">',
         '      <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">',
-        f'        <dc:Bounds x="{X_POOL}" y="{TOPO_POOL}" width="{LARGURA - X_POOL}" height="{altura_pool}" />',
+        f'        <dc:Bounds x="{X_POOL}" y="{TOPO_POOL}" width="{LARGURA - X_POOL + FOLGA_BPMN}" height="{altura_pool}" />',
         "      </bpmndi:BPMNShape>",
     ]
     for i in range(len(RAIAS)):
         l += [
             f'      <bpmndi:BPMNShape id="Lane_{i}_di" bpmnElement="Lane_{i}" isHorizontal="true">',
-            f'        <dc:Bounds x="{X_POOL + 30}" y="{TOPO_POOL + ALTURA_RAIA * i}" width="{LARGURA - X_POOL - 30}" height="{ALTURA_RAIA}" />',
+            f'        <dc:Bounds x="{X_POOL + 30}" y="{TOPO_POOL + ALTURA_RAIA * i}" width="{LARGURA - X_POOL - 30 + FOLGA_BPMN}" height="{ALTURA_RAIA}" />',
             "      </bpmndi:BPMNShape>",
         ]
     for n in NOS:
@@ -208,15 +225,19 @@ def gerar_bpmn() -> str:
         marcador = ' isMarkerVisible="true"' if n.tipo == "gateway" else ""
         l += [
             f'      <bpmndi:BPMNShape id="{n.id}_di" bpmnElement="{n.id}"{marcador}>',
-            f'        <dc:Bounds x="{x0:.0f}" y="{y0:.0f}" width="{w:.0f}" height="{h:.0f}" />',
-            "      </bpmndi:BPMNShape>",
+            f'        <dc:Bounds x="{x0 + FOLGA_BPMN:.0f}" y="{y0:.0f}" width="{w:.0f}" height="{h:.0f}" />',
         ]
+        rotulo = limites_rotulo(n)
+        if rotulo:
+            rx, ry, rw, rh = rotulo
+            l += ["        <bpmndi:BPMNLabel>", f'          <dc:Bounds x="{rx + FOLGA_BPMN:.0f}" y="{ry:.0f}" width="{rw:.0f}" height="{rh:.0f}" />', "        </bpmndi:BPMNLabel>"]
+        l.append("      </bpmndi:BPMNShape>")
     for f in FLUXOS:
         l.append(f'      <bpmndi:BPMNEdge id="{f.id}_di" bpmnElement="{f.id}">')
-        l += [f'        <di:waypoint x="{px:.0f}" y="{py:.0f}" />' for px, py in f.pontos]
+        l += [f'        <di:waypoint x="{px + FOLGA_BPMN:.0f}" y="{py:.0f}" />' for px, py in f.pontos]
         if f.nome and f.posicao_rotulo:
             lx, ly = f.posicao_rotulo
-            l += ["        <bpmndi:BPMNLabel>", f'          <dc:Bounds x="{lx:.0f}" y="{ly - 14:.0f}" width="{8 * len(f.nome):.0f}" height="18" />', "        </bpmndi:BPMNLabel>"]
+            l += ["        <bpmndi:BPMNLabel>", f'          <dc:Bounds x="{lx + FOLGA_BPMN:.0f}" y="{ly - 14:.0f}" width="{8 * len(f.nome):.0f}" height="18" />', "        </bpmndi:BPMNLabel>"]
         l.append("      </bpmndi:BPMNEdge>")
     l += ["    </bpmndi:BPMNPlane>", "  </bpmndi:BPMNDiagram>", "</bpmn:definitions>", ""]
     return "\n".join(l)

@@ -178,7 +178,7 @@
       <bpmndi:BPMNShape id="g_ok_di" bpmnElement="g_ok" isMarkerVisible="true">
         <dc:Bounds x="1515" y="155" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1550" y="207" width="100" height="15" />
+          <dc:Bounds x="1490" y="136" width="100" height="15" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="encerrar_di" bpmnElement="encerrar">
@@ -243,36 +243,38 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
         <di:waypoint x="1020" y="425" />
-        <di:waypoint x="1020" y="180" />
-        <di:waypoint x="1305" y="180" />
+        <di:waypoint x="1020" y="320" />
+        <di:waypoint x="1350" y="320" />
+        <di:waypoint x="1350" y="215" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
         <di:waypoint x="1095" y="600" />
         <di:waypoint x="1125" y="600" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
-        <di:waypoint x="1200" y="565" />
-        <di:waypoint x="1200" y="180" />
-        <di:waypoint x="1305" y="180" />
+        <di:waypoint x="1275" y="600" />
+        <di:waypoint x="1410" y="600" />
+        <di:waypoint x="1410" y="215" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
         <di:waypoint x="1455" y="180" />
         <di:waypoint x="1515" y="180" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
-        <di:waypoint x="1540" y="155" />
-        <di:waypoint x="1540" y="125" />
-        <di:waypoint x="630" y="125" />
-        <di:waypoint x="630" y="425" />
+        <di:waypoint x="1565" y="180" />
+        <di:waypoint x="1778" y="180" />
+        <di:waypoint x="1778" y="653" />
+        <di:waypoint x="680" y="653" />
+        <di:waypoint x="680" y="495" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1490" y="105" width="24" height="18" />
+          <dc:Bounds x="1576" y="156" width="24" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
         <di:waypoint x="1540" y="205" />
         <di:waypoint x="1540" y="285" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1548" y="228" width="24" height="18" />
+          <dc:Bounds x="1549" y="210" width="24" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">

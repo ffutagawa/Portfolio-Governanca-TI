@@ -26,11 +26,11 @@
 <polyline points="715.0,460.0 775.0,460.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="825.0,460.0 905.0,460.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="800.0,485.0 800.0,600.0 905.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="980.0,425.0 980.0,180.0 1265.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="980.0,425.0 980.0,320.0 1310.0,320.0 1310.0,215.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1055.0,600.0 1085.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="1160.0,565.0 1160.0,180.0 1265.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1235.0,600.0 1370.0,600.0 1370.0,215.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1415.0,180.0 1475.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="1500.0,155.0 1500.0,125.0 590.0,125.0 590.0,425.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1525.0,180.0 1738.0,180.0 1738.0,653.0 640.0,653.0 640.0,495.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1500.0,205.0 1500.0,285.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1575.0,320.0 1662.0,320.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <rect x="484.0" y="296.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
@@ -41,10 +41,10 @@
 <text x="840.0" y="450.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
 <rect x="808.0" y="576.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
 <text x="812.0" y="590.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
-<rect x="1446.0" y="105.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
-<text x="1450.0" y="119.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
-<rect x="1504.0" y="228.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
-<text x="1508.0" y="242.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="1532.0" y="156.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1536.0" y="170.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
+<rect x="1505.0" y="210.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="1509.0" y="224.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
 <circle cx="120" cy="180.0" r="18" fill="#fff" stroke="#516477" stroke-width="2"/>
 <text x="120.0" y="212.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="middle" dominant-baseline="central"><tspan x="120.0" dy="0.0">Erro no ciclo</tspan><tspan x="120.0" dy="15.6">de compra</tspan></text>
 <rect x="195.0" y="145.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
@@ -75,7 +75,7 @@
 <text x="1340.0" y="171.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1340.0" dy="0.0">Validar a solução</tspan><tspan x="1340.0" dy="16.9">na área</tspan></text>
 <path d="M1500 155.0 L1525.0 180.0 L1500 205.0 L1475.0 180.0Z" fill="#fff" stroke="#516477" stroke-width="2"/>
 <path d="M1492 172.0 L1508 188.0 M1508 172.0 L1492 188.0" stroke="#142138" stroke-width="3" stroke-linecap="round"/>
-<text x="1512.0" y="219.0" font-size="12.5" font-weight="600" fill="#142138" text-anchor="start" dominant-baseline="central"><tspan x="1512.0" dy="0.0">Resolvido?</tspan></text>
+<text x="1500.0" y="133.0" font-size="12.5" font-weight="600" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1500.0" dy="0.0">Resolvido?</tspan></text>
 <rect x="1425.0" y="285.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
 <text x="1500.0" y="311.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1500.0" dy="0.0">Atualizar base e</tspan><tspan x="1500.0" dy="16.9">encerrar chamado</tspan></text>
 <rect x="1569.0" y="272.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="1584.5" y="283.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S5</text>

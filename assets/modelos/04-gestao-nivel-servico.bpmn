@@ -238,7 +238,7 @@
         <di:waypoint x="1240" y="262" />
         <di:waypoint x="1240" y="285" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="522" y="242" width="24" height="18" />
+          <dc:Bounds x="519" y="272" width="24" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">

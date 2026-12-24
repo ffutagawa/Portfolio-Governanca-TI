@@ -43,7 +43,7 @@ class No:
     nome: str
     documentacao: str = ""
     marcas: list[str] = field(default_factory=list)
-    rotulo: str = "acima"  # gateways: acima, abaixo, esquerda ou abaixo_direita; eventos: direita
+    rotulo: str = "acima"  # gateways: acima, acima_direita, abaixo, esquerda ou abaixo_direita; eventos: direita
 
     @property
     def y(self) -> float:
@@ -93,23 +93,28 @@ NOS = [
     No("artigo", "tarefa", 1, 770, "Resolver com o artigo da causa",
        "A solução já é conhecida. O N1 aplica o roteiro no primeiro contato."),
     No("diagnosticar", "tarefa", 3, 770, "Diagnosticar e registrar a causa",
-       "Causa nova: a sustentação investiga, resolve e registra a causa para que o próximo caso seja reconhecido."),
+       "Causa nova ou solução que não funcionou: a sustentação investiga, resolve e registra a causa para que o próximo caso seja reconhecido."),
     No("confirmar", "tarefa", 0, 960, "Confirmar que resolveu",
-       "Quem abriu o chamado refaz a operação e confirma."),
-    No("somar", "servico", 2, 1135, "Somar no contador da causa",
+       "Quem abriu o chamado refaz a operação e confirma. Se o erro continua, o chamado volta ao diagnóstico."),
+    No("g_ok", "gateway", 0, 1100, "Resolvido?"),
+    No("encerrar", "tarefa", 1, 1235, "Encerrar chamado",
+       "O Service Desk registra a solução e fecha o chamado. A melhoria segue à parte e não segura o atendimento."),
+    No("somar", "servico", 2, 1235, "Somar no contador da causa",
        "A ferramenta conta quantos chamados da mesma causa entraram nos últimos 30 dias, em todas as lojas."),
-    No("g_cinco", "gateway", 2, 1290, "Cinco ou mais em 30 dias?", rotulo="abaixo_direita"),
-    No("fim_chamado", "fim", 1, 1290, "Chamado encerrado", rotulo="direita"),
-    No("item", "tarefa", 4, 1290, "Abrir item no registro de melhorias",
+    No("g_cinco", "gateway", 2, 1390, "Cinco ou mais em 30 dias?", rotulo="abaixo_direita"),
+    No("fim_observacao", "fim", 2, 1510, "Causa em observação", rotulo="direita"),
+    No("item", "tarefa", 4, 1390, "Abrir item no registro de melhorias",
        "A repetição vira item com causa, dono, prazo, linha de base e meta (S3). COBIT DSS03.", ["S3"]),
-    No("priorizar", "tarefa", 4, 1470, "Priorizar na reunião da quinzena",
+    No("priorizar", "tarefa", 4, 1570, "Priorizar na reunião da quinzena",
        "Comparar horas devolvidas, esforço e risco. O que não entra agora fica no registro com o motivo."),
-    No("corrigir", "tarefa", 3, 1470, "Corrigir a causa por GMUD",
+    No("g_entra", "gateway", 4, 1720, "Entra no plano?", rotulo="acima_direita"),
+    No("fim_registro", "fim", 4, 1815, "Fica no registro", rotulo="direita"),
+    No("corrigir", "tarefa", 3, 1720, "Corrigir a causa por GMUD",
        "Homologar, aplicar com plano de reversão e avisar quem usa (S4). COBIT BAI06.", ["S4"]),
-    No("medir", "tarefa", 4, 1650, "Medir por três meses",
+    No("medir", "tarefa", 4, 2010, "Medir por três meses",
        "Acompanhar a quantidade de chamados da causa. A melhoria só encerra depois de três meses dentro da meta (S5). COBIT MEA01.", ["S5"]),
-    No("g_caiu", "gateway", 4, 1815, "A repetição caiu?"),
-    No("fim_melhoria", "fim", 4, 1935, "Melhoria vira padrão"),
+    No("g_caiu", "gateway", 4, 2170, "A repetição caiu?"),
+    No("fim_melhoria", "fim", 4, 2285, "Melhoria vira padrão"),
 ]
 
 FLUXOS = [
@@ -121,19 +126,24 @@ FLUXOS = [
     Fluxo("f6", "g_vista", "diagnosticar", [(590, y(1) + 25), (590, y(3)), (695, y(3))], "Não", (602, y(3) - 10)),
     Fluxo("f7", "artigo", "confirmar", [(770, y(1) - 35), (770, y(0)), (885, y(0))]),
     Fluxo("f8", "diagnosticar", "confirmar", [(845, y(3)), (960, y(3)), (960, y(0) + 35)]),
-    Fluxo("f9", "confirmar", "somar", [(1035, y(0)), (1135, y(0)), (1135, y(2) - 35)]),
-    Fluxo("f10", "somar", "g_cinco", [(1210, y(2)), (1265, y(2))]),
-    Fluxo("f11", "g_cinco", "fim_chamado", [(1290, y(2) - 25), (1290, y(1) + 18)], "Não", (1298, y(2) - 34)),
-    Fluxo("f12", "g_cinco", "item", [(1290, y(2) + 25), (1290, y(4) - 35)], "Sim", (1298, y(3) + 5)),
-    Fluxo("f13", "item", "priorizar", [(1365, y(4)), (1395, y(4))]),
-    Fluxo("f14", "priorizar", "corrigir", [(1470, y(4) - 35), (1470, y(3) + 35)]),
-    Fluxo("f15", "corrigir", "medir", [(1545, y(3)), (1650, y(3)), (1650, y(4) - 35)]),
-    Fluxo("f16", "medir", "g_caiu", [(1725, y(4)), (1790, y(4))]),
-    Fluxo("f17", "g_caiu", "fim_melhoria", [(1840, y(4)), (1917, y(4))], "Sim", (1855, y(4) - 10)),
-    Fluxo("f18", "g_caiu", "priorizar", [(1815, y(4) + 25), (1815, y(4) + 55), (1470, y(4) + 55), (1470, y(4) + 35)], "Não", (1765, y(4) + 49)),
+    Fluxo("f9", "confirmar", "g_ok", [(1035, y(0)), (1075, y(0))]),
+    Fluxo("f10", "g_ok", "encerrar", [(1125, y(0)), (1235, y(0)), (1235, y(1) - 35)], "Sim", (1138, y(0) - 10)),
+    Fluxo("f11", "g_ok", "diagnosticar", [(1100, y(0) + 25), (1100, y(3) + 55), (770, y(3) + 55), (770, y(3) + 35)], "Não", (1108, y(0) + 44)),
+    Fluxo("f12", "encerrar", "somar", [(1235, y(1) + 35), (1235, y(2) - 35)]),
+    Fluxo("f13", "somar", "g_cinco", [(1310, y(2)), (1365, y(2))]),
+    Fluxo("f14", "g_cinco", "fim_observacao", [(1415, y(2)), (1492, y(2))], "Não", (1430, y(2) - 10)),
+    Fluxo("f15", "g_cinco", "item", [(1390, y(2) + 25), (1390, y(4) - 35)], "Sim", (1398, y(3) + 5)),
+    Fluxo("f16", "item", "priorizar", [(1465, y(4)), (1495, y(4))]),
+    Fluxo("f17", "priorizar", "g_entra", [(1645, y(4)), (1695, y(4))]),
+    Fluxo("f18", "g_entra", "corrigir", [(1720, y(4) - 25), (1720, y(3) + 35)], "Sim", (1691, y(4) - 40)),
+    Fluxo("f19", "g_entra", "fim_registro", [(1745, y(4)), (1797, y(4))], "Não", (1756, y(4) + 20)),
+    Fluxo("f20", "corrigir", "medir", [(1795, y(3)), (2010, y(3)), (2010, y(4) - 35)]),
+    Fluxo("f21", "medir", "g_caiu", [(2085, y(4)), (2145, y(4))]),
+    Fluxo("f22", "g_caiu", "fim_melhoria", [(2195, y(4)), (2267, y(4))], "Sim", (2210, y(4) - 10)),
+    Fluxo("f23", "g_caiu", "priorizar", [(2170, y(4) + 25), (2170, y(4) + 55), (1570, y(4) + 55), (1570, y(4) + 35)], "Não", (2120, y(4) + 49)),
 ]
 
-LARGURA = 2010
+LARGURA = 2360
 LEGENDA_TITULO = "Controles propostos no TO-BE"
 LEGENDA = [
     ("S1", "A IA só sugere. O texto vai com CPF, telefone e nome mascarados."),
@@ -158,6 +168,8 @@ def limites_rotulo(n: No) -> tuple[float, float, float, float] | None:
         return n.x + meia + 6, n.y - altura / 2, largura, altura
     if n.rotulo == "abaixo_direita":
         return n.x + 10, n.y + meia + 2, largura, altura
+    if n.rotulo == "acima_direita":
+        return n.x + 10, n.y - meia - altura - 2, largura, altura
     if n.tipo == "gateway" and n.rotulo == "acima":
         return n.x - largura / 2, n.y - meia - altura - 4, largura, altura
     return n.x - largura / 2, n.y + meia + 6, largura, altura
@@ -313,6 +325,8 @@ def gerar_svg() -> str:
                 s.append(texto(cx, cy + r + 10 + 8 * len(linhas), linhas, 12.5, "600"))
             elif n.rotulo == "abaixo_direita":
                 s.append(texto(cx + 12, cy + r + 6 + 8 * len(linhas), linhas, 12.5, "600", ancora="start"))
+            elif n.rotulo == "acima_direita":
+                s.append(texto(cx + 12, cy - r - 6 - 8 * len(linhas), linhas, 12.5, "600", ancora="start"))
             elif n.rotulo == "esquerda":
                 s.append(texto(cx - r - 8, cy - r - 4, linhas, 12.5, "600", ancora="end"))
             else:

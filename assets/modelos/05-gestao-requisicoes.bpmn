@@ -8,7 +8,10 @@
       <bpmn:lane id="Lane_tobe_0" name="Área Fiscal">
         <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TC</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_tobe_1" name="Service Desk">
         <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
@@ -26,7 +29,6 @@
         <bpmn:flowNodeRef>T5</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T10</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T12</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>E2</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_tobe_3" name="Homologação">
         <bpmn:flowNodeRef>T6</bpmn:flowNodeRef>
@@ -42,29 +44,34 @@
     <bpmn:task id="T1" name="Analisar a norma e abrir a requisição"><bpmn:documentation>Fiscal informa norma de origem, artigo, prazo legal e documentos afetados. Controle: COBIT 2019 MEA03.</bpmn:documentation><bpmn:incoming>F_S_T1</bpmn:incoming><bpmn:outgoing>F_T1_T2</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T2" name="Registrar e classificar a requisição"><bpmn:documentation>Service Desk registra a requisição, define prioridade pelo prazo legal e aplica os critérios de classificação (docs/01-ficha-requisicao.md, seção 2).</bpmn:documentation><bpmn:incoming>F_T1_T2</bpmn:incoming><bpmn:outgoing>F_T2_G0</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G0" name="Requisição padrão e pré-aprovada?"><bpmn:incoming>F_T2_G0</bpmn:incoming><bpmn:outgoing>F_G0_TP</bpmn:outgoing><bpmn:outgoing>F_G0_T3</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="TP" name="Atender pelo catálogo de requisições"><bpmn:documentation>Itens padrão do catálogo (docs/09-catalogo-requisicoes.md): fluxo, aprovador e SLA já definidos.</bpmn:documentation><bpmn:incoming>F_G0_TP</bpmn:incoming><bpmn:outgoing>F_TP_EP</bpmn:outgoing></bpmn:task>
-    <bpmn:endEvent id="EP" name="Requisição atendida e fechada"><bpmn:incoming>F_TP_EP</bpmn:incoming></bpmn:endEvent>
+    <bpmn:task id="TP" name="Atender pelo catálogo de requisições"><bpmn:documentation>Itens padrão do catálogo (docs/09-catalogo-requisicoes.md): fluxo, aprovador e SLA já definidos.</bpmn:documentation><bpmn:incoming>F_G0_TP</bpmn:incoming><bpmn:incoming>F_G5_TP</bpmn:incoming><bpmn:outgoing>F_TP_TC</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="TC" name="Confirmar o atendimento"><bpmn:documentation>O solicitante confere a entrega antes de a requisição ser fechada.</bpmn:documentation><bpmn:incoming>F_TP_TC</bpmn:incoming><bpmn:outgoing>F_TC_G5</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="G5" name="Pedido atendido?"><bpmn:incoming>F_TC_G5</bpmn:incoming><bpmn:outgoing>F_G5_EP</bpmn:outgoing><bpmn:outgoing>F_G5_TP</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EP" name="Requisição atendida e fechada"><bpmn:incoming>F_G5_EP</bpmn:incoming></bpmn:endEvent>
     <bpmn:task id="T3" name="Abrir RFC e analisar impacto e riscos"><bpmn:documentation>Não é padrão: vira mudança normal (ITIL 4 Change enablement). Matriz módulo x documento x regime x cliente (docs/02-analise-impacto.md).</bpmn:documentation><bpmn:incoming>F_G0_T3</bpmn:incoming><bpmn:outgoing>F_T3_T4</bpmn:outgoing></bpmn:task>
-    <bpmn:task id="T4" name="Planejar ondas, testes e rollback"><bpmn:documentation>Define onda, cliente piloto, casos de teste, critérios de aceite e plano de rollback (RQ-17).</bpmn:documentation><bpmn:incoming>F_T3_T4</bpmn:incoming><bpmn:outgoing>F_T4_T5</bpmn:outgoing></bpmn:task>
-    <bpmn:task id="T5" name="Desenvolver e pré-validar"><bpmn:documentation>Inclui pré-validação interna antes da transmissão (RQ-12) e trilha de auditoria da parametrização (RQ-13).</bpmn:documentation><bpmn:incoming>F_T4_T5</bpmn:incoming><bpmn:incoming>F_G1_T5</bpmn:incoming><bpmn:outgoing>F_T5_T6</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="T4" name="Planejar ondas, testes e rollback"><bpmn:documentation>Define onda, cliente piloto, casos de teste, critérios de aceite e plano de rollback (RQ-17).</bpmn:documentation><bpmn:incoming>F_T3_T4</bpmn:incoming><bpmn:incoming>F_T12_T4</bpmn:incoming><bpmn:outgoing>F_T4_T5</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="T5" name="Desenvolver e pré-validar"><bpmn:documentation>Inclui pré-validação interna antes da transmissão (RQ-12) e trilha de auditoria da parametrização (RQ-13).</bpmn:documentation><bpmn:incoming>F_T4_T5</bpmn:incoming><bpmn:incoming>F_G1_T5</bpmn:incoming><bpmn:incoming>F_G4_T5</bpmn:incoming><bpmn:outgoing>F_T5_T6</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T6" name="Executar testes e registrar evidências"><bpmn:documentation>Casos de teste rastreados ao requisito (docs/04-plano-testes.md). Evidência obrigatória para teste aprovado.</bpmn:documentation><bpmn:incoming>F_T5_T6</bpmn:incoming><bpmn:outgoing>F_T6_G1</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G1" name="Testes aprovados?"><bpmn:incoming>F_T6_G1</bpmn:incoming><bpmn:outgoing>F_G1_T5</bpmn:outgoing><bpmn:outgoing>F_G1_T7</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="T7" name="Validar o resultado com o Fiscal"><bpmn:documentation>Fiscal confirma que o resultado esperado corresponde à norma.</bpmn:documentation><bpmn:incoming>F_G1_T7</bpmn:incoming><bpmn:outgoing>F_T7_T8</bpmn:outgoing></bpmn:task>
-    <bpmn:task id="T8" name="Registrar GMUD com plano de rollback"><bpmn:documentation>Janela, versão, clientes da onda, rollback e responsáveis (docs/05-gmud-implantacao-rollback.md).</bpmn:documentation><bpmn:incoming>F_T7_T8</bpmn:incoming><bpmn:incoming>F_G2_T8</bpmn:incoming><bpmn:outgoing>F_T8_T9</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="T7" name="Validar o resultado com o Fiscal"><bpmn:documentation>Fiscal confirma que o resultado esperado corresponde à norma. Se não corresponder, a entrega volta ao desenvolvimento.</bpmn:documentation><bpmn:incoming>F_G1_T7</bpmn:incoming><bpmn:outgoing>F_T7_G4</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="G4" name="Resultado atende à norma?"><bpmn:incoming>F_T7_G4</bpmn:incoming><bpmn:outgoing>F_G4_T8</bpmn:outgoing><bpmn:outgoing>F_G4_T5</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="T8" name="Registrar GMUD com plano de rollback"><bpmn:documentation>Janela, versão, clientes da onda, rollback e responsáveis (docs/05-gmud-implantacao-rollback.md).</bpmn:documentation><bpmn:incoming>F_G4_T8</bpmn:incoming><bpmn:incoming>F_G2_T8</bpmn:incoming><bpmn:outgoing>F_T8_T9</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T9" name="Avaliar a GMUD no CAB"><bpmn:documentation>CAB confere evidências, risco residual e janela. Mudança emergencial segue rito reduzido.</bpmn:documentation><bpmn:incoming>F_T8_T9</bpmn:incoming><bpmn:outgoing>F_T9_G2</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G2" name="GMUD aprovada?"><bpmn:incoming>F_T9_G2</bpmn:incoming><bpmn:outgoing>F_G2_T8</bpmn:outgoing><bpmn:outgoing>F_G2_T10</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:task id="T10" name="Implantar por onda"><bpmn:documentation>Piloto primeiro; demais clientes da onda depois da validação do piloto.</bpmn:documentation><bpmn:incoming>F_G2_T10</bpmn:incoming><bpmn:outgoing>F_T10_T11</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T11" name="Validar as primeiras notas em produção"><bpmn:documentation>Conferir autorização das primeiras notas emitidas e ausência de bloqueios da pré-validação.</bpmn:documentation><bpmn:incoming>F_T10_T11</bpmn:incoming><bpmn:outgoing>F_T11_G3</bpmn:outgoing></bpmn:task>
     <bpmn:exclusiveGateway id="G3" name="Notas autorizadas?"><bpmn:incoming>F_T11_G3</bpmn:incoming><bpmn:outgoing>F_G3_T13</bpmn:outgoing><bpmn:outgoing>F_G3_T12</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:task id="T12" name="Acionar rollback e abrir problema"><bpmn:documentation>Critério de acionamento definido na GMUD; abre registro de problema para causa-raiz.</bpmn:documentation><bpmn:incoming>F_G3_T12</bpmn:incoming><bpmn:outgoing>F_T12_E2</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="T12" name="Acionar rollback e abrir problema"><bpmn:documentation>Critério de acionamento definido na GMUD; abre registro de problema para causa-raiz. A onda volta ao planejamento e segue com nova GMUD.</bpmn:documentation><bpmn:incoming>F_G3_T12</bpmn:incoming><bpmn:outgoing>F_T12_T4</bpmn:outgoing></bpmn:task>
     <bpmn:task id="T13" name="Consolidar evidências, registrar lições e encerrar"><bpmn:documentation>Fecha a requisição com evidências anexadas e rastreabilidade atualizada; inclui revisão pós-implantação e itens de melhoria contínua.</bpmn:documentation><bpmn:incoming>F_G3_T13</bpmn:incoming><bpmn:outgoing>F_T13_E1</bpmn:outgoing></bpmn:task>
     <bpmn:endEvent id="E1" name="Requisição encerrada"><bpmn:incoming>F_T13_E1</bpmn:incoming></bpmn:endEvent>
-    <bpmn:endEvent id="E2" name="Onda revertida; replanejar"><bpmn:incoming>F_T12_E2</bpmn:incoming></bpmn:endEvent>
     <bpmn:sequenceFlow id="F_S_T1" sourceRef="S" targetRef="T1"/>
     <bpmn:sequenceFlow id="F_T1_T2" sourceRef="T1" targetRef="T2"/>
     <bpmn:sequenceFlow id="F_T2_G0" sourceRef="T2" targetRef="G0"/>
     <bpmn:sequenceFlow id="F_G0_TP" name="Sim" sourceRef="G0" targetRef="TP"/>
-    <bpmn:sequenceFlow id="F_TP_EP" sourceRef="TP" targetRef="EP"/>
+    <bpmn:sequenceFlow id="F_TP_TC" sourceRef="TP" targetRef="TC"/>
+    <bpmn:sequenceFlow id="F_TC_G5" sourceRef="TC" targetRef="G5"/>
+    <bpmn:sequenceFlow id="F_G5_EP" name="Sim" sourceRef="G5" targetRef="EP"/>
+    <bpmn:sequenceFlow id="F_G5_TP" name="Não" sourceRef="G5" targetRef="TP"/>
     <bpmn:sequenceFlow id="F_G0_T3" name="Não" sourceRef="G0" targetRef="T3"/>
     <bpmn:sequenceFlow id="F_T3_T4" sourceRef="T3" targetRef="T4"/>
     <bpmn:sequenceFlow id="F_T4_T5" sourceRef="T4" targetRef="T5"/>
@@ -72,7 +79,9 @@
     <bpmn:sequenceFlow id="F_T6_G1" sourceRef="T6" targetRef="G1"/>
     <bpmn:sequenceFlow id="F_G1_T5" name="Não" sourceRef="G1" targetRef="T5"/>
     <bpmn:sequenceFlow id="F_G1_T7" name="Sim" sourceRef="G1" targetRef="T7"/>
-    <bpmn:sequenceFlow id="F_T7_T8" sourceRef="T7" targetRef="T8"/>
+    <bpmn:sequenceFlow id="F_T7_G4" sourceRef="T7" targetRef="G4"/>
+    <bpmn:sequenceFlow id="F_G4_T8" name="Sim" sourceRef="G4" targetRef="T8"/>
+    <bpmn:sequenceFlow id="F_G4_T5" name="Não" sourceRef="G4" targetRef="T5"/>
     <bpmn:sequenceFlow id="F_T8_T9" sourceRef="T8" targetRef="T9"/>
     <bpmn:sequenceFlow id="F_T9_G2" sourceRef="T9" targetRef="G2"/>
     <bpmn:sequenceFlow id="F_G2_T8" name="Não" sourceRef="G2" targetRef="T8"/>
@@ -81,29 +90,32 @@
     <bpmn:sequenceFlow id="F_T11_G3" sourceRef="T11" targetRef="G3"/>
     <bpmn:sequenceFlow id="F_G3_T13" name="Sim" sourceRef="G3" targetRef="T13"/>
     <bpmn:sequenceFlow id="F_G3_T12" name="Não" sourceRef="G3" targetRef="T12"/>
-    <bpmn:sequenceFlow id="F_T12_E2" sourceRef="T12" targetRef="E2"/>
+    <bpmn:sequenceFlow id="F_T12_T4" sourceRef="T12" targetRef="T4"/>
     <bpmn:sequenceFlow id="F_T13_E1" sourceRef="T13" targetRef="E1"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diag_tobe">
     <bpmndi:BPMNPlane id="Plane_tobe" bpmnElement="Colab_tobe">
-      <bpmndi:BPMNShape id="S_Part_tobe" bpmnElement="Part_tobe" isHorizontal="true"><dc:Bounds x="20" y="40" width="2356" height="560"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Part_tobe" bpmnElement="Part_tobe" isHorizontal="true"><dc:Bounds x="20" y="40" width="2356" height="576"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_Lane_tobe_0" bpmnElement="Lane_tobe_0" isHorizontal="true"><dc:Bounds x="50" y="40" width="2326" height="112"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_Lane_tobe_1" bpmnElement="Lane_tobe_1" isHorizontal="true"><dc:Bounds x="50" y="152" width="2326" height="112"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_Lane_tobe_2" bpmnElement="Lane_tobe_2" isHorizontal="true"><dc:Bounds x="50" y="264" width="2326" height="112"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_Lane_tobe_3" bpmnElement="Lane_tobe_3" isHorizontal="true"><dc:Bounds x="50" y="376" width="2326" height="112"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_Lane_tobe_4" bpmnElement="Lane_tobe_4" isHorizontal="true"><dc:Bounds x="50" y="488" width="2326" height="112"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Lane_tobe_4" bpmnElement="Lane_tobe_4" isHorizontal="true"><dc:Bounds x="50" y="488" width="2326" height="128"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_S" bpmnElement="S"><dc:Bounds x="130" y="78" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="88" y="119" width="120" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T1" bpmnElement="T1"><dc:Bounds x="216" y="62" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T2" bpmnElement="T2"><dc:Bounds x="340" y="174" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_G0" bpmnElement="G0" isMarkerVisible="true"><dc:Bounds x="498" y="186" width="44" height="44"/><bpmndi:BPMNLabel><dc:Bounds x="460" y="157" width="120" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_TP" bpmnElement="TP"><dc:Bounds x="588" y="174" width="112" height="68"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_EP" bpmnElement="EP"><dc:Bounds x="750" y="190" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="708" y="231" width="120" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_TC" bpmnElement="TC"><dc:Bounds x="704" y="62" width="112" height="68"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G5" bpmnElement="G5" isMarkerVisible="true"><dc:Bounds x="844" y="74" width="44" height="44"/><bpmndi:BPMNLabel><dc:Bounds x="892" y="82" width="56" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_EP" bpmnElement="EP"><dc:Bounds x="848" y="190" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="806" y="231" width="120" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T3" bpmnElement="T3"><dc:Bounds x="588" y="510" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T4" bpmnElement="T4"><dc:Bounds x="712" y="286" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T5" bpmnElement="T5"><dc:Bounds x="864" y="286" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T6" bpmnElement="T6"><dc:Bounds x="988" y="398" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_G1" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="1146" y="410" width="44" height="44"/><bpmndi:BPMNLabel><dc:Bounds x="1108" y="461" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T7" bpmnElement="T7"><dc:Bounds x="1236" y="62" width="112" height="68"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_G4" bpmnElement="G4" isMarkerVisible="true"><dc:Bounds x="1382" y="74" width="44" height="44"/><bpmndi:BPMNLabel><dc:Bounds x="1431" y="82" width="100" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T8" bpmnElement="T8"><dc:Bounds x="1360" y="174" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T9" bpmnElement="T9"><dc:Bounds x="1484" y="510" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_G2" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="1642" y="522" width="44" height="44"/><bpmndi:BPMNLabel><dc:Bounds x="1604" y="573" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
@@ -113,20 +125,24 @@
       <bpmndi:BPMNShape id="S_T12" bpmnElement="T12"><dc:Bounds x="2104" y="286" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_T13" bpmnElement="T13"><dc:Bounds x="2104" y="174" width="112" height="68"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="S_E1" bpmnElement="E1"><dc:Bounds x="2266" y="190" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2224" y="231" width="120" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_E2" bpmnElement="E2"><dc:Bounds x="2266" y="302" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2224" y="343" width="120" height="27"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="E_F_S_T1" bpmnElement="F_S_T1"><di:waypoint x="166" y="96"/><di:waypoint x="216" y="96"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T1_T2" bpmnElement="F_T1_T2"><di:waypoint x="328" y="96"/><di:waypoint x="396" y="96"/><di:waypoint x="396" y="174"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T2_G0" bpmnElement="F_T2_G0"><di:waypoint x="452" y="208"/><di:waypoint x="498" y="208"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G0_TP" bpmnElement="F_G0_TP"><di:waypoint x="542" y="208"/><di:waypoint x="588" y="208"/><bpmndi:BPMNLabel><dc:Bounds x="552" y="191" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_F_TP_EP" bpmnElement="F_TP_EP"><di:waypoint x="700" y="208"/><di:waypoint x="750" y="208"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_TP_TC" bpmnElement="F_TP_TC"><di:waypoint x="700" y="208"/><di:waypoint x="760" y="208"/><di:waypoint x="760" y="130"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_TC_G5" bpmnElement="F_TC_G5"><di:waypoint x="816" y="96"/><di:waypoint x="844" y="96"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_G5_EP" bpmnElement="F_G5_EP"><di:waypoint x="866" y="118"/><di:waypoint x="866" y="190"/><bpmndi:BPMNLabel><dc:Bounds x="872" y="121" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_G5_TP" bpmnElement="F_G5_TP"><di:waypoint x="866" y="74"/><di:waypoint x="866" y="50"/><di:waypoint x="644" y="50"/><di:waypoint x="644" y="174"/><bpmndi:BPMNLabel><dc:Bounds x="842" y="57" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G0_T3" bpmnElement="F_G0_T3"><di:waypoint x="520" y="230"/><di:waypoint x="520" y="544"/><di:waypoint x="588" y="544"/><bpmndi:BPMNLabel><dc:Bounds x="526" y="233" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T3_T4" bpmnElement="F_T3_T4"><di:waypoint x="700" y="544"/><di:waypoint x="768" y="544"/><di:waypoint x="768" y="354"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T4_T5" bpmnElement="F_T4_T5"><di:waypoint x="824" y="320"/><di:waypoint x="864" y="320"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T5_T6" bpmnElement="F_T5_T6"><di:waypoint x="976" y="320"/><di:waypoint x="1044" y="320"/><di:waypoint x="1044" y="398"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T6_G1" bpmnElement="F_T6_G1"><di:waypoint x="1100" y="432"/><di:waypoint x="1146" y="432"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_F_G1_T5" bpmnElement="F_G1_T5"><di:waypoint x="1168" y="410"/><di:waypoint x="1168" y="272"/><di:waypoint x="920" y="272"/><di:waypoint x="920" y="286"/><bpmndi:BPMNLabel><dc:Bounds x="1174" y="393" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_G1_T5" bpmnElement="F_G1_T5"><di:waypoint x="1168" y="410"/><di:waypoint x="1168" y="272"/><di:waypoint x="960" y="272"/><di:waypoint x="960" y="286"/><bpmndi:BPMNLabel><dc:Bounds x="1174" y="393" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G1_T7" bpmnElement="F_G1_T7"><di:waypoint x="1190" y="432"/><di:waypoint x="1292" y="432"/><di:waypoint x="1292" y="130"/><bpmndi:BPMNLabel><dc:Bounds x="1200" y="415" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_F_T7_T8" bpmnElement="F_T7_T8"><di:waypoint x="1348" y="96"/><di:waypoint x="1392" y="96"/><di:waypoint x="1392" y="174"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_T7_G4" bpmnElement="F_T7_G4"><di:waypoint x="1348" y="96"/><di:waypoint x="1382" y="96"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_G4_T8" bpmnElement="F_G4_T8"><di:waypoint x="1404" y="118"/><di:waypoint x="1404" y="174"/><bpmndi:BPMNLabel><dc:Bounds x="1410" y="121" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_G4_T5" bpmnElement="F_G4_T5"><di:waypoint x="1404" y="74"/><di:waypoint x="1404" y="50"/><di:waypoint x="1020" y="50"/><di:waypoint x="1020" y="248"/><di:waypoint x="936" y="248"/><di:waypoint x="936" y="286"/><bpmndi:BPMNLabel><dc:Bounds x="1410" y="57" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T8_T9" bpmnElement="F_T8_T9"><di:waypoint x="1472" y="208"/><di:waypoint x="1540" y="208"/><di:waypoint x="1540" y="510"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T9_G2" bpmnElement="F_T9_G2"><di:waypoint x="1596" y="544"/><di:waypoint x="1642" y="544"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G2_T8" bpmnElement="F_G2_T8"><di:waypoint x="1664" y="522"/><di:waypoint x="1664" y="160"/><di:waypoint x="1440" y="160"/><di:waypoint x="1440" y="174"/><bpmndi:BPMNLabel><dc:Bounds x="1670" y="505" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
@@ -135,7 +151,7 @@
       <bpmndi:BPMNEdge id="E_F_T11_G3" bpmnElement="F_T11_G3"><di:waypoint x="1968" y="208"/><di:waypoint x="2014" y="208"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G3_T13" bpmnElement="F_G3_T13"><di:waypoint x="2058" y="208"/><di:waypoint x="2104" y="208"/><bpmndi:BPMNLabel><dc:Bounds x="2068" y="191" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_G3_T12" bpmnElement="F_G3_T12"><di:waypoint x="2036" y="230"/><di:waypoint x="2036" y="320"/><di:waypoint x="2104" y="320"/><bpmndi:BPMNLabel><dc:Bounds x="2042" y="233" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="E_F_T12_E2" bpmnElement="F_T12_E2"><di:waypoint x="2216" y="320"/><di:waypoint x="2266" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="E_F_T12_T4" bpmnElement="F_T12_T4"><di:waypoint x="2160" y="354"/><di:waypoint x="2160" y="604"/><di:waypoint x="800" y="604"/><di:waypoint x="800" y="354"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="E_F_T13_E1" bpmnElement="F_T13_E1"><di:waypoint x="2216" y="208"/><di:waypoint x="2266" y="208"/></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

@@ -1,2 +1,3 @@
 # Configurações locais de ferramentas
 .claude/
+__pycache__/

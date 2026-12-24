@@ -34,9 +34,9 @@
     </bpmn:task>
     <bpmn:task id="analisar" name="Analisar evidências e causa raiz">
       <bpmn:incoming>Flow_1</bpmn:incoming>
-      <bpmn:outgoing>Flow_2</bpmn:outgoing>
       <bpmn:incoming>Flow_4</bpmn:incoming>
       <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
     </bpmn:task>
     <bpmn:exclusiveGateway id="g1" name="Causa confirmada?" gatewayDirection="Diverging">
       <bpmn:incoming>Flow_2</bpmn:incoming>
@@ -53,8 +53,8 @@
     </bpmn:task>
     <bpmn:task id="priorizar" name="Avaliar risco e priorizar correção">
       <bpmn:incoming>Flow_6</bpmn:incoming>
-      <bpmn:outgoing>Flow_7</bpmn:outgoing>
       <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
     </bpmn:task>
     <bpmn:exclusiveGateway id="g2" name="Correção autorizada?" gatewayDirection="Diverging">
       <bpmn:incoming>Flow_7</bpmn:incoming>
@@ -176,7 +176,7 @@
         <di:waypoint x="1243.0" y="478.0" />
         <di:waypoint x="1265.0" y="478.0" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="964.0" y="614" width="38" height="20" />
+          <dc:Bounds x="964.0" y="636.0" width="38" height="16" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
@@ -195,7 +195,7 @@
         <di:waypoint x="1824.0" y="198.0" />
         <di:waypoint x="1910.0" y="198.0" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1830.0" y="464.0" width="38" height="20" />
+          <dc:Bounds x="1842.0" y="176.0" width="38" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
@@ -216,7 +216,7 @@
         <di:waypoint x="1824.0" y="478.0" />
         <di:waypoint x="1910.0" y="478.0" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1830.0" y="604.0" width="38" height="20" />
+          <dc:Bounds x="1842.0" y="456.0" width="38" height="18" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
@@ -265,10 +265,10 @@
       <bpmndi:BPMNShape id="analisar_di" bpmnElement="analisar">
         <dc:Bounds x="620.0" y="440.0" width="154" height="76" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1">
+      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
         <dc:Bounds x="888.0" y="454.0" width="48" height="48" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="825.0" y="509.0" width="174" height="23" />
+          <dc:Bounds x="867.0" y="509.0" width="90" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="coletar_di" bpmnElement="coletar">
@@ -280,10 +280,10 @@
       <bpmndi:BPMNShape id="priorizar_di" bpmnElement="priorizar">
         <dc:Bounds x="1480.0" y="720.0" width="154" height="76" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g2_di" bpmnElement="g2">
+      <bpmndi:BPMNShape id="g2_di" bpmnElement="g2" isMarkerVisible="true">
         <dc:Bounds x="1748.0" y="734.0" width="48" height="48" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1685.0" y="789.0" width="174" height="23" />
+          <dc:Bounds x="1727.0" y="789.0" width="90" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pendente_di" bpmnElement="pendente">
@@ -292,7 +292,7 @@
       <bpmndi:BPMNShape id="espera_di" bpmnElement="espera">
         <dc:Bounds x="2184.0" y="180.0" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2115.0" y="223.0" width="174" height="23" />
+          <dc:Bounds x="2157.0" y="223.0" width="90" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="corrigir_di" bpmnElement="corrigir">
@@ -301,10 +301,10 @@
       <bpmndi:BPMNShape id="medir_di" bpmnElement="medir">
         <dc:Bounds x="2125.0" y="720.0" width="154" height="76" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="g3_di" bpmnElement="g3">
+      <bpmndi:BPMNShape id="g3_di" bpmnElement="g3" isMarkerVisible="true">
         <dc:Bounds x="2393.0" y="734.0" width="48" height="48" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2330.0" y="789.0" width="174" height="23" />
+          <dc:Bounds x="2372.0" y="789.0" width="90" height="28" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="encerrar_di" bpmnElement="encerrar">

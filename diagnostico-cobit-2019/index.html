@@ -19,9 +19,9 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=4">
+  <link rel="stylesheet" href="../assets/site.css?v=5">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
-  <script src="../assets/site.js?v=5" defer></script>
+  <script src="../assets/site.js?v=6" defer></script>
 </head>
 <body class="case">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tk" overflow="visible"><path d="M-9-8H9a3 3 0 0 1 3 3v2.4a2.6 2.6 0 0 0 0 5.2V5a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3V2.6a2.6 2.6 0 0 0 0-5.2V-5a3 3 0 0 1 3-3z"/></symbol></svg>
@@ -32,6 +32,7 @@
       <nav aria-label="Navegação principal">
         <a href="../#projetos" aria-current="true">Projetos</a>
         <a href="../#sobre">Sobre mim</a>
+        <a href="../#contato">Contato</a>
       </nav>
     </div>
   </header>
@@ -91,7 +92,7 @@
           <div class="table-frame">
             <table><caption>Plano de 90 dias</caption><thead><tr><th scope="col">Prazo proposto</th><th scope="col">Entrega</th><th scope="col">Responsável sugerido</th><th scope="col">Critério de acompanhamento</th></tr></thead><tbody><tr><th scope="row">0–30 dias</th><td>Padrão de incidentes e GMUD</td><td>Gestor de serviços</td><td>% de registros completos</td></tr><tr><th scope="row">31–60 dias</th><td>Matriz de riscos e definição de metas</td><td>Gestor de TI</td><td>% de riscos prioritários com plano de ação</td></tr><tr><th scope="row">61–90 dias</th><td>Painel de indicadores e revisão mensal</td><td>Gestor de TI e donos de processos</td><td>% de indicadores revisados no período</td></tr></tbody></table>
           </div>
-          <p class="source-note">Estudo ilustrativo, sem avaliação de capacidade formal COBIT, evidências coletadas em organização real ou resultados de implantação. Referência conceitual: COBIT 2019, ISACA.</p>
+          <p class="source-note">Estudo ilustrativo elaborado com apoio de IA, sem avaliação de capacidade formal COBIT, evidências coletadas em organização real ou resultados de implantação. Referência conceitual: COBIT 2019, ISACA.</p>
         </section>
       </div>
     <nav class="proximo" aria-label="Navegação entre projetos">
@@ -104,7 +105,12 @@
   <footer>
     <div class="wrap footer-row">
       <div><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div>
-      <a href="../#projetos">Estudos de caso</a>
+      <div class="footer-contato">
+        <b>Fale comigo</b>
+        <a href="mailto:ffutagawa@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">E-mail</a>
+        <a href="../#contato" data-whatsapp="5511969050655" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/fabr%C3%ADcio-futagawa/" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 </body>

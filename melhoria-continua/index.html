@@ -18,10 +18,10 @@
   <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/site.css?v=4">
+  <link rel="stylesheet" href="../assets/site.css?v=5">
   <link rel="stylesheet" href="../assets/figuras.css?v=5">
-  <link rel="stylesheet" href="../assets/melhoria.css?v=3">
-  <script src="../assets/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="../assets/melhoria.css?v=4">
+  <script src="../assets/site.js?v=6" defer></script>
   <script src="../assets/melhoria-dados.js" defer></script>
   <script src="../assets/melhoria.js" defer></script>
 </head>
@@ -34,6 +34,7 @@
       <nav aria-label="Navegação principal">
         <a href="../#projetos" aria-current="true">Projetos</a>
         <a href="../#sobre">Sobre mim</a>
+        <a href="../#contato">Contato</a>
       </nav>
     </div>
   </header>
@@ -222,9 +223,9 @@ WHERE EXISTS (
                   </div>
                 </div>
                 <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagrama rolável da melhoria contínua">
-                  <img src="../assets/diagramas/07-melhoria-continua.svg" alt="Diagrama do processo proposto, com as raias Usuário da área, Service Desk, Ferramenta de chamados, Sustentação ERP e Grupo de melhoria. O chamado recebe sugestão da IA, o analista decide, o usuário confirma a solução e o chamado é encerrado. A ferramenta conta a causa e, a partir de cinco repetições em 30 dias, abre um item de melhoria que só encerra depois de três meses de medição." draggable="false">
+                  <img src="../assets/diagramas/07-melhoria-continua.svg?v=2" alt="Diagrama do processo proposto, com as raias Usuário da área, Service Desk, Ferramenta de chamados, Sustentação ERP e Grupo de melhoria. O chamado recebe sugestão da IA, o analista decide, o usuário confirma a solução e o chamado é encerrado. A ferramenta conta a causa e, a partir de cinco repetições em 30 dias, abre um item de melhoria que só encerra depois de três meses de medição." draggable="false">
                 </div>
-                <div class="viewer-foot"><span>Use o zoom e role ou arraste para explorar.</span><a href="../assets/diagramas/07-melhoria-continua.svg" target="_blank" rel="noopener">Abrir SVG</a></div>
+                <div class="viewer-foot"><span>Use o zoom e role ou arraste para explorar.</span><a href="../assets/diagramas/07-melhoria-continua.svg?v=2" target="_blank" rel="noopener">Abrir SVG</a></div>
               </div>
               <dialog class="diagram-dialog" aria-labelledby="dialog-title">
                 <div class="dialog-bar"><h2 id="dialog-title">Do chamado repetido à causa corrigida</h2><button type="button" data-action="close" aria-label="Fechar visualização"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -396,7 +397,12 @@ WHERE EXISTS (
   <footer>
     <div class="wrap footer-row">
       <div><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div>
-      <a href="../#projetos">Estudos de caso</a>
+      <div class="footer-contato">
+        <b>Fale comigo</b>
+        <a href="mailto:ffutagawa@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">E-mail</a>
+        <a href="../#contato" data-whatsapp="5511969050655" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/fabr%C3%ADcio-futagawa/" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 </body>

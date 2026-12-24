@@ -259,8 +259,8 @@ def cobit():
 
 FIGURAS = {
     # nome: (função, legenda do antes, legenda do depois)
-    "melhoria": (melhoria, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e o erro parou de voltar."),
-    "faixa": (faixa, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e o erro parou de voltar."),
+    "melhoria": (melhoria, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e os repetidos caíram pela metade."),
+    "faixa": (faixa, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e os repetidos caíram pela metade."),
     "painel": (painel, "86,7% no prazo. Parece tudo bem.", "8 dos 12 atrasos estão no Fiscal."),
     "incidentes": (incidentes, "Sem critério, tudo é urgente.", "Impacto e urgência definem a ordem."),
     "mudancas": (mudancas, "A mudança entra com perguntas em aberto.", "Só entra com risco, dono e plano de volta."),

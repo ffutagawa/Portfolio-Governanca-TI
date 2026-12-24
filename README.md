@@ -15,7 +15,13 @@ Estudos demonstrativos de gestão de serviços de TI, inspirados na minha experi
 
 Os cenários AS-IS são hipotéticos. Os diagramas TO-BE representam propostas, e os indicadores foram definidos para uma futura avaliação em piloto. Os arquivos BPMN 2.0 estão disponíveis para revisão no Bizagi Modeler.
 
-O estudo de nível de serviço fecha o ciclo com os outros projetos: ele usa as metas do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla) e mostra o gatilho que leva um desvio recorrente a um projeto como o [DMAIC de SLA fiscal](https://github.com/ffutagawa/DMAIC-sla-fiscal). O modelo e o diagrama são gerados por `scripts/gerar_nivel_servico.py`; os da central de serviços, por `scripts/gerar_central_servicos.py`.
+O estudo de nível de serviço fecha o ciclo com os outros projetos: ele usa as metas do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla) e mostra o gatilho que leva um desvio recorrente a um projeto como o [DMAIC de SLA fiscal](https://github.com/ffutagawa/DMAIC-sla-fiscal). O modelo é gerado por `scripts/gerar_nivel_servico.py`; o da central de serviços, por `scripts/gerar_central_servicos.py`.
+
+O desenho dos sete fluxos fica em `scripts/fluxos.py`. Ele lê cada modelo, gera o diagrama da página e grava as mesmas posições no `.bpmn`, e avisa se algum texto ou seta ficar sobreposto:
+
+```sh
+python scripts/fluxos.py
+```
 
 ## As figuras do site
 

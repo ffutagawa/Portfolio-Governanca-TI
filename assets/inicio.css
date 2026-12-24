@@ -126,6 +126,7 @@
 .certs li { padding: 10px 0; border-top: 1px solid var(--border); color: var(--text2); }
 .certs strong { color: var(--ink); font-weight: 700; }
 .ferramentas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; margin: 0; padding-top: 28px; border-top: 1px solid var(--border); }
+.ferramentas.atual { margin-top: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
 .ferramentas dt { font-weight: 720; } .ferramentas dd { margin: 4px 0 0; color: var(--muted); }
 
 /* ---------------------------------------------------------------- contato */

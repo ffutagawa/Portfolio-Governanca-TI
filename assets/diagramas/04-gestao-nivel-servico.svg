@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2360" height="914" viewBox="0 0 2360 914" role="img" aria-label="Gestão de nível de serviço — ciclo mensal de revisão do SLA">
+<svg xmlns="http://www.w3.org/2000/svg" width="2390" height="914" viewBox="0 0 2390 914" role="img" aria-label="Gestão de nível de serviço — ciclo mensal de revisão do SLA">
 <title>Gestão de nível de serviço — ciclo mensal de revisão do SLA</title>
 <defs><marker id="seta" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#516477"/></marker></defs>
 <style>text{font-family:Inter,"Segoe UI",Arial,sans-serif}</style>
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="30" y="44" font-size="26" font-weight="700" fill="#142138">Gestão de nível de serviço — ciclo mensal de revisão do SLA</text>
 <text x="30" y="76" font-size="16" fill="#4e6076">Fabrício Futagawa · Portfólio BPMN 2.0 · TO-BE demonstrativo · ITIL 4 (Gestão de nível de serviço) · COBIT 2019 APO09</text>
-<rect x="30" y="110" width="2300" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="30" y="110" width="2330" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
 <rect x="30" y="110" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
 <text transform="translate(52.0 180.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Responsável de</tspan><tspan x="0" dy="15.0">negócio</tspan></text>
-<rect x="30" y="250" width="2300" height="140" fill="#ffffff" stroke="#b8c9d6"/>
+<rect x="30" y="250" width="2330" height="140" fill="#ffffff" stroke="#b8c9d6"/>
 <rect x="30" y="250" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
 <text transform="translate(52.0 320.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Gestor de nível</tspan><tspan x="0" dy="15.0">de serviço</tspan></text>
-<rect x="30" y="390" width="2300" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="30" y="390" width="2330" height="140" fill="#f3f7fb" stroke="#b8c9d6"/>
 <rect x="30" y="390" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
 <text transform="translate(52.0 460.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Sustentação ERP</tspan><tspan x="0" dy="15.0">(N2/N3)</tspan></text>
-<rect x="30" y="530" width="2300" height="140" fill="#ffffff" stroke="#b8c9d6"/>
+<rect x="30" y="530" width="2330" height="140" fill="#ffffff" stroke="#b8c9d6"/>
 <rect x="30" y="530" width="44" height="140" fill="#e6eef6" stroke="#b8c9d6"/>
 <text transform="translate(52.0 600.0) rotate(-90)" font-size="13" font-weight="700" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="0" dy="-7.5">Ferramenta ITSM</tspan><tspan x="0" dy="15.0">(automático)</tspan></text>
 <polyline points="138.0,600.0 215.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
@@ -31,9 +31,11 @@
 <polyline points="1455.0,180.0 1535.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1585.0,180.0 1702.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <polyline points="1560.0,205.0 1560.0,285.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="1635.0,320.0 1900.0,320.0 1900.0,215.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="1975.0,180.0 2080.0,180.0 2080.0,565.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
-<polyline points="2155.0,600.0 2232.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1635.0,320.0 1860.0,320.0 1860.0,215.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1935.0,180.0 1975.0,180.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="2025.0,180.0 2130.0,180.0 2130.0,565.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="2000.0,205.0 2000.0,375.0 1560.0,375.0 1560.0,355.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="2205.0,600.0 2262.0,600.0" fill="none" stroke="#516477" stroke-width="2" stroke-linejoin="round" marker-end="url(#seta)"/>
 <rect x="478.0" y="436.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
 <text x="482.0" y="450.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
 <rect x="475.0" y="272.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
@@ -46,6 +48,10 @@
 <text x="1600.0" y="170.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
 <rect x="1564.0" y="228.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
 <text x="1568.0" y="242.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="2036.0" y="156.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="2040.0" y="170.0" font-size="13" font-weight="600" fill="#4e6076">Sim</text>
+<rect x="2004.0" y="210.0" width="28.4" height="19" fill="#fff" opacity="0.92"/>
+<text x="2008.0" y="224.0" font-size="13" font-weight="600" fill="#4e6076">Não</text>
 <circle cx="120" cy="600.0" r="18" fill="#fff" stroke="#516477" stroke-width="2"/>
 <circle cx="120" cy="600.0" r="13" fill="#fff" stroke="#516477" stroke-width="1.5"/>
 <path d="M120 591.0 V600.0 L126 604.0" fill="none" stroke="#142138" stroke-width="1.8" stroke-linecap="round"/>
@@ -83,13 +89,16 @@
 <rect x="1485.0" y="285.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
 <text x="1560.0" y="311.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1560.0" dy="0.0">Negociar e</tspan><tspan x="1560.0" dy="16.9">versionar o SLA</tspan></text>
 <rect x="1629.0" y="272.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="1644.5" y="283.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S5</text>
-<rect x="1825.0" y="145.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
-<text x="1900.0" y="171.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1900.0" dy="0.0">Aprovar nova versão</tspan><tspan x="1900.0" dy="16.9">do acordo</tspan></text>
-<rect x="2005.0" y="565.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
-<text x="2087.0" y="583.1" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="2087.0" dy="0.0">Atualizar metas,</tspan><tspan x="2087.0" dy="16.9">alertas e</tspan><tspan x="2087.0" dy="16.9">catálogo</tspan></text>
-<circle cx="2018.0" cy="578.0" r="6" fill="none" stroke="#516477" stroke-width="2" stroke-dasharray="2.4 1.6"/><circle cx="2018.0" cy="578.0" r="2.2" fill="#516477"/>
-<circle cx="2250" cy="600.0" r="18" fill="#fff" stroke="#516477" stroke-width="4.5"/>
-<text x="2250.0" y="632.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="middle" dominant-baseline="central"><tspan x="2250.0" dy="0.0">Nova versão do</tspan><tspan x="2250.0" dy="15.6">SLA vigente</tspan></text>
+<rect x="1785.0" y="145.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="1860.0" y="171.6" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="1860.0" dy="0.0">Avaliar nova versão</tspan><tspan x="1860.0" dy="16.9">do acordo</tspan></text>
+<path d="M2000 155.0 L2025.0 180.0 L2000 205.0 L1975.0 180.0Z" fill="#fff" stroke="#516477" stroke-width="2"/>
+<path d="M1992 172.0 L2008 188.0 M2008 172.0 L1992 188.0" stroke="#142138" stroke-width="3" stroke-linecap="round"/>
+<text x="2000.0" y="133.0" font-size="12.5" font-weight="600" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="2000.0" dy="0.0">Versão aprovada?</tspan></text>
+<rect x="2055.0" y="565.0" width="150" height="70" rx="10" fill="#fff" stroke="#516477" stroke-width="2"/>
+<text x="2137.0" y="583.1" font-size="13.5" font-weight="normal" fill="#142138" text-anchor="middle" dominant-baseline="central"><tspan x="2137.0" dy="0.0">Atualizar metas,</tspan><tspan x="2137.0" dy="16.9">alertas e</tspan><tspan x="2137.0" dy="16.9">catálogo</tspan></text>
+<circle cx="2068.0" cy="578.0" r="6" fill="none" stroke="#516477" stroke-width="2" stroke-dasharray="2.4 1.6"/><circle cx="2068.0" cy="578.0" r="2.2" fill="#516477"/>
+<circle cx="2280" cy="600.0" r="18" fill="#fff" stroke="#516477" stroke-width="4.5"/>
+<text x="2280.0" y="632.2" font-size="12.5" font-weight="normal" fill="#4e6076" text-anchor="middle" dominant-baseline="central"><tspan x="2280.0" dy="0.0">Nova versão do</tspan><tspan x="2280.0" dy="15.6">SLA vigente</tspan></text>
 <text x="30" y="710" font-size="15" font-weight="700" fill="#142138">Controles propostos no TO-BE</text>
 <rect x="30.0" y="726.0" width="31.0" height="22" rx="11" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.5"/><text x="45.5" y="737.0" font-size="12.5" font-weight="700" fill="#7a4b00" text-anchor="middle" dominant-baseline="central">S1</text>
 <text x="78" y="742" font-size="14" fill="#142138">Dicionário de indicadores: uma única regra de cálculo para o painel, o relatório e o Power BI.</text>

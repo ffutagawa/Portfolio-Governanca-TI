@@ -111,11 +111,13 @@ NOS = [
     No("negociar", "tarefa", 1, 1560, "Negociar e versionar o SLA",
        "Propor nova meta, escopo ou horário de atendimento com base nos dados e na capacidade da equipe. "
        "A proposta gera nova versão do documento de SLA e, se preciso, dos OLAs internos (S5). COBIT APO09.03.", ["S5"]),
-    No("aprovar", "tarefa", 0, 1900, "Aprovar nova versão do acordo",
-       "Aceite formal do responsável de negócio. A aprovação fica registrada no histórico de versões do SLA."),
-    No("atualizar", "servico", 3, 2080, "Atualizar metas, alertas e catálogo",
+    No("aprovar", "tarefa", 0, 1860, "Avaliar nova versão do acordo",
+       "Aceite formal do responsável de negócio. A aprovação fica registrada no histórico de versões do SLA. "
+       "Sem o aceite, a proposta volta para negociação e o SLA vigente continua valendo."),
+    No("g_versao", "gateway", 0, 2000, "Versão aprovada?"),
+    No("atualizar", "servico", 3, 2130, "Atualizar metas, alertas e catálogo",
        "A ferramenta ITSM passa a medir pelas novas metas a partir do mês seguinte, e o catálogo de serviços é atualizado (S5)."),
-    No("fim_sla", "fim", 3, 2250, "Nova versão do SLA vigente"),
+    No("fim_sla", "fim", 3, 2280, "Nova versão do SLA vigente"),
 ]
 
 FLUXOS = [
@@ -133,12 +135,14 @@ FLUXOS = [
     Fluxo("f12", "reuniao", "g_acordo", [(1455, y(0)), (1535, y(0))]),
     Fluxo("f13", "g_acordo", "fim_ciclo", [(1585, y(0)), (1702, y(0))], "Não", (1600, y(0) - 10)),
     Fluxo("f14", "g_acordo", "negociar", [(1560, y(0) + 25), (1560, y(1) - 35)], "Sim", (1568, y(0) + 62)),
-    Fluxo("f15", "negociar", "aprovar", [(1635, y(1)), (1900, y(1)), (1900, y(0) + 35)]),
-    Fluxo("f16", "aprovar", "atualizar", [(1975, y(0)), (2080, y(0)), (2080, y(3) - 35)]),
-    Fluxo("f17", "atualizar", "fim_sla", [(2155, y(3)), (2232, y(3))]),
+    Fluxo("f15", "negociar", "aprovar", [(1635, y(1)), (1860, y(1)), (1860, y(0) + 35)]),
+    Fluxo("f16", "aprovar", "g_versao", [(1935, y(0)), (1975, y(0))]),
+    Fluxo("f17", "g_versao", "atualizar", [(2025, y(0)), (2130, y(0)), (2130, y(3) - 35)], "Sim", (2040, y(0) - 10)),
+    Fluxo("f18", "g_versao", "negociar", [(2000, y(0) + 25), (2000, y(1) + 55), (1560, y(1) + 55), (1560, y(1) + 35)], "Não", (2008, y(0) + 44)),
+    Fluxo("f19", "atualizar", "fim_sla", [(2205, y(3)), (2262, y(3))]),
 ]
 
-LARGURA = 2330
+LARGURA = 2360
 LEGENDA_TITULO = "Controles propostos no TO-BE"
 LEGENDA = [
     ("S1", "Dicionário de indicadores: uma única regra de cálculo para o painel, o relatório e o Power BI."),

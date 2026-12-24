@@ -11,6 +11,7 @@
         <bpmn:flowNodeRef>g_acordo</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>fim_ciclo</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>aprovar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_versao</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_1" name="Gestor de nível de serviço">
         <bpmn:flowNodeRef>validar</bpmn:flowNodeRef>
@@ -96,20 +97,26 @@
     <bpmn:task id="negociar" name="Negociar e versionar o SLA">
       <bpmn:documentation>Propor nova meta, escopo ou horário de atendimento com base nos dados e na capacidade da equipe. A proposta gera nova versão do documento de SLA e, se preciso, dos OLAs internos (S5). COBIT APO09.03.</bpmn:documentation>
       <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:incoming>f18</bpmn:incoming>
       <bpmn:outgoing>f15</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="aprovar" name="Aprovar nova versão do acordo">
-      <bpmn:documentation>Aceite formal do responsável de negócio. A aprovação fica registrada no histórico de versões do SLA.</bpmn:documentation>
+    <bpmn:task id="aprovar" name="Avaliar nova versão do acordo">
+      <bpmn:documentation>Aceite formal do responsável de negócio. A aprovação fica registrada no histórico de versões do SLA. Sem o aceite, a proposta volta para negociação e o SLA vigente continua valendo.</bpmn:documentation>
       <bpmn:incoming>f15</bpmn:incoming>
       <bpmn:outgoing>f16</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:serviceTask id="atualizar" name="Atualizar metas, alertas e catálogo">
-      <bpmn:documentation>A ferramenta ITSM passa a medir pelas novas metas a partir do mês seguinte, e o catálogo de serviços é atualizado (S5).</bpmn:documentation>
+    <bpmn:exclusiveGateway id="g_versao" name="Versão aprovada?" gatewayDirection="Diverging">
       <bpmn:incoming>f16</bpmn:incoming>
       <bpmn:outgoing>f17</bpmn:outgoing>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="atualizar" name="Atualizar metas, alertas e catálogo">
+      <bpmn:documentation>A ferramenta ITSM passa a medir pelas novas metas a partir do mês seguinte, e o catálogo de serviços é atualizado (S5).</bpmn:documentation>
+      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:outgoing>f19</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:endEvent id="fim_sla" name="Nova versão do SLA vigente">
-      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:incoming>f19</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="f1" sourceRef="inicio" targetRef="extrair" />
     <bpmn:sequenceFlow id="f2" sourceRef="extrair" targetRef="validar" />
@@ -126,25 +133,27 @@
     <bpmn:sequenceFlow id="f13" name="Não" sourceRef="g_acordo" targetRef="fim_ciclo" />
     <bpmn:sequenceFlow id="f14" name="Sim" sourceRef="g_acordo" targetRef="negociar" />
     <bpmn:sequenceFlow id="f15" sourceRef="negociar" targetRef="aprovar" />
-    <bpmn:sequenceFlow id="f16" sourceRef="aprovar" targetRef="atualizar" />
-    <bpmn:sequenceFlow id="f17" sourceRef="atualizar" targetRef="fim_sla" />
+    <bpmn:sequenceFlow id="f16" sourceRef="aprovar" targetRef="g_versao" />
+    <bpmn:sequenceFlow id="f17" name="Sim" sourceRef="g_versao" targetRef="atualizar" />
+    <bpmn:sequenceFlow id="f18" name="Não" sourceRef="g_versao" targetRef="negociar" />
+    <bpmn:sequenceFlow id="f19" sourceRef="atualizar" targetRef="fim_sla" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">
-        <dc:Bounds x="30" y="110" width="2340" height="560" />
+        <dc:Bounds x="30" y="110" width="2370" height="560" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
-        <dc:Bounds x="60" y="110" width="2310" height="140" />
+        <dc:Bounds x="60" y="110" width="2340" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
-        <dc:Bounds x="60" y="250" width="2310" height="140" />
+        <dc:Bounds x="60" y="250" width="2340" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
-        <dc:Bounds x="60" y="390" width="2310" height="140" />
+        <dc:Bounds x="60" y="390" width="2340" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
-        <dc:Bounds x="60" y="530" width="2310" height="140" />
+        <dc:Bounds x="60" y="530" width="2340" height="140" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio">
         <dc:Bounds x="142" y="582" width="36" height="36" />
@@ -201,15 +210,21 @@
         <dc:Bounds x="1525" y="285" width="150" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="aprovar_di" bpmnElement="aprovar">
-        <dc:Bounds x="1865" y="145" width="150" height="70" />
+        <dc:Bounds x="1825" y="145" width="150" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_versao_di" bpmnElement="g_versao" isMarkerVisible="true">
+        <dc:Bounds x="2015" y="155" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1990" y="136" width="100" height="15" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="atualizar_di" bpmnElement="atualizar">
-        <dc:Bounds x="2045" y="565" width="150" height="70" />
+        <dc:Bounds x="2095" y="565" width="150" height="70" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="fim_sla_di" bpmnElement="fim_sla">
-        <dc:Bounds x="2272" y="582" width="36" height="36" />
+        <dc:Bounds x="2302" y="582" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2250" y="624" width="80" height="30" />
+          <dc:Bounds x="2280" y="624" width="80" height="30" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
@@ -293,17 +308,33 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
         <di:waypoint x="1675" y="320" />
-        <di:waypoint x="1940" y="320" />
-        <di:waypoint x="1940" y="215" />
+        <di:waypoint x="1900" y="320" />
+        <di:waypoint x="1900" y="215" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1975" y="180" />
         <di:waypoint x="2015" y="180" />
-        <di:waypoint x="2120" y="180" />
-        <di:waypoint x="2120" y="565" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
-        <di:waypoint x="2195" y="600" />
-        <di:waypoint x="2272" y="600" />
+        <di:waypoint x="2065" y="180" />
+        <di:waypoint x="2170" y="180" />
+        <di:waypoint x="2170" y="565" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2080" y="156" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="2040" y="205" />
+        <di:waypoint x="2040" y="375" />
+        <di:waypoint x="1600" y="375" />
+        <di:waypoint x="1600" y="355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2048" y="210" width="24" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
+        <di:waypoint x="2245" y="600" />
+        <di:waypoint x="2302" y="600" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

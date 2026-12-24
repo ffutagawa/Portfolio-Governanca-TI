@@ -65,7 +65,13 @@ if (processBox) {
   const zoomIn = viewer.querySelector('[data-action="in"]');
   const zoomOut = viewer.querySelector('[data-action="out"]');
 
+  /* O desenho tem o tamanho de leitura em 100%. Se a tela for estreita demais para ele inteiro
+     (celular), abre legível no começo do fluxo e a pessoa arrasta, em vez de encolher o texto. */
+  const READABLE = 0.9;
+  const MAX_ZOOM = 2;
+
   let scale = null;
+  let touched = false;
   let fit = 1;
   let drag;
   let embeddedView;
@@ -77,12 +83,13 @@ if (processBox) {
     const centerX = (diagram.scrollLeft + diagram.clientWidth / 2) / previousWidth;
     const centerY = (diagram.scrollTop + diagram.clientHeight / 2) / previousHeight;
     fit = Math.min(1, diagram.clientWidth / image.naturalWidth);
+    if (!touched) scale = fit < 0.75 ? READABLE : null;
     if (scale !== null) scale = Math.max(fit, scale);
     const effective = scale ?? fit;
     image.style.width = `${Math.floor(image.naturalWidth * effective)}px`;
     scaleOutput.value = `${Math.round(effective * 100)}%`;
     zoomOut.disabled = effective <= fit + 0.001;
-    zoomIn.disabled = effective >= 1.5;
+    zoomIn.disabled = effective >= MAX_ZOOM;
 
     if (center && scale !== null) {
       diagram.scrollLeft = centerX * image.getBoundingClientRect().width - diagram.clientWidth / 2;
@@ -92,9 +99,10 @@ if (processBox) {
   }
 
   function changeZoom(direction) {
+    touched = true;
     const current = scale ?? fit;
     const next = current * (direction === 1 ? 1.37 : 1 / 1.37);
-    scale = next <= fit + 0.001 ? null : Math.min(1.5, next);
+    scale = next <= fit + 0.001 ? null : Math.min(MAX_ZOOM, next);
     updateZoom({ center: true });
   }
 
@@ -123,14 +131,16 @@ if (processBox) {
         changeZoom(-1);
         break;
       case 'fit':
+        touched = true;
         scale = null;
         updateZoom();
         break;
       case 'full':
-        embeddedView = { scale, left: diagram.scrollLeft, top: diagram.scrollTop };
-        scale = Math.max(0.8, scale ?? fit);
+        embeddedView = { scale, touched, left: diagram.scrollLeft, top: diagram.scrollTop };
+        touched = true;
         dialogContent.append(viewer);
         dialog.showModal();
+        scale = Math.max(READABLE, scale ?? fit, Math.min(MAX_ZOOM, diagram.clientWidth / image.naturalWidth));
         updateZoom();
         break;
     }
@@ -139,7 +149,7 @@ if (processBox) {
   dialog.querySelector('[data-action="close"]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     document.querySelector('#tobe').prepend(viewer);
-    scale = embeddedView.scale;
+    ({ scale, touched } = embeddedView);
     updateZoom();
     diagram.scrollTo(embeddedView.left, embeddedView.top);
     fullButton.focus({ preventScroll: true });
@@ -223,3 +233,9 @@ for (const caixa of document.querySelectorAll('[data-abre-fig]')) {
   addEventListener('pageswap', (e) => nomear(figura(e.activation?.entry?.url), e.viewTransition));
   addEventListener('pagereveal', (e) => { if (document.querySelector('.grade')) nomear(figura(window.navigation?.activation?.from?.url), e.viewTransition); });
 })();
+
+/* Contato no rodapé dos estudos: o número só entra no link quando a página roda, como na página inicial */
+for (const link of document.querySelectorAll('[data-whatsapp]')) {
+  link.href = `https://wa.me/${link.dataset.whatsapp}?text=${encodeURIComponent('Olá, Fabrício! Vi seu portfólio e gostaria de conversar.')}`;
+  link.target = '_blank';
+}

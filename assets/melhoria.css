@@ -239,7 +239,6 @@
 
 /* plano */
 .mc-duo { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 34px; align-items: start; margin-block: 26px 28px; }
-.mc .diagram-scroll { max-height: min(74vh, 640px); }
 .mc .diagram-dialog .diagram-scroll { max-height: 66dvh; }
 .mc-corpo .mc-duo h3 { margin: 0 0 5px; font-size: 1.12rem; letter-spacing: -.025em; }
 .mc-corpo .mc-duo p + h3 { margin-top: 20px; }

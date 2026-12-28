@@ -3,7 +3,8 @@
 Cada figura é um SVG de 360 x 230 (as do estudo de melhoria contínua têm formato próprio). Cada peça guarda a posição e a cor dos dois estados em
 variáveis CSS (--a e --b), e assets/figuras.css anima a passagem de um para o outro.
 As figuras "painel" e "nivel" usam os 90 incidentes do projeto Painel-incidentes-sla
-(resumidos em DADOS_PAINEL, abaixo). As outras ilustram o texto do próprio estudo.
+(resumidos em DADOS_PAINEL, abaixo) e a figura "dmaic" usa os 72 chamados do projeto
+DMAIC-sla-fiscal (DADOS_DMAIC). As outras ilustram o texto do próprio estudo.
 
 Uso: python3 scripts/figuras.py   (reescreve o trecho entre <!-- figura:x --> e <!-- /figura --> nas páginas)
 """
@@ -32,6 +33,10 @@ Fiscal:P3:0.567 Fiscal:P4:0.431 Estoque:P3:0.850 Vendas:P2:0.621 Fiscal:P2:0.358
 Estoque:P2:0.458 Fiscal:P3:0.217 Financeiro:P4:0.686 Vendas:P1:0.792 Fiscal:P3:1.379 Estoque:P1:0.608
 Fiscal:P3:0.738 Estoque:P4:0.912 Fiscal:P1:0.917 Fiscal:P3:0.379 Financeiro:P4:0.449 Estoque:P3:1.337
 """
+
+# chamados fiscais em ordem de abertura, 12 por mês, de maio a outubro. c = aberto com os dados mínimos,
+# i = incompleto; maiúscula = estourou o prazo. Fonte: dados/chamados_fiscais.csv do repositório DMAIC-sla-fiscal (base fictícia).
+DADOS_DMAIC = "ccccccIcicic icIiccccccii CcIcicIcIccI cccciIiiIcII IiIiicciiIcc ccicicccIicc"
 
 TICKET = "M-9-8H9a3 3 0 0 1 3 3v2.4a2.6 2.6 0 0 0 0 5.2V5a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3V2.6a2.6 2.6 0 0 0 0-5.2V-5a3 3 0 0 1 3-3z"
 
@@ -241,6 +246,27 @@ def central():
     return "".join(o)
 
 
+def dmaic():
+    """72 chamados fiscais: um mês por linha e, depois, separados pelo que veio preenchido na abertura."""
+    base = DADOS_DMAIC.replace(" ", ""); o = []
+    grupos = [("c", 5, 20, "Com dados mínimos"), ("i", 4, 205, "Sem dados mínimos")]
+    vagas = {}
+    for g, col, x0, _ in grupos:
+        # atrasados em cima, juntos
+        cel = [(x0 + 12 + c * 27, 66 + l * 20.5) for l in range(8) for c in range(col)]
+        vagas[g] = iter(cel[:base.count(g.upper())]); vagas[g + "n"] = iter(cel[base.count(g.upper()):])
+    o.append(txt(14, 32, "72 chamados fiscais", "a forte") + txt(346, 32, "15 atrasos", "a lar", "end"))
+    for i, k in enumerate(base):
+        atrasou = k.isupper(); cor = "r" if atrasou else "n"
+        a = (26 + i % 12 * 28, 66 + i // 12 * 27)
+        b = next(vagas[k.lower() + ("" if atrasou else "n")])
+        o.append(peca(a, b, cor + cor, sa=.95, sb=.88, d=.004 * i))
+    for g, _, x0, nome in grupos:
+        atr = base.count(g.upper()); tot = atr + base.count(g)
+        o.append(txt(x0, 28, nome, "d forte") + txt(x0, 46, f"{atr} de {tot} " + ("atrasou" if atr == 1 else "atrasaram"), "d" + (" lar" if g == "i" else "")))
+    return "".join(o)
+
+
 def cobit():
     """Quatro objetivos com lacuna e, depois, o plano de 90 dias do estudo."""
     o = []; linhas = [("DSS02", "Incidentes", 0, 30), ("BAI06", "Mudanças", 0, 30), ("APO12", "Riscos", 30, 60), ("MEA01", "Desempenho", 30, 90)]
@@ -262,6 +288,7 @@ FIGURAS = {
     "melhoria": (melhoria, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e os repetidos caíram pela metade."),
     "faixa": (faixa, "O mesmo erro era resolvido todo mês.", "A causa foi corrigida e os repetidos caíram pela metade."),
     "painel": (painel, "86,7% no prazo. Parece tudo bem.", "8 dos 12 atrasos estão no Fiscal."),
+    "dmaic": (dmaic, "15 atrasos, sem causa à vista.", "14 dos 15 foram abertos sem os dados mínimos."),
     "incidentes": (incidentes, "Sem critério, tudo é urgente.", "Impacto e urgência definem a ordem."),
     "mudancas": (mudancas, "A mudança entra com perguntas em aberto.", "Só entra com risco, dono e plano de volta."),
     "problemas": (problemas, "Cada chamado é tratado sozinho.", "Juntos, eles mostram a mesma causa."),

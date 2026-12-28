@@ -68,11 +68,9 @@
 .area-txt { min-height: 1.6em; margin: 14px 0 20px; font-size: .98rem; color: var(--muted); }
 .area-txt b { color: var(--ink); font-weight: 720; }
 
-/* seis colunas: a faixa principal usa todas, os cartões usam duas e os dois últimos, três */
+/* seis colunas: a faixa principal usa todas e os cartões usam duas */
 .grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 26px; }
 .est { position: relative; grid-column: span 2; grid-row: span 4; display: grid; grid-template-rows: subgrid; align-content: start; min-width: 0; margin-bottom: 42px; }
-.est.meia { grid-column: span 3; }
-.grade.filtrada .est.meia { grid-column: span 2; }
 .est > h3 { margin-top: 17px; }
 .est h3 { font-size: 1.34rem; font-weight: 740; letter-spacing: -.035em; line-height: 1.18; }
 .est h3 a { text-decoration: none; }
@@ -86,12 +84,13 @@
 .est:hover .painel, [data-theme="dark"] .est:hover .painel { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--focus); }
 .est .fig { padding: 6px 8px 0; }
 .est .fig-leg { min-height: 4.35em; }
-/* os dois últimos: figura de um lado, legenda do outro */
-@media (min-width: 1041px) {
-  .grade:not(.filtrada) .meia .painel { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); align-items: center; gap: 22px; }
-  .grade:not(.filtrada) .meia .fig { padding: 8px 0 8px 8px; }
-  .grade:not(.filtrada) .meia .fig-leg { min-height: 0; padding: 0 24px 0 0; font-size: 1.03rem; }
-  .grade:not(.filtrada) .meia .fig-leg b { display: block; margin-bottom: 3px; }
+/* em duas colunas sobra um cartão: o último ocupa a linha, com a figura de um lado e a legenda do outro */
+@media (min-width: 681px) and (max-width: 1040px) {
+  .grade:not(.filtrada) .fecha { grid-column: 1 / -1; }
+  .grade:not(.filtrada) .fecha .painel { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); align-items: center; gap: 22px; }
+  .grade:not(.filtrada) .fecha .fig { padding: 8px 0 8px 8px; }
+  .grade:not(.filtrada) .fecha .fig-leg { min-height: 0; padding: 0 24px 0 0; font-size: 1.03rem; }
+  .grade:not(.filtrada) .fecha .fig-leg b { display: block; margin-bottom: 3px; }
 }
 @supports not (grid-template-rows: subgrid) { .est { grid-row: auto; display: flex; flex-direction: column; } }
 
@@ -151,7 +150,6 @@
 /* ---------------------------------------------------------------- telas menores */
 @media (max-width: 1040px) {
   .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .est.meia { grid-column: span 2; }
   .selos ul { grid-template-columns: repeat(3, auto); }
   .nome { font-size: .87rem; }
 }
@@ -168,7 +166,7 @@
   .nome { margin-top: 7px; font-size: .8rem; }
   .fila-barra { font-size: .88rem; padding-inline: 16px; gap: 7px; }
   .fila-pe { flex-direction: column-reverse; align-items: flex-start; }
-  .est, .est.meia, .grade.filtrada .est.meia { grid-column: 1 / -1; margin-bottom: 34px; }
+  .est { grid-column: 1 / -1; margin-bottom: 34px; }
   .destaque .painel { grid-template-columns: minmax(0, 1fr); padding: 24px 22px; }
   .f-faixa { font-size: 23px; }
   .est .fig-leg { min-height: 0; }

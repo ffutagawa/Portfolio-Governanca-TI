@@ -12,6 +12,7 @@ Estudos demonstrativos de gestão de serviços de TI, inspirados na minha experi
 | Gestão de requisições de ERP | Catálogo com aprovação e SLA, triagem entre requisição padrão e mudança (RFC) e um caso de exigência legal (CBS/IBS) com rastreabilidade norma → teste → GMUD. | [Diagrama](assets/diagramas/05-gestao-requisicoes.svg) · [BPMN](assets/modelos/05-gestao-requisicoes.bpmn) · [Projeto completo](https://github.com/ffutagawa/Requisicao-legal-cbs-ibs) |
 | Central de serviços de ERP | Triagem, diagnóstico e correção de erros do pedido de compra ao pagamento, com conferência em três vias, consultas SQL e segregação de funções. | [Diagrama](assets/diagramas/06-central-servicos-erp.svg) · [BPMN](assets/modelos/06-central-servicos-erp.bpmn) · [SQL](assets/consultas/central-servicos-erp.sql) |
 | [Melhoria contínua: o chamado que volta todo mês](https://ffutagawa.github.io/Portfolio-Governanca-TI/melhoria-continua/) | Os sete passos da melhoria contínua do ITIL 4 em um ERP de varejo: linha de base, metas, priorização, triagem com IA e suas regras, resultado (com uma meta não atingida), retorno e rotina para sustentar. | [Diagrama](assets/diagramas/07-melhoria-continua.svg) · [BPMN](assets/modelos/07-melhoria-continua.bpmn) · [SQL](assets/consultas/melhoria-continua.sql) · [Planilha](assets/planilhas/registro-de-melhorias.xlsx) · [Base](assets/dados/melhoria-continua-chamados.csv) |
+| [DMAIC: atrasos de SLA no Fiscal](https://ffutagawa.github.io/DMAIC-sla-fiscal/) | Projeto Lean Six Sigma sobre os atrasos do painel: sete hipóteses testadas, causa na abertura do chamado e proposta de piloto para levar o SLA de 79,2% a pelo menos 90%. | [Projeto completo](https://github.com/ffutagawa/DMAIC-sla-fiscal) |
 
 Os cenários AS-IS são hipotéticos. Os diagramas TO-BE representam propostas, e os indicadores foram definidos para uma futura avaliação em piloto. Os arquivos BPMN 2.0 estão disponíveis para revisão no Bizagi Modeler.
 
@@ -31,7 +32,7 @@ Todas as figuras usam a mesma peça, um chamado, e mostram o antes e o depois. E
 python scripts/figuras.py    # redesenha as figuras em todas as páginas
 ```
 
-As figuras do painel e do nível de serviço usam os 90 incidentes fictícios do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla). Na abertura da página inicial, os 175 chamados representam o volume mensal aproximado da minha experiência em sustentação; a divisão em grupos é ilustrativa. A fonte Manrope é distribuída com o site sob a licença SIL OFL (`assets/fontes/LICENCA-MANROPE.txt`).
+As figuras do painel e do nível de serviço usam os 90 incidentes fictícios do [Painel de Incidentes e SLA](https://github.com/ffutagawa/Painel-incidentes-sla), e a do DMAIC, os 72 chamados fictícios do [próprio projeto](https://github.com/ffutagawa/DMAIC-sla-fiscal). Na abertura da página inicial, os 175 chamados representam o volume mensal aproximado da minha experiência em sustentação; a divisão em grupos é ilustrativa. A fonte Manrope é distribuída com o site sob a licença SIL OFL (`assets/fontes/LICENCA-MANROPE.txt`).
 
 ## Melhoria contínua: como os números são feitos
 

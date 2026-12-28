@@ -1,4 +1,4 @@
-"""Desenha os sete fluxos do site e posiciona os mesmos elementos no arquivo .bpmn.
+"""Desenha os oito fluxos do site e posiciona os mesmos elementos no arquivo .bpmn.
 
 O conteúdo (atividades, decisões, raias e ligações) é lido do modelo em
 assets/modelos/. Aqui fica só o desenho: onde cada elemento aparece e por onde
@@ -222,6 +222,27 @@ DESENHOS = {
             ("S3", "Cinco chamados da mesma causa em 30 dias abrem um item com dono, prazo, linha de base e meta."),
             ("S4", "A correção passa por homologação e GMUD, com plano de reversão."),
             ("S5", "A melhoria só encerra depois de três meses medidos dentro da meta."),
+        ],
+    ),
+    "08-dmaic-sla-fiscal": Desenho(
+        "DMAIC no Fiscal — triagem com as soluções do piloto", AUTOR + " · Lean Six Sigma, fase Melhorar", 1144, [130, 134, 134, 134],
+        nos={
+            "inicio": (70, 0), "formulario": (172, 0), "validar": (172, 1), "g_completo": (290, 1), "registrar": (410, 1),
+            "g_devolucao": (530, 1), "triar": (650, 2), "g_n1": (770, 2), "encerrar": (890, 2), "fim_n1": (1000, 2),
+            "diagnosticar": (890, 3), "registrar_causa": (1010, 3), "fim_n2": (1105, 3),
+        },
+        setas={
+            "f1": ("D", [], "E"), "f2": ("B", [], "C"), "f3": ("D", [], "E"), "f4": ("C", [], "D"), "f5": ("D", [], "E"),
+            "f6": ("D", [], "E"), "f7": ("D", [], "C"), "f8": ("B", [], "E"), "f9": ("D", [], "E"), "f10": ("D", [], "E"),
+            "f11": ("B", [("y", "3-")], "C"), "f12": ("D", [], "E"), "f13": ("D", [], "E"), "f14": ("D", [], "E"),
+        },
+        rotulos={"g_devolucao": "acima", "g_n1": "acima"},
+        marcas={"formulario": "S2", "validar": "S1", "diagnosticar": "S3", "triar": "S4"},
+        legenda=[
+            ("S1", "Formulário com campos obrigatórios e validação da chave da NF-e. Sem os dados mínimos, o portal devolve e aponta o campo."),
+            ("S2", "Subcategorias de devolução: venda, compra e recusa de recebimento."),
+            ("S3", "Regra de roteamento: devolução com dados completos vai direto ao N2 Fiscal."),
+            ("S4", "Roteiro de triagem e artigo de conhecimento (KCS) para o N1."),
         ],
     ),
 }

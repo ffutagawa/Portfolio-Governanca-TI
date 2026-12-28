@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="https://example.org/dmaic-sla-fiscal" exporter="Projeto DMAIC demonstrativo" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_1" name="Triagem de incidente fiscal (TO-BE)" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" name="Triagem de incidente fiscal (TO-BE)" isExecutable="false">
+    <bpmn:documentation>Estudo demonstrativo TO-BE. Proposta para o piloto do projeto DMAIC. Não representa processo implantado.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_0" name="Solicitante (área fiscal)">
+        <bpmn:flowNodeRef>inicio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>formulario</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Portal ITSM (automático)">
+        <bpmn:flowNodeRef>validar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_completo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>registrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_devolucao</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Service desk (N1)">
+        <bpmn:flowNodeRef>triar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_n1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>encerrar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_n1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Sustentação fiscal (N2)">
+        <bpmn:flowNodeRef>diagnosticar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>registrar_causa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fim_n2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="inicio" name="Falha fiscal identificada">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="formulario" name="Abrir chamado no formulário fiscal">
+      <bpmn:documentation>S1: campos obrigatórios (chave da NF-e de origem, tipo de operação e print do erro). S2: subcategoria da devolução (venda, compra ou recusa).</bpmn:documentation>
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="validar" name="Validar campos e chave da NF-e">
+      <bpmn:documentation>Validação automática no portal. A chave da NF-e precisa ter 44 dígitos.</bpmn:documentation>
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_completo" name="Dados mínimos completos?">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="registrar" name="Registrar e priorizar pela matriz">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_devolucao" name="Devolução fiscal?">
+      <bpmn:documentation>S3: chamados de devolução com dados completos seguem direto para o N2 Fiscal.</bpmn:documentation>
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="triar" name="Triar com roteiro e artigo KCS">
+      <bpmn:documentation>S4: roteiro de triagem e artigo de conhecimento para o N1.</bpmn:documentation>
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="g_n1" name="Resolve no N1?">
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="encerrar" name="Aplicar solução e encerrar">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fim_n1" name="Serviço restaurado">
+      <bpmn:incoming>f12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="diagnosticar" name="Diagnosticar e restaurar o serviço">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="registrar_causa" name="Registrar causa e atualizar o KCS">
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="fim_n2" name="Serviço restaurado">
+      <bpmn:incoming>f14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="inicio" targetRef="formulario" />
+    <bpmn:sequenceFlow id="f2" sourceRef="formulario" targetRef="validar" />
+    <bpmn:sequenceFlow id="f3" sourceRef="validar" targetRef="g_completo" />
+    <bpmn:sequenceFlow id="f4" name="Não" sourceRef="g_completo" targetRef="formulario" />
+    <bpmn:sequenceFlow id="f5" name="Sim" sourceRef="g_completo" targetRef="registrar" />
+    <bpmn:sequenceFlow id="f6" sourceRef="registrar" targetRef="g_devolucao" />
+    <bpmn:sequenceFlow id="f7" name="Não" sourceRef="g_devolucao" targetRef="triar" />
+    <bpmn:sequenceFlow id="f8" name="Sim" sourceRef="g_devolucao" targetRef="diagnosticar" />
+    <bpmn:sequenceFlow id="f9" sourceRef="triar" targetRef="g_n1" />
+    <bpmn:sequenceFlow id="f10" name="Sim" sourceRef="g_n1" targetRef="encerrar" />
+    <bpmn:sequenceFlow id="f11" name="Não" sourceRef="g_n1" targetRef="diagnosticar" />
+    <bpmn:sequenceFlow id="f12" sourceRef="encerrar" targetRef="fim_n1" />
+    <bpmn:sequenceFlow id="f13" sourceRef="diagnosticar" targetRef="registrar_causa" />
+    <bpmn:sequenceFlow id="f14" sourceRef="registrar_causa" targetRef="fim_n2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Pool_1_di" bpmnElement="Pool_1" isHorizontal="true">
+        <dc:Bounds x="1" y="58" width="1182" height="532" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="31" y="58" width="1152" height="130" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="31" y="188" width="1152" height="134" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="31" y="322" width="1152" height="134" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="31" y="456" width="1152" height="134" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="inicio_di" bpmnElement="inicio">
+        <dc:Bounds x="97" y="110" width="26" height="26" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="75" y="140" width="70" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="formulario_di" bpmnElement="formulario">
+        <dc:Bounds x="160" y="88" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validar_di" bpmnElement="validar">
+        <dc:Bounds x="160" y="220" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_completo_di" bpmnElement="g_completo" isMarkerVisible="true">
+        <dc:Bounds x="311" y="236" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="295" y="278" width="71" height="43" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="registrar_di" bpmnElement="registrar">
+        <dc:Bounds x="398" y="220" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_devolucao_di" bpmnElement="g_devolucao" isMarkerVisible="true">
+        <dc:Bounds x="551" y="236" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="538" y="204" width="65" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="triar_di" bpmnElement="triar">
+        <dc:Bounds x="638" y="354" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_n1_di" bpmnElement="g_n1" isMarkerVisible="true">
+        <dc:Bounds x="791" y="370" width="38" height="38" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="775" y="338" width="69" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="encerrar_di" bpmnElement="encerrar">
+        <dc:Bounds x="878" y="354" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_n1_di" bpmnElement="fim_n1">
+        <dc:Bounds x="1027" y="376" width="26" height="26" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1009" y="406" width="62" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="diagnosticar_di" bpmnElement="diagnosticar">
+        <dc:Bounds x="878" y="488" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="registrar_causa_di" bpmnElement="registrar_causa">
+        <dc:Bounds x="998" y="488" width="104" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fim_n2_di" bpmnElement="fim_n2">
+        <dc:Bounds x="1132" y="510" width="26" height="26" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1114" y="540" width="62" height="30" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="123" y="123" />
+        <di:waypoint x="160" y="123" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="212" y="158" />
+        <di:waypoint x="212" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="264" y="255" />
+        <di:waypoint x="311" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="330" y="236" />
+        <di:waypoint x="330" y="123" />
+        <di:waypoint x="264" y="123" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="334" y="217" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="349" y="255" />
+        <di:waypoint x="398" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="352" y="238" width="27" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="502" y="255" />
+        <di:waypoint x="551" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="589" y="255" />
+        <di:waypoint x="690" y="255" />
+        <di:waypoint x="690" y="354" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="592" y="238" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="570" y="274" />
+        <di:waypoint x="570" y="523" />
+        <di:waypoint x="878" y="523" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="574" y="278" width="27" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="742" y="389" />
+        <di:waypoint x="791" y="389" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="829" y="389" />
+        <di:waypoint x="878" y="389" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="832" y="372" width="27" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="810" y="408" />
+        <di:waypoint x="810" y="468" />
+        <di:waypoint x="930" y="468" />
+        <di:waypoint x="930" y="488" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="412" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="982" y="389" />
+        <di:waypoint x="1027" y="389" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="982" y="523" />
+        <di:waypoint x="998" y="523" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1102" y="523" />
+        <di:waypoint x="1132" y="523" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

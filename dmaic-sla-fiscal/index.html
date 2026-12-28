@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto DMAIC sobre os atrasos de SLA nos incidentes fiscais de um ERP fictício: linha de base, causas testadas, fluxo proposto e piloto.">
+  <meta name="theme-color" content="#0c1629">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="DMAIC: atrasos de SLA no Fiscal | Fabrício Futagawa">
+  <meta property="og:description" content="Do indicador à causa: sete hipóteses testadas e um piloto proposto para levar o SLA de 79,2% a pelo menos 90%. Estudo demonstrativo com dados fictícios, por Fabrício Futagawa.">
+  <meta property="og:url" content="https://ffutagawa.github.io/Portfolio-Governanca-TI/dmaic-sla-fiscal/">
+  <meta property="og:image" content="https://ffutagawa.github.io/Portfolio-Governanca-TI/assets/paineis/dmaic-sla-fiscal-capa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DMAIC: atrasos de SLA no Fiscal: 14 dos 15 atrasos vieram de chamados abertos sem os dados mínimos">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>DMAIC: atrasos de SLA no Fiscal | Fabrício Futagawa</title>
+  <script>try{var m=localStorage.getItem("tema"),d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light"}catch(e){}</script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fontes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=5">
+  <link rel="stylesheet" href="../assets/figuras.css?v=5">
+  <script src="../assets/site.js?v=6" defer></script>
+</head>
+<body class="case">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tk" overflow="visible"><path d="M-9-8H9a3 3 0 0 1 3 3v2.4a2.6 2.6 0 0 0 0 5.2V5a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3V2.6a2.6 2.6 0 0 0 0-5.2V-5a3 3 0 0 1 3-3z"/></symbol></svg>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">FF</span><span>Fabrício Futagawa<small>Portfólio profissional</small></span></a>
+      <nav aria-label="Navegação principal">
+        <a href="../#projetos" aria-current="true">Projetos</a>
+        <a href="../#sobre">Sobre mim</a>
+        <a href="../#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="mint">
+      <section class="case-hero com-figura">
+        <div class="wrap">
+          <nav class="breadcrumbs" aria-label="Localização"><a href="../#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Lean Six Sigma</span></nav>
+          <div class="case-title-grid">
+            <div>
+              <p class="eyebrow"><span class="rule"></span> Lean Six Sigma · DMAIC</p>
+              <h1>DMAIC: atrasos de SLA no Fiscal</h1>
+              <p class="lead">Do indicador à causa: por que os chamados fiscais estouram o prazo e o que testar para resolver.</p>
+              <a class="button button-primary" href="https://ffutagawa.github.io/DMAIC-sla-fiscal/" target="_blank" rel="noopener">Abrir o projeto completo</a>
+            </div>
+            <figure class="abre-fig" data-abre-fig>
+              <div class="abre-fig-topo"><span>Os 72 chamados da base fictícia</span><div class="troca" role="group" aria-label="Comparar antes e depois"><button type="button" data-depois="0" aria-pressed="true">Antes</button><button type="button" data-depois="1" aria-pressed="false">Depois</button></div></div>
+              <div class="painel"><!-- figura:dmaic --><svg class="fig f-dmaic" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><text x="14" y="32" class="a forte">72 chamados fiscais</text><text x="346" y="32" text-anchor="end" class="a lar">15 atrasos</text><use href="#tk" class="t an dn" style="--a:26px,66px;--b:59px,66px;--sa:0.95;--sb:0.88"/><use href="#tk" class="t an dn" style="--a:54px,66px;--b:86px,66px;--sa:0.95;--sb:0.88;--d:0.00s"/><use href="#tk" class="t an dn" style="--a:82px,66px;--b:113px,66px;--sa:0.95;--sb:0.88;--d:0.01s"/><use href="#tk" class="t an dn" style="--a:110px,66px;--b:140px,66px;--sa:0.95;--sb:0.88;--d:0.01s"/><use href="#tk" class="t an dn" style="--a:138px,66px;--b:32px,86.5px;--sa:0.95;--sb:0.88;--d:0.02s"/><use href="#tk" class="t an dn" style="--a:166px,66px;--b:59px,86.5px;--sa:0.95;--sb:0.88;--d:0.02s"/><use href="#tk" class="t ar dr" style="--a:194px,66px;--b:217px,66px;--sa:0.95;--sb:0.88;--d:0.02s"/><use href="#tk" class="t an dn" style="--a:222px,66px;--b:86px,86.5px;--sa:0.95;--sb:0.88;--d:0.03s"/><use href="#tk" class="t an dn" style="--a:250px,66px;--b:271px,127.5px;--sa:0.95;--sb:0.88;--d:0.03s"/><use href="#tk" class="t an dn" style="--a:278px,66px;--b:113px,86.5px;--sa:0.95;--sb:0.88;--d:0.04s"/><use href="#tk" class="t an dn" style="--a:306px,66px;--b:298px,127.5px;--sa:0.95;--sb:0.88;--d:0.04s"/><use href="#tk" class="t an dn" style="--a:334px,66px;--b:140px,86.5px;--sa:0.95;--sb:0.88;--d:0.04s"/><use href="#tk" class="t an dn" style="--a:26px,93px;--b:217px,148px;--sa:0.95;--sb:0.88;--d:0.05s"/><use href="#tk" class="t an dn" style="--a:54px,93px;--b:32px,107px;--sa:0.95;--sb:0.88;--d:0.05s"/><use href="#tk" class="t ar dr" style="--a:82px,93px;--b:244px,66px;--sa:0.95;--sb:0.88;--d:0.06s"/><use href="#tk" class="t an dn" style="--a:110px,93px;--b:244px,148px;--sa:0.95;--sb:0.88;--d:0.06s"/><use href="#tk" class="t an dn" style="--a:138px,93px;--b:59px,107px;--sa:0.95;--sb:0.88;--d:0.06s"/><use href="#tk" class="t an dn" style="--a:166px,93px;--b:86px,107px;--sa:0.95;--sb:0.88;--d:0.07s"/><use href="#tk" class="t an dn" style="--a:194px,93px;--b:113px,107px;--sa:0.95;--sb:0.88;--d:0.07s"/><use href="#tk" class="t an dn" style="--a:222px,93px;--b:140px,107px;--sa:0.95;--sb:0.88;--d:0.08s"/><use href="#tk" class="t an dn" style="--a:250px,93px;--b:32px,127.5px;--sa:0.95;--sb:0.88;--d:0.08s"/><use href="#tk" class="t an dn" style="--a:278px,93px;--b:59px,127.5px;--sa:0.95;--sb:0.88;--d:0.08s"/><use href="#tk" class="t an dn" style="--a:306px,93px;--b:271px,148px;--sa:0.95;--sb:0.88;--d:0.09s"/><use href="#tk" class="t an dn" style="--a:334px,93px;--b:298px,148px;--sa:0.95;--sb:0.88;--d:0.09s"/><use href="#tk" class="t ar dr" style="--a:26px,120px;--b:32px,66px;--sa:0.95;--sb:0.88;--d:0.10s"/><use href="#tk" class="t an dn" style="--a:54px,120px;--b:86px,127.5px;--sa:0.95;--sb:0.88;--d:0.10s"/><use href="#tk" class="t ar dr" style="--a:82px,120px;--b:271px,66px;--sa:0.95;--sb:0.88;--d:0.10s"/><use href="#tk" class="t an dn" style="--a:110px,120px;--b:113px,127.5px;--sa:0.95;--sb:0.88;--d:0.11s"/><use href="#tk" class="t an dn" style="--a:138px,120px;--b:217px,168.5px;--sa:0.95;--sb:0.88;--d:0.11s"/><use href="#tk" class="t an dn" style="--a:166px,120px;--b:140px,127.5px;--sa:0.95;--sb:0.88;--d:0.12s"/><use href="#tk" class="t ar dr" style="--a:194px,120px;--b:298px,66px;--sa:0.95;--sb:0.88;--d:0.12s"/><use href="#tk" class="t an dn" style="--a:222px,120px;--b:32px,148px;--sa:0.95;--sb:0.88;--d:0.12s"/><use href="#tk" class="t ar dr" style="--a:250px,120px;--b:217px,86.5px;--sa:0.95;--sb:0.88;--d:0.13s"/><use href="#tk" class="t an dn" style="--a:278px,120px;--b:59px,148px;--sa:0.95;--sb:0.88;--d:0.13s"/><use href="#tk" class="t an dn" style="--a:306px,120px;--b:86px,148px;--sa:0.95;--sb:0.88;--d:0.14s"/><use href="#tk" class="t ar dr" style="--a:334px,120px;--b:244px,86.5px;--sa:0.95;--sb:0.88;--d:0.14s"/><use href="#tk" class="t an dn" style="--a:26px,147px;--b:113px,148px;--sa:0.95;--sb:0.88;--d:0.14s"/><use href="#tk" class="t an dn" style="--a:54px,147px;--b:140px,148px;--sa:0.95;--sb:0.88;--d:0.15s"/><use href="#tk" class="t an dn" style="--a:82px,147px;--b:32px,168.5px;--sa:0.95;--sb:0.88;--d:0.15s"/><use href="#tk" class="t an dn" style="--a:110px,147px;--b:59px,168.5px;--sa:0.95;--sb:0.88;--d:0.16s"/><use href="#tk" class="t an dn" style="--a:138px,147px;--b:244px,168.5px;--sa:0.95;--sb:0.88;--d:0.16s"/><use href="#tk" class="t ar dr" style="--a:166px,147px;--b:271px,86.5px;--sa:0.95;--sb:0.88;--d:0.16s"/><use href="#tk" class="t an dn" style="--a:194px,147px;--b:271px,168.5px;--sa:0.95;--sb:0.88;--d:0.17s"/><use href="#tk" class="t an dn" style="--a:222px,147px;--b:298px,168.5px;--sa:0.95;--sb:0.88;--d:0.17s"/><use href="#tk" class="t ar dr" style="--a:250px,147px;--b:298px,86.5px;--sa:0.95;--sb:0.88;--d:0.18s"/><use href="#tk" class="t an dn" style="--a:278px,147px;--b:86px,168.5px;--sa:0.95;--sb:0.88;--d:0.18s"/><use href="#tk" class="t ar dr" style="--a:306px,147px;--b:217px,107px;--sa:0.95;--sb:0.88;--d:0.18s"/><use href="#tk" class="t ar dr" style="--a:334px,147px;--b:244px,107px;--sa:0.95;--sb:0.88;--d:0.19s"/><use href="#tk" class="t ar dr" style="--a:26px,174px;--b:271px,107px;--sa:0.95;--sb:0.88;--d:0.19s"/><use href="#tk" class="t an dn" style="--a:54px,174px;--b:217px,189px;--sa:0.95;--sb:0.88;--d:0.20s"/><use href="#tk" class="t ar dr" style="--a:82px,174px;--b:298px,107px;--sa:0.95;--sb:0.88;--d:0.20s"/><use href="#tk" class="t an dn" style="--a:110px,174px;--b:244px,189px;--sa:0.95;--sb:0.88;--d:0.20s"/><use href="#tk" class="t an dn" style="--a:138px,174px;--b:271px,189px;--sa:0.95;--sb:0.88;--d:0.21s"/><use href="#tk" class="t an dn" style="--a:166px,174px;--b:113px,168.5px;--sa:0.95;--sb:0.88;--d:0.21s"/><use href="#tk" class="t an dn" style="--a:194px,174px;--b:140px,168.5px;--sa:0.95;--sb:0.88;--d:0.22s"/><use href="#tk" class="t an dn" style="--a:222px,174px;--b:298px,189px;--sa:0.95;--sb:0.88;--d:0.22s"/><use href="#tk" class="t an dn" style="--a:250px,174px;--b:217px,209.5px;--sa:0.95;--sb:0.88;--d:0.22s"/><use href="#tk" class="t ar dr" style="--a:278px,174px;--b:217px,127.5px;--sa:0.95;--sb:0.88;--d:0.23s"/><use href="#tk" class="t an dn" style="--a:306px,174px;--b:32px,189px;--sa:0.95;--sb:0.88;--d:0.23s"/><use href="#tk" class="t an dn" style="--a:334px,174px;--b:59px,189px;--sa:0.95;--sb:0.88;--d:0.24s"/><use href="#tk" class="t an dn" style="--a:26px,201px;--b:86px,189px;--sa:0.95;--sb:0.88;--d:0.24s"/><use href="#tk" class="t an dn" style="--a:54px,201px;--b:113px,189px;--sa:0.95;--sb:0.88;--d:0.24s"/><use href="#tk" class="t an dn" style="--a:82px,201px;--b:244px,209.5px;--sa:0.95;--sb:0.88;--d:0.25s"/><use href="#tk" class="t an dn" style="--a:110px,201px;--b:140px,189px;--sa:0.95;--sb:0.88;--d:0.25s"/><use href="#tk" class="t an dn" style="--a:138px,201px;--b:271px,209.5px;--sa:0.95;--sb:0.88;--d:0.26s"/><use href="#tk" class="t an dn" style="--a:166px,201px;--b:32px,209.5px;--sa:0.95;--sb:0.88;--d:0.26s"/><use href="#tk" class="t an dn" style="--a:194px,201px;--b:59px,209.5px;--sa:0.95;--sb:0.88;--d:0.26s"/><use href="#tk" class="t an dn" style="--a:222px,201px;--b:86px,209.5px;--sa:0.95;--sb:0.88;--d:0.27s"/><use href="#tk" class="t ar dr" style="--a:250px,201px;--b:244px,127.5px;--sa:0.95;--sb:0.88;--d:0.27s"/><use href="#tk" class="t an dn" style="--a:278px,201px;--b:298px,209.5px;--sa:0.95;--sb:0.88;--d:0.28s"/><use href="#tk" class="t an dn" style="--a:306px,201px;--b:113px,209.5px;--sa:0.95;--sb:0.88;--d:0.28s"/><use href="#tk" class="t an dn" style="--a:334px,201px;--b:140px,209.5px;--sa:0.95;--sb:0.88;--d:0.28s"/><text x="20" y="28" class="d forte">Com dados mínimos</text><text x="20" y="46" class="d">1 de 40 atrasou</text><text x="205" y="28" class="d forte">Sem dados mínimos</text><text x="205" y="46" class="d lar">14 de 32 atrasaram</text></svg><p class="fig-leg"><span class="a"><b>Antes</b> 15 atrasos, sem causa à vista.</span> <span class="d"><b>Depois</b> 14 dos 15 foram abertos sem os dados mínimos.</span></p><!-- /figura --></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <div class="case-menu">
+        <nav class="wrap" aria-label="Seções do estudo">
+          <a href="#resumo">Resumo</a><a href="#contexto">Contexto</a><a href="#indicadores">Linha de base</a><a href="#causas">Causas</a><a href="#processo">AS-IS e TO-BE</a><a href="#piloto">Piloto e controle</a><a href="#materiais">Materiais</a>
+        </nav>
+      </div>
+      <div class="wrap case-content">
+        <section class="case-section trinta" id="resumo">
+          <div class="section-title case-heading"><h2>Em 30 segundos</h2><p>O estudo é demonstrativo. A experiência citada no fim é real.</p></div>
+          <dl>
+            <div><dt>O problema</dt><dd>Só 79,2% dos incidentes fiscais saíam no prazo. O painel mostrava onde estava o atraso, mas não o motivo.</dd></div>
+            <div><dt>O que eu fiz</dt><dd>Levei 72 chamados fictícios pelas cinco fases do DMAIC e testei sete hipóteses de causa.</dd></div>
+            <div><dt>O que os dados mostram</dt><dd>14 dos 15 atrasos vieram de chamados abertos sem os dados mínimos. Quando a abertura foi completa, só 1 de 40 atrasou.</dd></div>
+            <div><dt>O que eu faria</dt><dd>Um piloto de três meses com formulário obrigatório e roteamento direto ao N2. A simulação aponta cerca de 93% no prazo se 90% dos chamados chegarem completos.</dd></div>
+          </dl>
+          <p class="ja-faco"><strong>O que eu já faço</strong> <span>Acompanho SLA em uma operação com 52 clientes e cerca de 175 chamados por mês.</span></p>
+        </section>
+        <section class="case-section overview" id="contexto">
+          <div>
+            <p class="eyebrow">Definir · Medir · Analisar · Melhorar · Controlar</p>
+            <h2>Contexto e problema</h2>
+            <p>O <a href="../painel-de-incidentes-e-sla/">painel de incidentes e SLA</a> apontou o Fiscal como o maior foco de atrasos: 8 dos 12 do período. Um incidente fiscal parado trava a emissão de notas, as devoluções e a apuração de impostos.</p>
+            <p>Este estudo amplia a série para seis meses e segue o DMAIC, o método de melhoria do Lean Six Sigma, da medição até a proposta de piloto. O atraso aparece todos os meses, dentro dos limites de controle. Isso indica que ele vem do desenho do processo, e não de um evento isolado.</p>
+            <p class="goal"><strong>Objetivo.</strong> Levar o SLA fiscal de 79,2% para pelo menos 90% ao fim de um piloto de três meses, sem aumentar a reabertura em sete dias.</p>
+          </div>
+          <aside class="scope">
+            <h3>Escopo da análise</h3>
+            <dl><dt>Base</dt><dd>72 incidentes fiscais, dados fictícios</dd><dt>Período</dt><dd>Maio a outubro de 2026, 12 por mês</dd><dt>Metas de SLA</dt><dd>P1 2 h, P2 4 h, P3 8 h, P4 16 h (tempo corrido)</dd><dt>Fora do escopo</dt><dd>Outros módulos, requisições e mudança das metas</dd></dl>
+          </aside>
+        </section>
+        <section class="case-section" id="indicadores">
+          <div class="section-title case-heading"><h2>Linha de base</h2><p>Como o processo se comporta antes de qualquer mudança.</p></div>
+          <div class="table-frame"><table><caption>Indicadores da fase Medir</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Resultado</th><th scope="col">Como calcular</th></tr></thead><tbody><tr><th scope="row">Cumprimento do SLA fiscal</th><td>79,2% (57 de 72)</td><td>Incidentes fiscais resolvidos no prazo ÷ incidentes fiscais resolvidos.</td></tr><tr><th scope="row">Abertura com dados mínimos</th><td>55,6% (40 de 72)</td><td>Chamados abertos com chave da NF-e, tipo de operação e mensagem de erro ÷ total de chamados.</td></tr><tr><th scope="row">Reabertura em 7 dias</th><td>15,3% (11 de 72)</td><td>Incidentes reabertos em até sete dias ÷ total de chamados.</td></tr><tr><th scope="row">Nível sigma</th><td>2,3 σ (208.333 defeitos por milhão)</td><td>Atrasos por milhão de chamados, convertidos em sigma de curto prazo.</td></tr></tbody></table></div>
+        </section>
+        <section class="case-section" id="causas">
+          <div class="section-title case-heading"><h2>Causas testadas</h2><p>Cada causa provável virou uma hipótese, e só três se confirmaram.</p></div>
+          <figure class="shot"><a href="../assets/paineis/dmaic-dados-minimos.png"><img src="../assets/paineis/dmaic-dados-minimos.png" width="2000" height="980" loading="lazy" alt="Dois gráficos de barras. Abertos sem dados mínimos: devolução fiscal 79%, integração fiscal 38%, emissão de NF-e 17%. Atrasados: 2,5% com dados completos e 43,8% com dados incompletos"></a><figcaption>Sem os dados mínimos, o atraso sobe de 2,5% para 43,8%. A devolução fiscal é a categoria que mais chega incompleta.</figcaption></figure>
+          <figure class="shot"><a href="../assets/paineis/dmaic-decomposicao-atrasos.png"><img src="../assets/paineis/dmaic-decomposicao-atrasos.png" width="2000" height="1320" loading="lazy" alt="Barras dos 15 incidentes atrasados, com o tempo de triagem e o tempo seguinte em percentual do prazo. Em 10 deles, só o tempo depois da triagem já passa do prazo"></a><figcaption>O painel sugeria começar pela triagem. Ela explica só parte: em 10 dos 15 atrasos, o tempo seguinte já estoura o prazo sozinho.</figcaption></figure>
+          <div class="table-frame" style="margin-top:22px"><table><caption>As sete hipóteses</caption><thead><tr><th scope="col">Hipótese</th><th scope="col">Evidência</th><th scope="col">Resultado</th></tr></thead><tbody><tr><th scope="row">Abrir sem dados mínimos aumenta o atraso</th><td>43,8% (14 de 32) contra 2,5% (1 de 40)</td><td>Confirmada (p &lt; 0,001)</td></tr><tr><th scope="row">Trocar de fila alonga a triagem</th><td>Correlação de Spearman de 0,75</td><td>Confirmada (p &lt; 0,001)</td></tr><tr><th scope="row">Chamado incompleto também demora mais depois da triagem</th><td>Medianas de 78% e 34% do prazo</td><td>Confirmada (p &lt; 0,001)</td></tr><tr><th scope="row">Entre os incompletos, a devolução atrasa mais</th><td>52,6% (10 de 19) contra 30,8% (4 de 13)</td><td>Não confirmada (p = 0,289)</td></tr><tr><th scope="row">Abrir fora do horário comercial atrasa mais</th><td>13,2% (5 de 38) contra 29,4% (10 de 34)</td><td>Não confirmada (p = 0,145)</td></tr><tr><th scope="row">O início do mês, na apuração, atrasa mais</th><td>13,3% (2 de 15) contra 22,8% (13 de 57)</td><td>Não confirmada (p = 0,721)</td></tr><tr><th scope="row">O analista do N1 influencia a triagem</th><td>A diferença some ao comparar chamados do mesmo tipo</td><td>Não confirmada (p ≥ 0,67)</td></tr></tbody></table></div>
+          <p class="source-note">Testes não paramétricos, com nível de 0,007 por hipótese (correção de Bonferroni). As amostras são pequenas e os dados, fictícios.</p>
+        </section>
+        <section class="case-section" id="processo">
+          <div class="section-title case-heading"><h2>Desenho do processo</h2><p>Compare o cenário de partida com o fluxo proposto.</p></div>
+          <div class="process-box" data-process>
+            <div class="view-switch" role="group" aria-label="Visão do processo">
+              <button type="button" data-view="asis" aria-controls="asis" aria-pressed="false">AS-IS <small>Cenário de partida</small></button>
+              <button type="button" data-view="tobe" aria-controls="tobe" aria-pressed="true">TO-BE <small>Fluxo proposto</small></button>
+            </div>
+            <div class="process-panel" id="asis">
+              <h3>AS-IS hipotético</h3>
+              <p>Cenário didático descrito em texto, sem levantamento de campo.</p>
+              <ul class="control-grid"><li><strong>Formulário genérico</strong><p>A chave da NF-e, o tipo de operação e a mensagem de erro são opcionais. A categoria “Devolução fiscal” mistura cenários diferentes.</p></li><li><strong>Triagem sem roteiro</strong><p>O N1 não identifica o cenário da devolução. Sem regra de roteamento, o chamado passa de fila em fila.</p></li><li><strong>Dados pedidos depois</strong><p>O N2 volta a quem abriu o chamado para completar as informações, e o relógio do SLA continua correndo.</p></li></ul>
+            </div>
+            <div class="process-panel" id="tobe">
+              <h3 class="sr-only">TO-BE · Fluxo proposto</h3>
+              <div class="viewer" data-viewer>
+    <div class="viewer-toolbar">
+      <div class="viewer-label"><strong>Diagrama do processo</strong><span>BPMN 2.0 · TO-BE</span></div>
+      <div class="viewer-actions" role="group" aria-label="Controles do diagrama">
+        <button type="button" data-action="out" aria-label="Reduzir zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+        <output aria-live="polite" data-scale></output>
+        <button type="button" data-action="in" aria-label="Aumentar zoom"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" data-action="fit" class="text-action">Ajustar</button>
+        <button type="button" data-action="full" aria-label="Ampliar visualização"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+      </div>
+    </div>
+    <div class="diagram-scroll" tabindex="0" role="region" aria-label="Diagrama rolável da triagem fiscal">
+      <img src="../assets/diagramas/08-dmaic-sla-fiscal.svg" alt="Diagrama TO-BE da triagem de incidentes fiscais, com as raias de Solicitante, Portal ITSM, Service desk e Sustentação fiscal. O portal devolve o chamado sem dados mínimos, e a devolução completa vai direto ao N2." draggable="false">
+    </div>
+    <div class="viewer-foot"><span>Use o zoom e role ou arraste para explorar.</span><a href="../assets/diagramas/08-dmaic-sla-fiscal.svg" target="_blank" rel="noopener">Abrir SVG</a></div>
+  </div>
+  <dialog class="diagram-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar"><h2 id="dialog-title">DMAIC: atrasos de SLA no Fiscal</h2><button type="button" data-action="close" aria-label="Fechar visualização"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div data-dialog-content></div>
+  </dialog>
+              <h3 class="controls-title">Controles e evidências</h3>
+              <ul class="control-grid"><li><strong>Só entra completo</strong><p>O formulário exige os dados mínimos, valida a chave da NF-e e separa a devolução em venda, compra e recusa (S1, S2).</p><span><b>Evidência.</b> Percentual semanal de chamados abertos com dados completos.</span></li><li><strong>Vai direto a quem resolve</strong><p>A devolução com dados completos segue para o N2 Fiscal, sem passar por filas intermediárias (S3).</p><span><b>Evidência.</b> Média de reatribuições por chamado fiscal.</span></li><li><strong>Triagem com roteiro</strong><p>O N1 usa um roteiro e um artigo de conhecimento, atualizado a cada causa registrada pelo N2 (S4).</p><span><b>Evidência.</b> Artigo publicado, com dono e data de revisão.</span></li></ul>
+            </div>
+          </div>
+        </section>
+        <section class="case-section" id="piloto">
+          <div class="section-title case-heading"><h2>Piloto e controle</h2><p>O piloto é uma proposta. Ele ainda não foi executado.</p></div>
+          <div class="table-frame agreements"><table><caption>SLA esperado na simulação</caption><thead><tr><th scope="col">Chamados completos</th><th scope="col">SLA esperado</th><th scope="col">Chance de atingir 90%</th></tr></thead><tbody><tr><th scope="row">55,6% (hoje)</th><td>79,2%</td><td>0%</td></tr><tr><th scope="row">80%</th><td>88,9% (de 84,7% a 93,1%)</td><td>45%</td></tr><tr><th scope="row">90%</th><td>93,1% (de 88,9% a 97,2%)</td><td>93%</td></tr></tbody></table></div>
+          <div class="table-frame"><table><caption>Plano de controle</caption><thead><tr><th scope="col">Indicador</th><th scope="col">Meta e frequência</th><th scope="col">Se sair da meta</th></tr></thead><tbody><tr><th scope="row">Abertura com dados mínimos</th><td>Pelo menos 90%, medida toda semana</td><td>Duas semanas abaixo: revisar o formulário e orientar quem abre os chamados.</td></tr><tr><th scope="row">Reatribuições por chamado</th><td>Média de até 0,5, medida toda semana</td><td>Analisar os chamados reatribuídos e ajustar o roteamento.</td></tr><tr><th scope="row">Cumprimento do SLA fiscal</th><td>Pelo menos 90%, medido todo mês em carta de controle</td><td>Mês com atrasos acima do limite superior: análise de causa em até cinco dias úteis.</td></tr><tr><th scope="row">Reabertura em 7 dias</th><td>Até 15,3%, medida todo mês</td><td>Verificar se a pressa piorou a solução.</td></tr></tbody></table></div>
+          <p class="source-note">Simulação de Monte Carlo com 10.000 rodadas por cenário; entre parênteses, a faixa de 90% das rodadas. É uma estimativa, não um resultado. Com 12 chamados por mês, três meses de piloto dão cerca de 55% de chance de confirmar a melhoria por teste estatístico. Por isso, o plano prevê mais três de acompanhamento, o que leva a chance a cerca de 78%.</p>
+        </section>
+        <section class="case-section" id="materiais">
+          <div class="section-title case-heading"><h2>Materiais</h2><p>Para explorar ou conferir os cálculos.</p></div>
+          <ul class="outcomes"><li><a href="https://ffutagawa.github.io/DMAIC-sla-fiscal/" target="_blank" rel="noopener">Projeto completo, fase a fase</a></li><li><a href="https://ffutagawa.github.io/DMAIC-sla-fiscal/documentos/A3-DMAIC-SLA-fiscal.pdf" target="_blank" rel="noopener">Relatório A3 em uma página (PDF)</a></li><li><a href="https://ffutagawa.github.io/DMAIC-sla-fiscal/documentos/Project-Charter-DMAIC-SLA-fiscal.pdf" target="_blank" rel="noopener">Project Charter (PDF)</a></li><li><a href="../assets/modelos/08-dmaic-sla-fiscal.bpmn" download>Modelo BPMN 2.0 do fluxo proposto</a></li><li><a href="https://github.com/ffutagawa/DMAIC-sla-fiscal/blob/main/analise/dmaic_sla_fiscal.ipynb" target="_blank" rel="noopener">Notebook com a análise e os testes</a></li><li><a href="https://github.com/ffutagawa/DMAIC-sla-fiscal" target="_blank" rel="noopener">Repositório com a base e a planilha de apoio</a></li></ul>
+          <p class="source-note">Estudo demonstrativo elaborado com apoio de IA, com dados e prazos fictícios.</p>
+        </section>
+      </div>
+    <nav class="proximo" aria-label="Navegação entre projetos">
+      <div class="wrap proximo-grade">
+        <div><p>Próximo estudo</p><h2><a href="../gestao-de-incidentes/">Gestão de incidentes de ERP</a></h2><a class="proximo-todos" href="../#projetos">Ver todos os projetos</a></div>
+        <div class="painel"><!-- figura:incidentes --><svg class="fig f-incidentes" viewBox="0 0 360 230" aria-hidden="true" focusable="false"><rect class="d cel c3" x="61" y="14" width="91" height="56" rx="7"/><text x="70" y="32" class="d forte t3">P3</text><rect class="d cel c2" x="159" y="14" width="91" height="56" rx="7"/><text x="168" y="32" class="d forte t2">P2</text><rect class="d cel c1" x="257" y="14" width="91" height="56" rx="7"/><text x="266" y="32" class="d forte t1">P1</text><rect class="d cel c4" x="61" y="77" width="91" height="56" rx="7"/><text x="70" y="95" class="d forte t4">P4</text><rect class="d cel c3" x="159" y="77" width="91" height="56" rx="7"/><text x="168" y="95" class="d forte t3">P3</text><rect class="d cel c2" x="257" y="77" width="91" height="56" rx="7"/><text x="266" y="95" class="d forte t2">P2</text><rect class="d cel c4" x="61" y="140" width="91" height="56" rx="7"/><text x="70" y="158" class="d forte t4">P4</text><rect class="d cel c4" x="159" y="140" width="91" height="56" rx="7"/><text x="168" y="158" class="d forte t4">P4</text><rect class="d cel c3" x="257" y="140" width="91" height="56" rx="7"/><text x="266" y="158" class="d forte t3">P3</text><text x="52" y="53" text-anchor="end" class="d fraco">alto</text><text x="52" y="109" text-anchor="end" class="d fraco">médio</text><text x="52" y="172" text-anchor="end" class="d fraco">baixo</text><text x="52" y="38" text-anchor="end" class="d fraco">impacto</text><text x="106.5" y="218" text-anchor="middle" class="d fraco">urgência baixa</text><text x="204.5" y="218" text-anchor="middle" class="d fraco">média</text><text x="302.5" y="218" text-anchor="middle" class="d fraco">alta</text><use href="#tk" class="t ar d3" style="--a:168.8px,124.2px;--b:82px,53px;--ra:19deg;--sa:1.25;--sb:0.92"/><use href="#tk" class="t ar d3" style="--a:293.8px,186.6px;--b:107.5px,53px;--ra:-0.3deg;--sa:1.25;--sb:0.92;--d:0.02s"/><use href="#tk" class="t ar d2" style="--a:99.2px,40.3px;--b:180px,53px;--ra:11deg;--sa:1.25;--sb:0.92;--d:0.04s"/><use href="#tk" class="t ar d2" style="--a:260.3px,147px;--b:205.5px,53px;--ra:40.4deg;--sa:1.25;--sb:0.92;--d:0.06s"/><use href="#tk" class="t ar d1" style="--a:261.8px,97.5px;--b:278px,53px;--ra:-23.4deg;--sa:1.25;--sb:0.92;--d:0.08s"/><use href="#tk" class="t ar d4" style="--a:79.2px,134.9px;--b:82px,116px;--ra:-46.9deg;--sa:1.25;--sb:0.92;--d:0.10s"/><use href="#tk" class="t ar d4" style="--a:82.6px,89.2px;--b:107.5px,116px;--ra:-19.1deg;--sa:1.25;--sb:0.92;--d:0.12s"/><use href="#tk" class="t ar d4" style="--a:107px,150.7px;--b:133px,116px;--ra:17.1deg;--sa:1.25;--sb:0.92;--d:0.14s"/><use href="#tk" class="t ar d3" style="--a:85.7px,190.4px;--b:180px,116px;--ra:-28.6deg;--sa:1.25;--sb:0.92;--d:0.16s"/><use href="#tk" class="t ar d3" style="--a:131.9px,49.3px;--b:205.5px,116px;--ra:-31.7deg;--sa:1.25;--sb:0.92;--d:0.18s"/><use href="#tk" class="t ar d3" style="--a:197.6px,171.4px;--b:231px,116px;--ra:38.9deg;--sa:1.25;--sb:0.92;--d:0.20s"/><use href="#tk" class="t ar d2" style="--a:236.5px,182.8px;--b:278px,116px;--ra:15.4deg;--sa:1.25;--sb:0.92;--d:0.22s"/><use href="#tk" class="t ar d2" style="--a:202.8px,83.2px;--b:303.5px,116px;--ra:-5.6deg;--sa:1.25;--sb:0.92;--d:0.24s"/><use href="#tk" class="t ar d4" style="--a:278.5px,69.4px;--b:82px,179px;--ra:37.6deg;--sa:1.25;--sb:0.92;--d:0.26s"/><use href="#tk" class="t ar d4" style="--a:147.5px,175.2px;--b:107.5px,179px;--ra:-16.6deg;--sa:1.25;--sb:0.92;--d:0.28s"/><use href="#tk" class="t ar d4" style="--a:225.1px,128px;--b:133px,179px;--ra:15.9deg;--sa:1.25;--sb:0.92;--d:0.30s"/><use href="#tk" class="t ar d4" style="--a:175.8px,150.5px;--b:180px,179px;--ra:-28.9deg;--sa:1.25;--sb:0.92;--d:0.32s"/><use href="#tk" class="t ar d4" style="--a:145px,143.5px;--b:205.5px,179px;--ra:-6.6deg;--sa:1.25;--sb:0.92;--d:0.34s"/><use href="#tk" class="t ar d3" style="--a:233.9px,97.8px;--b:278px,179px;--ra:29.4deg;--sa:1.25;--sb:0.92;--d:0.36s"/><use href="#tk" class="t ar d3" style="--a:175.5px,73.5px;--b:303.5px,179px;--ra:39.8deg;--sa:1.25;--sb:0.92;--d:0.38s"/></svg><p class="fig-leg"><span class="a"><b>Antes</b> Sem critério, tudo é urgente.</span> <span class="d"><b>Depois</b> Impacto e urgência definem a ordem.</span></p><!-- /figura --></div>
+      </div>
+    </nav>
+    </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>Fabrício Futagawa</strong><span>Governança de TI · Processos · ITSM</span></div>
+      <div class="footer-contato">
+        <b>Fale comigo</b>
+        <a href="mailto:ffutagawa@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">E-mail</a>
+        <a href="../#contato" data-whatsapp="5511969050655" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/fabr%C3%ADcio-futagawa/" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

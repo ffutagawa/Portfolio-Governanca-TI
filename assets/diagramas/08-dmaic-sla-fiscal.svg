@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1164" height="744" viewBox="-10 -10 1164 744" role="img" aria-label="DMAIC no Fiscal — triagem com as soluções do piloto">
+<title>DMAIC no Fiscal — triagem com as soluções do piloto</title>
+<defs><marker id="seta" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0L11 4.5L0 9Z" fill="#516477"/></marker></defs>
+<style>text{font-family:Inter,"Segoe UI",Arial,sans-serif}</style>
+<rect x="-10" y="-10" width="100%" height="100%" fill="#fff"/>
+<text x="1" y="20" font-size="17" font-weight="700" fill="#142138">DMAIC no Fiscal — triagem com as soluções do piloto</text>
+<text x="1" y="41" font-size="12" fill="#4e6076">Fabrício Futagawa · Portfólio BPMN 2.0 · TO-BE demonstrativo · Lean Six Sigma, fase Melhorar</text>
+<rect x="1" y="58" width="1142" height="130" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="1" y="58" width="32" height="130" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(17 123) rotate(-90)" font-size="12" font-weight="700" fill="#142138" text-anchor="middle"><tspan x="0" y="-3">Solicitante (área</tspan><tspan x="0" y="11">fiscal)</tspan></text>
+<rect x="1" y="188" width="1142" height="134" fill="#fff" stroke="#b8c9d6"/>
+<rect x="1" y="188" width="32" height="134" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(17 255) rotate(-90)" font-size="12" font-weight="700" fill="#142138" text-anchor="middle"><tspan x="0" y="-3">Portal ITSM</tspan><tspan x="0" y="11">(automático)</tspan></text>
+<rect x="1" y="322" width="1142" height="134" fill="#f3f7fb" stroke="#b8c9d6"/>
+<rect x="1" y="322" width="32" height="134" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(17 389) rotate(-90)" font-size="12" font-weight="700" fill="#142138" text-anchor="middle"><tspan x="0" y="4">Service desk (N1)</tspan></text>
+<rect x="1" y="456" width="1142" height="134" fill="#fff" stroke="#b8c9d6"/>
+<rect x="1" y="456" width="32" height="134" fill="#e6eef6" stroke="#b8c9d6"/>
+<text transform="translate(17 523) rotate(-90)" font-size="12" font-weight="700" fill="#142138" text-anchor="middle"><tspan x="0" y="-3">Sustentação fiscal</tspan><tspan x="0" y="11">(N2)</tspan></text>
+<polyline points="83,123 120,123" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="172,158 172,220" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="224,255 271,255" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="290,236 290,123 224,123" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="309,255 358,255" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="462,255 511,255" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="549,255 650,255 650,354" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="530,274 530,523 838,523" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="702,389 751,389" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="789,389 838,389" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="770,408 770,468 890,468 890,488" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="942,389 987,389" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="942,523 958,523" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<polyline points="1062,523 1092,523" fill="none" stroke="#516477" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#seta)"/>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="296" y="228.9">Não</tspan></text>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="314" y="249.9">Sim</tspan></text>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="554" y="249.9">Não</tspan></text>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="536" y="289.7">Sim</tspan></text>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="794" y="383.9">Sim</tspan></text>
+<text font-size="11.5" fill="#4e6076" text-anchor="start" font-weight="600"><tspan x="776" y="423.7">Não</tspan></text>
+<circle cx="70" cy="123" r="13" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="11.5" fill="#4e6076" text-anchor="middle"><tspan x="70" y="151.7">Falha fiscal</tspan><tspan x="70" y="165.5">identificada</tspan></text>
+<rect x="120" y="88" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="172" y="112.1">Abrir chamado</tspan><tspan x="172" y="127.1">no formulário</tspan><tspan x="172" y="142.1">fiscal</tspan></text>
+<rect x="209" y="78" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="222.5" y="91" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S2</text>
+<rect x="120" y="220" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="177" y="236.6">Validar</tspan><tspan x="177" y="251.6">campos e</tspan><tspan x="177" y="266.6">chave da</tspan><tspan x="177" y="281.6">NF-e</tspan></text>
+<circle cx="130" cy="230" r="4.6" fill="none" stroke="#516477" stroke-width="1.8" stroke-dasharray="1.9 1.3"/><circle cx="130" cy="230" r="1.6" fill="#516477"/>
+<rect x="209" y="210" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="222.5" y="223" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S1</text>
+<path d="M290 236L309 255L290 274L271 255Z" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<path d="M284.5 249.5l11 11m0-11l-11 11" stroke="#142138" stroke-width="2.4" stroke-linecap="round"/>
+<text font-size="11.5" fill="#142138" text-anchor="middle" font-weight="600"><tspan x="290" y="289.7">Dados</tspan><tspan x="290" y="303.5">mínimos</tspan><tspan x="290" y="317.3">completos?</tspan></text>
+<rect x="358" y="220" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="415" y="244.1">Registrar e</tspan><tspan x="415" y="259.1">priorizar pela</tspan><tspan x="415" y="274.1">matriz</tspan></text>
+<circle cx="368" cy="230" r="4.6" fill="none" stroke="#516477" stroke-width="1.8" stroke-dasharray="1.9 1.3"/><circle cx="368" cy="230" r="1.6" fill="#516477"/>
+<path d="M530 236L549 255L530 274L511 255Z" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<path d="M524.5 249.5l11 11m0-11l-11 11" stroke="#142138" stroke-width="2.4" stroke-linecap="round"/>
+<text font-size="11.5" fill="#142138" text-anchor="middle" font-weight="600"><tspan x="530" y="216.1">Devolução</tspan><tspan x="530" y="229.9">fiscal?</tspan></text>
+<rect x="598" y="354" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="650" y="378.1">Triar com</tspan><tspan x="650" y="393.1">roteiro e artigo</tspan><tspan x="650" y="408.1">KCS</tspan></text>
+<rect x="687" y="344" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="700.5" y="357" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S4</text>
+<path d="M770 370L789 389L770 408L751 389Z" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<path d="M764.5 383.5l11 11m0-11l-11 11" stroke="#142138" stroke-width="2.4" stroke-linecap="round"/>
+<text font-size="11.5" fill="#142138" text-anchor="middle" font-weight="600"><tspan x="770" y="350.1">Resolve no</tspan><tspan x="770" y="363.9">N1?</tspan></text>
+<rect x="838" y="354" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="890" y="385.6">Aplicar solução</tspan><tspan x="890" y="400.6">e encerrar</tspan></text>
+<circle cx="1000" cy="389" r="12.1" fill="#fff" stroke="#516477" stroke-width="3.4"/>
+<text font-size="11.5" fill="#4e6076" text-anchor="middle"><tspan x="1000" y="417.7">Serviço</tspan><tspan x="1000" y="431.5">restaurado</tspan></text>
+<rect x="838" y="488" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="890" y="512.1">Diagnosticar e</tspan><tspan x="890" y="527.1">restaurar o</tspan><tspan x="890" y="542.1">serviço</tspan></text>
+<rect x="927" y="478" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="940.5" y="491" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S3</text>
+<rect x="958" y="488" width="104" height="70" rx="8" fill="#fff" stroke="#516477" stroke-width="1.6"/>
+<text font-size="12.5" fill="#142138" text-anchor="middle"><tspan x="1010" y="512.1">Registrar causa</tspan><tspan x="1010" y="527.1">e atualizar o</tspan><tspan x="1010" y="542.1">KCS</tspan></text>
+<circle cx="1105" cy="523" r="12.1" fill="#fff" stroke="#516477" stroke-width="3.4"/>
+<text font-size="11.5" fill="#4e6076" text-anchor="middle"><tspan x="1105" y="551.7">Serviço</tspan><tspan x="1105" y="565.5">restaurado</tspan></text>
+<text x="1" y="617" font-size="13" font-weight="700" fill="#142138">Controles propostos no TO-BE</text>
+<rect x="2" y="629" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="15.5" y="642" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S1</text>
+<text x="39" y="642.5" font-size="12.5" fill="#142138">Formulário com campos obrigatórios e validação da chave da NF-e. Sem os dados mínimos, o portal devolve e aponta o campo.</text>
+<rect x="2" y="652" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="15.5" y="665" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S2</text>
+<text x="39" y="665.5" font-size="12.5" fill="#142138">Subcategorias de devolução: venda, compra e recusa de recebimento.</text>
+<rect x="2" y="675" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="15.5" y="688" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S3</text>
+<text x="39" y="688.5" font-size="12.5" fill="#142138">Regra de roteamento: devolução com dados completos vai direto ao N2 Fiscal.</text>
+<rect x="2" y="698" width="27" height="18" rx="9" fill="#fdf1dc" stroke="#c98a1b" stroke-width="1.2"/><text x="15.5" y="711" font-size="11" font-weight="700" fill="#7a4b00" text-anchor="middle">S4</text>
+<text x="39" y="711.5" font-size="12.5" fill="#142138">Roteiro de triagem e artigo de conhecimento (KCS) para o N1.</text>
+</svg>
